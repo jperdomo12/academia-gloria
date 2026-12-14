@@ -4,7 +4,7 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-PLAN_SEMANAL_6TO.md` |
-| **Versión** | 2.1 (candidata #290) |
+| **Versión** | 2.1-rc2 (candidata #290) |
 | **Estado** | Versión 2.0 publicada; mejora de experiencia #290 candidata, pendiente de aprobación e integración |
 | **Última actualización** | 14/12/2026 |
 | **Propietario** | Experiencia curricular · 6.º de Primaria |
@@ -24,6 +24,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 2.1-rc2 | 14/12/2026 | Product Owner + AI Collaborator | Revisión de PR #292 sobre su rama existente: navegación de retorno y CTA, numeración local clara, entrada entera segura, pistas accesibles voluntarias, contraste y lectura con parada/cancelación. 34 pruebas Node, tres suites DOM integradas de regresión y navegador Chromium 320–1440 con revisión visual y axe. Sin merge/publicación; voz física, identidad real y uso familiar pendientes. |
 | 2.1-rc | 14/12/2026 | Product Owner + AI Collaborator | Issue #290: revisión familiar de la ficha semanal de Matemáticas por exceso de texto y escasa motivación. Candidata «Mi ruta matemática»: tres paradas, un reto por vez, navegación y avance manual temporal, voz compartida, pistas y feedback numérico sin nota. PR pendiente; sin publicación ni uso familiar validados. |
 | 2.0 | 14/12/2026 | Product Owner + AI Collaborator | Issue #287: guía curada del Plan Semanal de Matemáticas 10/12/2026, enlaces a Temas existentes, prioridad pedagógica de operaciones comunicada por familia tras reunión con Pilar y cinco refuerzos originales breves. PR #288 aprobada e integrada (merge `8d4d27db`); Pages run #49362560361 success; página publicada y accesible; uso real pendiente. |
 | 1.9 | 03/11/2026 | Product Owner + AI Collaborator | Publica y verifica Matemáticas · Potencias ANS mediante #242 / Pages #851; conserva Nutrición, RAP y retorno. Validación familiar y contraste visual directo con PDF pendientes. |
@@ -452,13 +453,36 @@ Fuente propietaria: `SPEC-MATEMATICAS_6TO_POTENCIAS.md`. Material `6_PS_ANS_Pote
 
 - **«Mi ruta matemática»** sustituye la presentación de cinco secciones largas por un mapa de **tres paradas**: 1) Operaciones —prioridad de refuerzo—, 2) Números, 3) Problemas. Solo la parada elegida es visible; se puede cambiar de parada sin penalización ni obligación de completar todo de una vez.
 - **Un reto visible a la vez** dentro de las paradas con dos ejercicios, con botones anterior/siguiente y foco accesible. Los cinco retos originales de Academia se conservan con sus claves: déficit de asientos 43, división exacta 57, saltos hasta 63.390, grupos 21, dos pasos 101. Se sitúan junto al contenido que refuerzan, no al final en una lista única.
-- **Leer → pensar → comprobar**: textos breves, datos importantes destacados, campo de respuesta y comprobación numérica en el navegador; feedback amable que **solo confirma el número**, sin fingir comprensión del procedimiento. Cada reto ofrece pista y solución paso a paso desplegables. Comprobación voluntaria sin revelar automáticamente respuestas ni imponer límite de tiempo.
-- **Apoyo auditivo opcional** por parada mediante el lector compartido (compartido/js/lector-texto.js), voz en español a velocidad moderada; ocultar el control si no está disponible. Lectura limitada a instrucciones y al reto actualmente visible, sin revelar soluciones.
+- **Pienso → Calculo → Compruebo**: textos breves, datos importantes destacados, campo de respuesta y comprobación numérica en el navegador; feedback amable que **solo confirma el número**, sin fingir comprensión del procedimiento. Cada reto ofrece pista y solución paso a paso desplegables. Comprobación voluntaria sin revelar automáticamente respuestas ni imponer límite de tiempo.
+- **Apoyo auditivo opcional** del reto visible mediante el lector compartido (compartido/js/lector-texto.js), voz en español a velocidad moderada; ocultar el control si no está disponible. Lectura limitada a instrucciones y al reto actualmente visible, sin revelar soluciones. El mismo botón permite parar; cambiar de reto/parada, volver al mapa, abrir otro recurso, ocultar o abandonar la página cancela la lectura. Los callbacks antiguos no detienen una lectura posterior. Los separadores de miles se normalizan únicamente para el texto oral.
 - **Seguimiento visual manual de esta visita**, mediante «Ya practiqué esta parada»: 0–3 marcas y barra de progreso. **No equivale a resultado académico**, no se guarda en almacenamiento local o de sesión ni en Firestore y se reinicia al recargar. Los enlaces a actividades existentes se abren en otra pestaña de Academia para poder volver al mapa sin perder el contexto de la visita.
 - **Seguimiento familiar real** explicado en bloque secundario: las sesiones de Prueba de Numeración y las Misiones existentes de «Compruebo que puedo» siguen siendo las únicas evidencias de sus respectivas actividades. No se crean nuevas Misiones, sesiones, notas, colecciones ni contratos.
 - Mantener la procedencia escolar y la fecha documental 10/12/2026; no presentar 7–13/12 como plazo de entrega; no publicar el escaneo ni comentarios personales. El registro del Plan Semanal sigue en materiales.js, sin una segunda entrada ni Tema nuevo.
 - CSS propio acotado y JS pequeño. Componentes nativos accesibles: details, summary, form, input, button, aria-live, progressbar y foco visible; anchos 320–1440 y reducción de movimiento.
 
-**Calidad y regresiones:** tests/plan-semanal-mates-2026-12-10.test.mjs cubre cinco claves, cinco enlaces existentes, tres paradas, seguimiento efímero, un reto por vez, audio reutilizado, CSS hidden y prefers-reduced-motion. tests/plan-semanal-mates-ruta-dom.cjs incorpora comprobación de navegación, foco de reto, feedback y marcas manuales en DOM simulado. Verificación visual y navegador real, audio físico, y pruebas con usuario real quedan explícitamente pendientes hasta que se ejecuten. La revisión de la familia antes de integrar/publicar sigue siendo obligatoria.
+### Revisión técnica y de experiencia · PR #292 · 14/12/2026
 
-**Estado:** candidata en rama feat/plan-semanal-mates-ruta-clara-290. **Sin merge ni publicación hasta aprobación del Product Owner.**
+Se retoma el head `8107eaca017456a99d198264a2f5744e4037e5d4` de `feat/plan-semanal-mates-ruta-clara-290`, con base `main` `e333287c17f29c9ad18147ab11958149d3a217a0`; no se reconstruye la ficha ni se crea otro componente/motor.
+
+**Correcciones verificables:**
+
+- El CTA inicial activa realmente Operaciones, incluso tras elegir otra parada. Retorno explícito al mapa y a la parada anterior; foco al encabezado correspondiente. Las respuestas y ayudas abiertas se conservan dentro de la visita.
+- Se retiran etiquetas globales «Reto 4/5» que coexistían con «Reto 1/2»; la navegación de cada parada ofrece una única numeración comprensible.
+- La entrada acepta enteros y miles correctamente agrupados (`63390`, `63.390`, `63 390`), pero no convierte `4.3` en `43`. Mensaje breve de formato y feedback referido al número, sin atribuir comprensión del procedimiento ni marcar automáticamente una parada.
+- `aria-describedby` referencia el feedback del reto, no una pista cerrada que un lector de pantalla podría anunciar involuntariamente. Ayudas con objetivo táctil mínimo de 44 px y etiquetas accesibles que avisan de otra pestaña.
+- Contraste de «Por practicar» sobre la parada activa corregido tras detectar un fallo real de axe. Se mantienen diseño, fuentes y estilo existentes. CSS/JS locales referenciados con `v=2` para caché.
+- «Escuchar este reto / Parar lectura» reutiliza el lector compartido sin modificarlo. Cancelación y callbacks protegidos, sin soluciones en la lectura. Marcas manuales expresamente borradas al recargar; la orientación familiar distingue revisión de Misión de un cierre académico automático.
+
+**Validaciones realizadas:**
+
+1. **34/34 Node:** ficha/catálogo semanal y cinco claves; recorrido DOM simulado y entradas inválidas; regresiones de preparación de problemas, sesiones/criterios de Matemáticas, Números y UI de Misiones. Comando: `node --experimental-vm-modules --test tests/plan-semanal-mates-2026-12-10.test.mjs tests/plan-semanal-mates-ruta-dom.cjs tests/mates-preparacion-problemas.test.mjs tests/mates-preparacion-sesiones.test.mjs tests/numeros-modelo.test.mjs tests/misiones-repaso-ui.test.mjs`.
+2. **Tres suites DOM integradas de regresión:** `misiones-repaso-sincronizacion-dom.cjs`, `mates-preparacion-sesiones-dom.cjs` y `mates-preparacion-gestion-visor-dom.cjs`, con `QA_DOM_MODULE=/ruta/node_modules/linkedom` y `--experimental-vm-modules`. SDK/identidades controlados; sin datos de alumnos ni comprobación de Rules reales.
+3. **Chromium nativo 131:** `tests/plan-semanal-mates-ruta-browser.cjs`, local a **320/390/768/1024/1440 px**, y montaje `/academia-gloria` a 390 px. Tres paradas y cinco retos completos; vacío/error/acierto/pista/solución; una actividad visible, foco/teclado, anterior/siguiente y mapa, CTA, lectura controlada, ayudas, recarga y progreso manual. Cinco destinos responden HTTP 200; nueva pestaña conserva la ruta de origen y las marcas. Sin errores JS/consola ni solicitudes Firestore/Storage desde la ficha.
+4. **Revisión visual real:** quince capturas generadas (tres paradas × cinco anchos), con inspección dirigida de las tres paradas y los cinco anchos; tipografía Outfit del proveedor oficial cargada para QA, sin desbordamientos ni texto cortado; botones, inputs y ayudas de al menos 44 px. Axe 4.10.3, reglas WCAG 2 A/AA y 2.1 AA sobre `main` en las tres paradas, sin infracciones tras corregir contraste. Reducción de movimiento comprobada con CSS calculado. El análisis automático no certifica por sí solo toda la accesibilidad.
+5. Sintaxis de JS/tests y `git diff --check` correctos. Los cinco retos mantienen los números/razonamientos ya publicados y las claves **43 / 57 / 63.390 / 21 / 101**. Sin cambios en Misiones, sesiones, Firestore, bancos ni Temas.
+
+**Reproducción del navegador:** Playwright como dependencia externa de QA, `NODE_PATH=/ruta/node_modules CHROMIUM_EXECUTABLE=/ruta/chromium node tests/plan-semanal-mates-ruta-browser.cjs`. Opciones `QA_FONT_DIR`, `QA_AXE` y `QA_IMAGES` documentadas en la cabecera del test; no se añaden dependencias al producto. La prueba sirve el checkout y usa la cabecera compartida en su modo Vista previa; solo el timeout/identidad y el backend Web Speech se controlan en QA. Los eventos de ocultación/salida y callbacks de voz se señalan de forma controlada. El destino de la pestaña auxiliar se sustituye después de verificar su ruta HTTP; no se atribuye prueba autenticada completa de esos recursos.
+
+**Límites reales y siguiente paso:** no se ha escuchado físicamente la voz en el dispositivo habitual, ni validado una sesión autenticada/Persona Activa/Rules desplegadas. No hay cambios en esos contratos. Pendientes aprobación del Product Owner, integración/publicación posterior y uso con Gloria para valorar comprensión, motivación y autonomía. No declarar estabilidad ni convertir marcas visuales en evidencia académica.
+
+**Estado:** candidata revisada en la misma **PR #292**. **Sin merge ni publicación hasta aprobación expresa del Product Owner.**

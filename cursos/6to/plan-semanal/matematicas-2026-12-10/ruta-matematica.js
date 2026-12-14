@@ -11,10 +11,21 @@ const barra = document.getElementById("rutaProgreso");
 const relleno = document.getElementById("rutaProgresoFill");
 const contador = document.getElementById("rutaConteo");
 const mensaje = document.getElementById("rutaMensaje");
+let botonLeyendo = null;
+let lecturaActual = 0;
+
+function pararLectura() {
+  lecturaActual++;
+  detener();
+  if (botonLeyendo) {
+    botonLeyendo.textContent = "🔊 Escuchar este reto";
+    botonLeyendo = null;
+  }
+}
 
 function mostrar(id, enfocar = false) {
   if (!orden.includes(id)) return;
-  detener();
+  pararLectura();
   for (const panel of paneles) {
     panel.hidden = panel.dataset.panel !== id;
   }
@@ -55,11 +66,18 @@ function actualizarProgreso() {
   mensaje.textContent = total === 3
     ? "¡Has practicado las tres paradas! Lo importante es pensar y explicar cómo lo resolviste."
     : total === 0
-      ? "Puedo practicar una parada hoy y otra después. Lo importante es comprender cada paso."
+      ? "Puedo parar cuando lo necesite. Las marcas solo duran mientras esta página siga abierta."
       : "¡Bien! Ya has practicado " + total + " " + (total === 1 ? "parada" : "paradas") + ". Sigue cuando quieras.";
 }
 
-botonesRuta.forEach(boton => boton.addEventListener("click", () => mostrar(boton.dataset.ir, true)));
+botonesRuta.forEach(boton => boton.addEventListener("click", evento => {
+  evento.preventDefault();
+  mostrar(boton.dataset.ir, true);
+}));
+document.querySelectorAll("[data-mapa]").forEach(boton => boton.addEventListener("click", () => {
+  pararLectura();
+  document.getElementById("rutaTitulo").focus();
+}));
 botonesMarca.forEach(boton => boton.addEventListener("click", () => {
   const id = boton.dataset.marcar;
   if (!orden.includes(id)) return;
@@ -79,15 +97,17 @@ document.querySelectorAll("form.ruta-reto").forEach(formulario => {
   });
   formulario.addEventListener("submit", evento => {
     evento.preventDefault();
-    const texto = entrada.value.trim().replace(/[\s.]/g, "");
-    if (!/^\d{1,8}$/.test(texto)) {
-      salida.textContent = "Escribe un número para comprobar tu respuesta.";
+    const texto = entrada.value.trim();
+    // Enteros, con agrupaciones de miles completas. «4.3» no puede convertirse en 43.
+    const formatoValido = /^(?:\d{1,8}|\d{1,3}(?:\.\d{3}){1,2}|\d{1,3}(?:[ \u00a0\u202f]\d{3}){1,2})$/.test(texto);
+    if (!formatoValido) {
+      salida.textContent = "Escribe un número entero. Para los miles puedes usar 1234 o 1.234.";
       salida.dataset.estado = "revisar";
       entrada.focus();
       return;
     }
-    if (Number(texto) === respuesta) {
-      salida.textContent = "¡El número coincide! Ahora cuenta cómo llegaste. También puedes abrir la solución para comprobar tus pasos.";
+    if (Number(texto.replace(/[\s.]/g, "")) === respuesta) {
+      salida.textContent = "¡El número coincide! Cuenta cómo llegaste y comprueba tus pasos.";
       salida.dataset.estado = "correcto";
     } else {
       salida.textContent = "Todavía no coincide. Revisa qué te preguntan y prueba otra vez. Puedes abrir una pista.";
@@ -116,6 +136,7 @@ document.querySelectorAll(".ruta-retos").forEach(grupo => {
   navegacion.append(posicion, anterior, siguiente);
   grupo.after(navegacion);
   function actualizar(enfocar = false) {
+    if (enfocar) pararLectura();
     retos.forEach((reto, i) => { reto.hidden = i !== indice; });
     posicion.textContent = "Reto " + (indice + 1) + " de " + retos.length;
     anterior.disabled = indice === 0;
@@ -139,6 +160,11 @@ document.querySelectorAll("[data-escuchar]").forEach(boton => {
     return;
   }
   boton.addEventListener("click", () => {
+    if (botonLeyendo === boton) {
+      pararLectura();
+      return;
+    }
+    pararLectura();
     const panel = paneles.find(elemento => elemento.dataset.panel === boton.dataset.escuchar);
     if (!panel) return;
     const lectura = [
@@ -146,9 +172,19 @@ document.querySelectorAll("[data-escuchar]").forEach(boton => {
       panel.querySelector(".ruta-instruccion")?.textContent,
       ...[...panel.querySelectorAll(".ruta-reto:not([hidden]) h3, .ruta-reto:not([hidden]) .ruta-enunciado")].map(elemento => elemento.textContent)
     ].filter(Boolean).join(". ");
-    escuchar(lectura, { idioma:"es-ES", velocidad:0.84 });
+    const turno = lecturaActual;
+    botonLeyendo = boton;
+    boton.textContent = "■ Parar lectura";
+    const restablecer = () => { if (turno === lecturaActual) pararLectura(); };
+    // Elimina solo los separadores de miles para que la voz no lea un decimal.
+    const textoOral = lectura.replace(/\b\d{1,3}(?:\.\d{3})+\b/g, numero => numero.replaceAll(".", ""));
+    if (!escuchar(textoOral, { idioma:"es-ES", velocidad:0.84, alFinalizar:restablecer, alError:restablecer })) restablecer();
   });
 });
+
+document.addEventListener("visibilitychange", () => { if (document.hidden) pararLectura(); });
+window.addEventListener("pagehide", pararLectura);
+document.querySelectorAll('a[target="academia-ruta-matematica"]').forEach(enlace => enlace.addEventListener("click", pararLectura));
 
 actualizarProgreso();
 mostrar("operaciones");

@@ -6,7 +6,7 @@ const path = require("node:path");
 
 const src = fs.readFileSync(path.join(__dirname, "../cursos/6to/plan-semanal/matematicas-2026-12-10/ruta-matematica.js"), "utf8")
   .replace(/import\s+\{[^}]+\}\s+from\s+["'][^"']+["'];/, "");
-const ejecutar = new Function("document", "disponible", "escuchar", "detener", src);
+const ejecutar = new Function("document", "window", "disponible", "escuchar", "detener", src);
 
 class Nodo {
   constructor({ clases = [], dataset = {}, texto = "" } = {}) {
@@ -68,9 +68,10 @@ function entorno() {
       return paso ? pasos.find(n => n.dataset.ir === paso[1]) : null;
     },
     getElementById(id) { return elementos[id] || null; },
+    addEventListener() {},
     createElement() { return new Nodo(); }
   };
-  ejecutar(document, () => false, () => false, () => {});
+  ejecutar(document, {addEventListener() {}}, () => false, () => false, () => {});
   return { paneles, pasos, marcas, voces, ejercicios, grupos, elementos };
 }
 
@@ -109,4 +110,24 @@ test("feedback, marcación manual y audio opcional sin guardado", () => {
   ui.marcas[2].disparar("click");
   assert.equal(ui.elementos.rutaProgreso.attrs["aria-valuenow"], "2");
   assert.ok(ui.voces.every(n => n.hidden), "Ocultar audio cuando no hay síntesis de voz");
+});
+
+
+test("la comprobación no confunde separadores mal escritos con enteros", () => {
+  const ui = entorno();
+  const primer = ui.ejercicios[0];
+  for (const valor of ["4.3", "43.", "4 3", "-43", "43,0", "", "cuarenta"]) {
+    primer.entrada.value = valor;
+    primer.disparar("submit");
+    assert.match(primer.salida.textContent, /Escribe un número entero/, valor);
+  }
+  const salto = ui.ejercicios[2];
+  for (const valor of ["63390", "63.390", "63 390", "63\u00a0390"]) {
+    salto.entrada.value = valor;
+    salto.disparar("submit");
+    assert.equal(salto.salida.dataset.estado, "correcto", valor);
+  }
+  salto.entrada.value = "6.3.390";
+  salto.disparar("submit");
+  assert.match(salto.salida.textContent, /Escribe un número entero/);
 });
