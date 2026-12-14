@@ -21,7 +21,7 @@ test("la ficha semanal se cataloga una vez y usa fecha documental sin inventar e
   assert.match(index, /plan-semanal\.js\?v=5/);
   assert.match(js, /materiales\.js\?v=4/);
   assert.match(ficha, /10 de diciembre de 2026/);
-  assert.match(ficha, /no es una fecha de entrega/);
+  assert.match(ficha, /no es una fecha oficial de entrega/);
 });
 
 test("la orientación reutiliza recursos auténticos y no duplica el Tema", () => {
@@ -38,14 +38,15 @@ test("la orientación reutiliza recursos auténticos y no duplica el Tema", () =
     assert.ok(existe, "El destino no existe: " + enlace);
     if (fs.statSync(destino).isDirectory()) assert.ok(fs.existsSync(path.join(destino, "index.html")));
   }
-  assert.match(ficha, /Mi ficha de Gaudem.*otro material escolar anterior/s);
-  assert.match(ficha, /el Paso 3 ofrece diez situaciones en dos bloques de cinco/i);
-  assert.match(ficha, /Esta página semanal no guarda/);
+  assert.match(ficha, /Mi ficha de Gaudem.*otra ficha anterior/s);
+  assert.match(ficha, /Paso 3 tiene 10 problemas, en dos bloques de cinco/);
+  assert.match(ficha, /no guardan sesiones, notas ni resultados/);
 });
 
 test("cinco microejercicios originales con soluciones ocultas y claves verificadas", () => {
-  assert.equal((ficha.match(/<details>/g) || []).length, 5);
-  assert.equal((ficha.match(/<\/details>/g) || []).length, 5);
+  assert.equal((ficha.match(/<summary>💡 Una pista<\/summary>/g) || []).length, 5);
+  assert.equal((ficha.match(/<summary>🧩 Ver cómo se resuelve<\/summary>/g) || []).length, 5);
+  assert.equal((ficha.match(/<form class="ruta-reto"/g) || []).length, 5);
   assert.equal(63480 + 10 - 100, 63390);
   assert.equal(429 - 386, 43);
   assert.equal(456 / 8, 57);
@@ -57,4 +58,26 @@ test("cinco microejercicios originales con soluciones ocultas y claves verificad
   assert.match(ficha, /21 libros/);
   assert.match(ficha, /101 sobres/);
   assert.doesNotMatch(ficha, /<img[^>]+(?:COLEGIO\.pdf|escanead|respuesta-manuscrita)/i);
+});
+
+
+test("recorrido accesible: tres paradas y un reto visible por vez, con ayuda opcional", () => {
+  const script = fs.readFileSync(path.join(dir, "matematicas-2026-12-10/ruta-matematica.js"), "utf8");
+  const estilos = fs.readFileSync(path.join(dir, "matematicas-2026-12-10/ruta-matematica.css"), "utf8");
+  assert.equal((ficha.match(/data-panel="/g) || []).length, 3);
+  assert.equal((ficha.match(/data-marcar="/g) || []).length, 3);
+  assert.deepEqual([...ficha.matchAll(/data-respuesta="(\d+)"/g)].map(x => Number(x[1])), [43, 57, 63390, 21, 101]);
+  assert.match(script, /form\.ruta-reto/);
+  assert.match(script, /reto\.hidden = i !== indice/);
+  assert.match(script, /panel\.hidden = panel\.dataset\.panel !== id/);
+  assert.match(script, /aria-valuenow/);
+  assert.match(script, /aria-pressed/);
+  assert.match(script, /lector-texto\.js/);
+  assert.match(ficha, /aria-live="polite"/);
+  assert.match(estilos, /\.ruta-mates \[hidden\]\{display:none!important\}/);
+  assert.match(estilos, /prefers-reduced-motion/);
+  assert.match(estilos, /max-width:650px/);
+  assert.doesNotMatch(script, /localStorage|sessionStorage|Firestore|guardarSesionAcademica/);
+  const sinImport = script.replace(/import\s+\{[^}]+\}\s+from\s+["'][^"']+["'];/, "");
+  assert.doesNotThrow(() => new Function(sinImport));
 });
