@@ -1,6 +1,16 @@
 /* Selección del Product Owner. Rutas relativas a este catálogo, no al navegador. */
 export const MATERIALES_PLAN = Object.freeze([
   {
+    id: "mates-operaciones-numeracion-problemas-2026-12-10",
+    inicio: "2026-12-07", fin: "2026-12-13",
+    materia: "Matemáticas", tema: "Operaciones, numeración y problemas", icono: "🧮",
+    titulo: "Plan Semanal · Matemáticas · 10 de diciembre",
+    descripcion: "Refuerzo prioritario de operaciones, rectas y orden de números, y problemas. Enlaces a Temas de Academia y cinco ejercicios originales breves.",
+    fuente: "COLEGIO.pdf · ficha fechada el 10/12/2026",
+    procedencia: "Colegio Gaudem · Plan Semanal · Adaptación Significativa",
+    ruta: "./matematicas-2026-12-10/"
+  },
+  {
     id: "mates-potencias-2026-11-02", inicio: "2026-11-02", fin: "2026-11-09",
     materia: "Matemáticas", tema: "Potencias", temaId: "6-mates-potencias", icono: "🔢",
     titulo: "Potencias · ANS", descripcion: "Nueve ejercicios: conecta potencia, multiplicación, lectura y valor.",
