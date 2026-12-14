@@ -39,7 +39,7 @@ test("la orientación reutiliza recursos auténticos y no duplica el Tema", () =
     if (fs.statSync(destino).isDirectory()) assert.ok(fs.existsSync(path.join(destino, "index.html")));
   }
   assert.match(ficha, /Mi ficha de Gaudem.*otro material escolar anterior/s);
-  assert.match(ficha, /El Paso 3 ofrece diez situaciones en dos bloques de cinco/);
+  assert.match(ficha, /el Paso 3 ofrece diez situaciones en dos bloques de cinco/i);
   assert.match(ficha, /Esta página semanal no guarda/);
 });
 
