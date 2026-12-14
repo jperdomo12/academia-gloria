@@ -4,8 +4,8 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-PLAN_SEMANAL_6TO.md` |
-| **Versión** | 2.1-rc2 (candidata #290) |
-| **Estado** | Versión 2.0 publicada; mejora de experiencia #290 candidata, pendiente de aprobación e integración |
+| **Versión** | 2.1 |
+| **Estado** | Publicada para validación familiar · no declarada estable |
 | **Última actualización** | 14/12/2026 |
 | **Propietario** | Experiencia curricular · 6.º de Primaria |
 | **Responsables** | Product Owner + AI Collaborator |
@@ -24,6 +24,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 2.1 | 14/12/2026 | Product Owner + AI Collaborator | Cierre de Issue #290: PR #292 aprobada e integrada en `f7ccc952034fb2953de0428614feab7b16aca198`; Pages run #49381673217 `success` y guía pública «Mi ruta matemática» accesible. DESA: 34/34 Node, tres suites DOM, Chromium 320/390/768/1024/1440, teclado/foco/axe; cinco retos y seguimiento temporal conservados. Revisión familiar, voz y cuenta reales pendientes; no estable. |
 | 2.1-rc2 | 14/12/2026 | Product Owner + AI Collaborator | Revisión de PR #292 sobre su rama existente: navegación de retorno y CTA, numeración local clara, entrada entera segura, pistas accesibles voluntarias, contraste y lectura con parada/cancelación. 34 pruebas Node, tres suites DOM integradas de regresión y navegador Chromium 320–1440 con revisión visual y axe. Sin merge/publicación; voz física, identidad real y uso familiar pendientes. |
 | 2.1-rc | 14/12/2026 | Product Owner + AI Collaborator | Issue #290: revisión familiar de la ficha semanal de Matemáticas por exceso de texto y escasa motivación. Candidata «Mi ruta matemática»: tres paradas, un reto por vez, navegación y avance manual temporal, voz compartida, pistas y feedback numérico sin nota. PR pendiente; sin publicación ni uso familiar validados. |
 | 2.0 | 14/12/2026 | Product Owner + AI Collaborator | Issue #287: guía curada del Plan Semanal de Matemáticas 10/12/2026, enlaces a Temas existentes, prioridad pedagógica de operaciones comunicada por familia tras reunión con Pilar y cinco refuerzos originales breves. PR #288 aprobada e integrada (merge `8d4d27db`); Pages run #49362560361 success; página publicada y accesible; uso real pendiente. |
@@ -445,11 +446,11 @@ Fuente propietaria: `SPEC-MATEMATICAS_6TO_POTENCIAS.md`. Material `6_PS_ANS_Pote
 **Pruebas y restricciones:** comprobar enlaces desde la nueva carpeta y existencia del destino real, etiquetas y orden de la semana, renovación de caché del catálogo, claves independientes de las cinco microactividades, lectura/responsive/teclado de `details/summary` y retorno a Plan Semanal. Prueba automatizada propietaria: `tests/plan-semanal-mates-2026-12-10.test.mjs`. No hay cambios en Firestore, Misiones, bancos, fuentes docentes ni persistencia. **Estado: integrada en `main` por PR #288 aprobada (`8d4d27db133fdb44556c0453dd12c79ef4b74808`); despliegue Pages #49362560361 `success` y página pública comprobada accesible con título y contenido. Verificaciones estáticas 13/13 y rutas internas 5/5 realizadas. NO se ha ejecutado la prueba Node incluida ni se han verificado responsive, voz, roles o uso familiar en navegador autenticado; no declarar estabilidad.**
 
 
-## Evolución de experiencia · Matemáticas 10/12/2026 · Issue #290 · candidata
+## Evolución de experiencia · Matemáticas 10/12/2026 · Issue #290 · publicada para validación familiar
 
 **Observación de uso familiar:** la primera versión publicada del Plan Semanal resulta informativa, pero excesivamente extensa y poco estimulante para seguirla de forma autónoma. Se aprueba plantear una guía progresiva **sin cambiar contenidos escolares, Temas ni evidencias**.
 
-**Contrato de experiencia candidato:**
+**Contrato de experiencia publicado:**
 
 - **«Mi ruta matemática»** sustituye la presentación de cinco secciones largas por un mapa de **tres paradas**: 1) Operaciones —prioridad de refuerzo—, 2) Números, 3) Problemas. Solo la parada elegida es visible; se puede cambiar de parada sin penalización ni obligación de completar todo de una vez.
 - **Un reto visible a la vez** dentro de las paradas con dos ejercicios, con botones anterior/siguiente y foco accesible. Los cinco retos originales de Academia se conservan con sus claves: déficit de asientos 43, división exacta 57, saltos hasta 63.390, grupos 21, dos pasos 101. Se sitúan junto al contenido que refuerzan, no al final en una lista única.
@@ -483,6 +484,6 @@ Se retoma el head `8107eaca017456a99d198264a2f5744e4037e5d4` de `feat/plan-seman
 
 **Reproducción del navegador:** Playwright como dependencia externa de QA, `NODE_PATH=/ruta/node_modules CHROMIUM_EXECUTABLE=/ruta/chromium node tests/plan-semanal-mates-ruta-browser.cjs`. Opciones `QA_FONT_DIR`, `QA_AXE` y `QA_IMAGES` documentadas en la cabecera del test; no se añaden dependencias al producto. La prueba sirve el checkout y usa la cabecera compartida en su modo Vista previa; solo el timeout/identidad y el backend Web Speech se controlan en QA. Los eventos de ocultación/salida y callbacks de voz se señalan de forma controlada. El destino de la pestaña auxiliar se sustituye después de verificar su ruta HTTP; no se atribuye prueba autenticada completa de esos recursos.
 
-**Límites reales y siguiente paso:** no se ha escuchado físicamente la voz en el dispositivo habitual, ni validado una sesión autenticada/Persona Activa/Rules desplegadas. No hay cambios en esos contratos. Pendientes aprobación del Product Owner, integración/publicación posterior y uso con Gloria para valorar comprensión, motivación y autonomía. No declarar estabilidad ni convertir marcas visuales en evidencia académica.
+**Límites reales y siguiente paso:** no se ha escuchado físicamente la voz en el dispositivo habitual, ni validado una sesión autenticada/Persona Activa/Rules desplegadas. No hay cambios en esos contratos. Con aprobación expresa del Product Owner, la PR #292 quedó integrada y publicada. Sigue pendiente el uso con Gloria para valorar comprensión, motivación y autonomía. No declarar estabilidad ni convertir marcas visuales en evidencia académica.
 
-**Estado:** candidata revisada en la misma **PR #292**. **Sin merge ni publicación hasta aprobación expresa del Product Owner.**
+**Estado:** PR #292 aprobada e integrada en `main` mediante merge `f7ccc952034fb2953de0428614feab7b16aca198`. GitHub Pages #49381673217 `success` y la página pública «Mi ruta matemática» verificada accesible el 14/12/2026. Revisión familiar real, voz física y cuenta habitual pendientes. **Publicada para validación familiar, no declarada estable.**
