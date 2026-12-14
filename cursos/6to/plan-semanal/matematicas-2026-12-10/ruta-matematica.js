@@ -97,6 +97,42 @@ document.querySelectorAll("form.ruta-reto").forEach(formulario => {
   entrada.setAttribute("aria-label", etiqueta);
 });
 
+/* En las paradas con dos ejercicios, mostramos uno cada vez para reducir distracciones. */
+document.querySelectorAll(".ruta-retos").forEach(grupo => {
+  const retos = [...grupo.querySelectorAll("form.ruta-reto")];
+  if (retos.length < 2) return;
+  let indice = 0;
+  const navegacion = document.createElement("nav");
+  navegacion.className = "ruta-retos-nav";
+  navegacion.setAttribute("aria-label", "Navegación entre retos de esta parada");
+  const posicion = document.createElement("p");
+  posicion.className = "ruta-retos-nav__posicion";
+  const anterior = document.createElement("button");
+  anterior.type = "button";
+  anterior.textContent = "← Reto anterior";
+  const siguiente = document.createElement("button");
+  siguiente.type = "button";
+  siguiente.textContent = "Siguiente reto →";
+  navegacion.append(posicion, anterior, siguiente);
+  grupo.after(navegacion);
+  function actualizar(enfocar = false) {
+    retos.forEach((reto, i) => { reto.hidden = i !== indice; });
+    posicion.textContent = "Reto " + (indice + 1) + " de " + retos.length;
+    anterior.disabled = indice === 0;
+    siguiente.disabled = indice === retos.length - 1;
+    if (enfocar) {
+      const titulo = retos[indice].querySelector("h3");
+      if (titulo) {
+        titulo.tabIndex = -1;
+        titulo.focus();
+      }
+    }
+  }
+  anterior.addEventListener("click", () => { if (indice > 0) { indice--; actualizar(true); } });
+  siguiente.addEventListener("click", () => { if (indice < retos.length - 1) { indice++; actualizar(true); } });
+  actualizar();
+});
+
 document.querySelectorAll("[data-escuchar]").forEach(boton => {
   if (!disponible()) {
     boton.hidden = true;
@@ -108,7 +144,7 @@ document.querySelectorAll("[data-escuchar]").forEach(boton => {
     const lectura = [
       panel.querySelector("h2")?.textContent,
       panel.querySelector(".ruta-instruccion")?.textContent,
-      ...[...panel.querySelectorAll(".ruta-reto h3, .ruta-reto .ruta-enunciado")].map(elemento => elemento.textContent)
+      ...[...panel.querySelectorAll(".ruta-reto:not([hidden]) h3, .ruta-reto:not([hidden]) .ruta-enunciado")].map(elemento => elemento.textContent)
     ].filter(Boolean).join(". ");
     escuchar(lectura, { idioma:"es-ES", velocidad:0.84 });
   });
