@@ -4,10 +4,10 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/project/ACADEMIA_GLORIA_HANDOFF_PLANTILLA.md` |
-| **Versión** | 3.101 |
+| **Versión** | 3.102 |
 | **Estado** | Activo · Fase de uso prioritario 2026–2027 |
 | **Fecha de origen** | 03/09/2026 |
-| **Última actualización** | 24/11/2026 |
+| **Última actualización** | 14/12/2026 |
 | **Propietario** | Gobierno y Continuidad del Proyecto |
 | **Responsables** | Product Owner + AI Collaborator |
 | **Ámbito** | Continuidad operativa entre chats, personas o IA sin reconstruir conversaciones anteriores |
@@ -31,6 +31,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 3.102 | 14/12/2026 | Product Owner + AI Collaborator | Cierra #287 · Plan Semanal Matemáticas fechado 10/12: PR #288 aprobada e integrada en `8d4d27db133fdb44556c0453dd12c79ef4b74808`; Pages run #49362560361 `success`; guía pública `/cursos/6to/plan-semanal/matematicas-2026-12-10/` accesible. Enlaces a Matezonas/operaciones, numeración y problemas; 5 refuerzos originales, sin nueva persistencia ni publicar PDF. 13 comprobaciones estáticas y 5 rutas verificadas; prueba Node, responsive, navegador autenticado y uso real con Gloria pendientes, no estable. SPEC Plan Semanal 2.0. |
 | 3.101 | 24/11/2026 | Product Owner + AI Collaborator | Cierra #284 · Gestión de Misiones: PR #285 aprobada por el Product Owner e integrada en `587554ef8a70f3812fc1aef98dbcc97ec004357a`. Pages #888/run `45501569046` success; cinco archivos de producto públicos HTTP 200 e idénticos al árbol aprobado. 65 Node y suite integrada DOM repetidos antes del merge; siete suites DOM del head aprobado superadas. Sin integración/publicación pendiente; visibilidad nativa, responsive y prueba familiar pendientes, sin declarar estabilidad. |
 | 3.100 | 24/11/2026 | Product Owner + AI Collaborator | Candidata #284 de formulario: hidden scoped, notificación de recurso final y actualización agrupada de recorridos/textos/preview, restauración y tokens de cargas antiguas; caché renovada. 65 Node y siete suites DOM, reproducción del resumen erróneo contra main; navegador bloqueado. PR independiente pendiente de aprobación, sin merge/publicación. |
 | 3.99 | 24/11/2026 | Product Owner + AI Collaborator | Cierra #277/#281 · Matemáticas: Product Owner aprueba #282; integrada en `13d5dd11953028a2996d20df5c9a08c967332d7d`. Pages #886/run `45489952502` success y doce archivos públicos de producto HTTP 200 e idénticos al árbol aprobado. 63/63 Node y las dos suites DOM de Matemáticas repetidas antes del merge; las seis suites DOM del head aprobado superadas. Sin integración/publicación pendiente; navegador/voz/permisos reales y prueba familiar pendientes, no estable. |
