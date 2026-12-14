@@ -4,7 +4,7 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/project/ACADEMIA_GLORIA_HANDOFF_PLANTILLA.md` |
-| **Versión** | 3.103 |
+| **Versión** | 3.104 |
 | **Estado** | Activo · Fase de uso prioritario 2026–2027 |
 | **Fecha de origen** | 03/09/2026 |
 | **Última actualización** | 14/12/2026 |
@@ -31,6 +31,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 3.104 | 14/12/2026 | Product Owner + AI Collaborator | Cierra #290 / PR #292 aprobada e integrada en `f7ccc952034fb2953de0428614feab7b16aca198`. Pages run #49381673217 `success`, «Mi ruta matemática» publicada y verificada en `/cursos/6to/plan-semanal/matematicas-2026-12-10/`. Tres paradas y un reto visible por vez, cinco ejercicios originales, voz compartida con control de parada, pistas y progreso manual temporal; sin cambios de Misiones/sesiones/Firestore ni PDF publicado. Evidencias previas de DESA: 34 Node + tres suites DOM y Chromium 320–1440 con revisión visual/accesibilidad. SPEC Plan Semanal 2.1. Uso familiar, voz y cuenta real pendientes; no estable. |
 | 3.103 | 14/12/2026 | Product Owner + AI Collaborator | Retoma y revisa PR #292 / Issue #290 en la rama existente: CTA/retorno/foco, contraste, enteros, pistas voluntarias accesibles y cancelación de voz. 34 Node + tres suites DOM de regresión + Chromium real local/Pages y revisión visual 320/390/768/1024/1440; axe sin infracciones en main de las tres paradas. SPEC Plan Semanal 2.1-rc2. Candidata sin integrar/publicar; aprobación expresa, voz física, cuenta real y uso de Gloria pendientes. |
 | 3.102 | 14/12/2026 | Product Owner + AI Collaborator | Cierra #287 · Plan Semanal Matemáticas fechado 10/12: PR #288 aprobada e integrada en `8d4d27db133fdb44556c0453dd12c79ef4b74808`; Pages run #49362560361 `success`; guía pública `/cursos/6to/plan-semanal/matematicas-2026-12-10/` accesible. Enlaces a Matezonas/operaciones, numeración y problemas; 5 refuerzos originales, sin nueva persistencia ni publicar PDF. 13 comprobaciones estáticas y 5 rutas verificadas; prueba Node, responsive, navegador autenticado y uso real con Gloria pendientes, no estable. SPEC Plan Semanal 2.0. |
 | 3.101 | 24/11/2026 | Product Owner + AI Collaborator | Cierra #284 · Gestión de Misiones: PR #285 aprobada por el Product Owner e integrada en `587554ef8a70f3812fc1aef98dbcc97ec004357a`. Pages #888/run `45501569046` success; cinco archivos de producto públicos HTTP 200 e idénticos al árbol aprobado. 65 Node y suite integrada DOM repetidos antes del merge; siete suites DOM del head aprobado superadas. Sin integración/publicación pendiente; visibilidad nativa, responsive y prueba familiar pendientes, sin declarar estabilidad. |
