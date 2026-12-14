@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#6f7b43">
-  <title>Matemáticas · Plan Semanal 10/12/2026 | Academia Gloria Valentina</title>
-  <meta name="description" content="Plan Semanal de Matemáticas de 6.º: operaciones prioritarias, numeración, problemas y refuerzo breve enlazado a los recursos de Academia.">
+  <meta name="theme-color" content="#4a7659">
+  <title>Mi ruta matemática · Plan Semanal 10/12/2026 | Academia Gloria Valentina</title>
+  <meta name="description" content="Mi ruta matemática: tres paradas para comprender operaciones, explorar números y resolver problemas. Apoyos, pistas y progreso visible.">
   <link rel="icon" type="image/png" href="../../../../assets/iconos/icono-principal.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,97 +15,216 @@
   <link rel="stylesheet" href="../../../../compartido/css/navegacion-global.css?v=7">
   <link rel="stylesheet" href="../../../../compartido/css/grid-tarjetas-academia.css">
   <link rel="stylesheet" href="../../../../cursos/6to/portal-curso.css">
-  <link rel="stylesheet" href="../../../../cursos/6to/plan-semanal/plan-semanal.css?v=4">
+  <link rel="stylesheet" href="../plan-semanal.css?v=4">
+  <link rel="stylesheet" href="./ruta-matematica.css?v=1">
 </head>
-<body class="curso6-portal" data-page-title="Plan Semanal · Matemáticas" data-page-icon="🧮" data-nav-back="../index.html">
-<main class="curso6-shell plan-documento">
-  <header class="curso6-hero">
-    <div class="curso6-hero__contenido">
-      <p class="curso6-sobrelinea">6.º de Primaria · Matemáticas · Plan Semanal</p>
-      <h1>Operaciones, números y problemas</h1>
-      <p class="curso6-hero__lema">Primero entiendo. Después calculo. Por último compruebo.</p>
-      <p class="curso6-hero__texto">Material del colegio fechado el <time datetime="2026-12-10">10 de diciembre de 2026</time>. Organizamos sus ocho apartados y conectamos cada uno con las actividades que ya existen en Academia.</p>
-      <div class="curso6-chips"><span class="curso6-chip">🧮 Operaciones primero</span><span class="curso6-chip">🔢 Números hasta 100.000</span><span class="curso6-chip">🧠 Problemas con sentido</span></div>
+<body class="curso6-portal" data-page-title="Mi ruta matemática" data-page-icon="🌟" data-nav-back="../index.html">
+<a class="ruta-saltar" href="#rutaActual">Saltar a la actividad</a>
+<main class="curso6-shell plan-documento ruta-mates" id="contenido">
+  <header class="ruta-hero">
+    <div>
+      <p class="ruta-kicker">✏️ 6.º · Matemáticas · Plan Semanal del 10 de diciembre</p>
+      <h1>¡Mi ruta matemática!</h1>
+      <p class="ruta-hero__lema">Puedo descubrirlo paso a paso.</p>
+      <p class="ruta-hero__idea"><strong>👀 Miro</strong> <span aria-hidden="true">→</span> <strong>🧠 Pienso</strong> <span aria-hidden="true">→</span> <strong>✅ Compruebo</strong></p>
+      <p>Hoy tengo tres paradas. Puedo pedir pistas, volver a intentarlo y seguir a mi ritmo.</p>
+      <a class="ruta-hero__cta" href="#rutaActual">Empezar por las operaciones <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="ruta-hero__arte" aria-hidden="true">
+      <span class="ruta-arte__estrella">✦</span>
+      <span class="ruta-arte__centro">🔎</span>
+      <span class="ruta-arte__numero">8 × 7</span>
+      <span class="ruta-arte__simbolo">＋ −</span>
+      <span class="ruta-arte__estrella ruta-arte__estrella--dos">✦</span>
     </div>
   </header>
 
-  <aside class="curso6-superficie plan-cuaderno" aria-labelledby="planNota">
-    <h2 id="planNota">Cómo usar este plan</h2>
-    <p>En la ficha del cole aparecen rectas numéricas, comparación, ordenación, saltos y cuatro problemas. Practica primero las <strong>operaciones</strong>; después utiliza los enlaces de numeración y problemas según lo que necesites reforzar.</p>
-    <p>La ficha está fechada el 10/12/2026; Academia la agrupa en la semana del 7 al 13 de diciembre. Ese intervalo no es una fecha de entrega indicada por el colegio.</p>
-  </aside>
-
-  <section class="curso6-superficie plan-bloque" aria-labelledby="operaciones">
-    <h2 id="operaciones">1 · 🧮 Operaciones: prioridad de refuerzo</h2>
-    <p>Practica la <strong>resta con llevadas</strong>, las <strong>divisiones exactas</strong>, la multiplicación en grupos iguales y la combinación <strong>multiplicar → sumar</strong>. No basta con acertar el resultado: explica por qué has elegido esa operación y compruébala.</p>
-    <div class="plan-acciones">
-      <a class="boton-academia" href="../../zonas/matezonas/dale-al-coco-zonas-1/">Practicar en Matezonas →</a>
-      <a class="boton-academia" href="../../../../herramientas/matematicas/sentido-operaciones/">El sentido de las operaciones →</a>
+  <section class="ruta-mapa curso6-superficie" aria-labelledby="rutaTitulo">
+    <div class="ruta-mapa__intro">
+      <div>
+        <p class="ruta-sobrelinea">Mi pequeño plan</p>
+        <h2 id="rutaTitulo">Tres paradas, una cada vez</h2>
+      </div>
+      <p class="ruta-contador" id="rutaConteo" role="status" aria-live="polite">0 de 3 paradas practicadas</p>
     </div>
-    <p class="plan-procedencia">En Matezonas, abre <strong>Material → Matezona de operaciones</strong>. Las operaciones del documento del 10/12 no son la ficha de operaciones publicada anteriormente en Matezonas.</p>
-    <p><strong>Compruebo:</strong> resta → sumo diferencia y sustraendo; división exacta → multiplico cociente y divisor; multiplicación → reconozco cuántos grupos iguales hay.</p>
+    <div class="ruta-barra" role="progressbar" aria-label="Paradas marcadas como practicadas" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="rutaProgreso"><span id="rutaProgresoFill"></span></div>
+    <nav class="ruta-mapa__pasos" aria-label="Elegir parada de práctica">
+      <button type="button" class="ruta-paso" data-ir="operaciones" aria-current="step">
+        <span class="ruta-paso__icono" aria-hidden="true">🧮</span>
+        <span class="ruta-paso__texto"><small>Parada 1</small><strong>Operaciones</strong><span data-indicador="operaciones">Por practicar</span></span>
+      </button>
+      <button type="button" class="ruta-paso" data-ir="numeros">
+        <span class="ruta-paso__icono" aria-hidden="true">🔢</span>
+        <span class="ruta-paso__texto"><small>Parada 2</small><strong>Números</strong><span data-indicador="numeros">Por practicar</span></span>
+      </button>
+      <button type="button" class="ruta-paso" data-ir="problemas">
+        <span class="ruta-paso__icono" aria-hidden="true">🧠</span>
+        <span class="ruta-paso__texto"><small>Parada 3</small><strong>Problemas</strong><span data-indicador="problemas">Por practicar</span></span>
+      </button>
+    </nav>
+    <p class="ruta-mapa__nota"><icono aria-hidden="true">✓</icono> Puedes marcar cada parada cuando hayas practicado. <strong>Estas marcas son solo una ayuda visual en esta visita</strong>; las Misiones se registran en las actividades oficiales.</p>
   </section>
 
-  <section class="curso6-superficie plan-bloque" aria-labelledby="numeracion">
-    <h2 id="numeracion">2 · 🔢 Numeración: rectas, comparación y saltos</h2>
-    <p><strong>Ficha del cole, apartados 1–4 (págs. 1–2):</strong> completar rectas numéricas, comparar cifras, ordenar de menor a mayor y calcular cuánto aumenta o disminuye un número al sumar o restar 10, 100 y 1.000.</p>
-    <p>En el Tema existente de Academia busca especialmente <strong>Comparo</strong> y <strong>Salto</strong>. Allí se practica, entre otros, el mismo orden ascendente de cuatro números de la ficha y saltos de 100 y 1.000.</p>
-    <div class="plan-acciones">
-      <a class="boton-academia" href="../../mates/numeros-hasta-100000/">Entrar a Números hasta 100.000 →</a>
+  <div id="rutaActual">
+    <section class="ruta-panel curso6-superficie" data-panel="operaciones" aria-labelledby="tituloOperaciones">
+      <header class="ruta-panel__cabecera">
+        <div><p class="ruta-sobrelinea">Parada 1 de 3 · Empezamos aquí</p><h2 id="tituloOperaciones" tabindex="-1">🧮 ¡Las operaciones tienen sentido!</h2>
+          <p class="ruta-instruccion">Primero descubro qué operación necesito. Después hago la cuenta y la compruebo.</p>
+        </div>
+        <button type="button" class="ruta-voz" data-escuchar="operaciones">🔊 Escuchar esta parada</button>
+      </header>
+      <ol class="ruta-estrategia" aria-label="Cómo resolver"><li><b>1</b> Leo la pregunta</li><li><b>2</b> Elijo la operación</li><li><b>3</b> Compruebo el resultado</li></ol>
+      <div class="ruta-retos">
+        <form class="ruta-reto" data-respuesta="43" novalidate>
+          <p class="ruta-reto__etiqueta">Reto 1 · ¿Cuánto falta?</p>
+          <h3 id="retoButacas">🎬 El cine</h3>
+          <p class="ruta-enunciado">Hay <strong>386 asientos</strong> y llegan <strong>429 personas</strong>. ¿Cuántos asientos faltan?</p>
+          <label for="respuestaButacas">Escribo cuántos asientos faltan</label>
+          <div class="ruta-reto__entrada"><input id="respuestaButacas" type="text" inputmode="numeric" autocomplete="off" placeholder="Mi número" aria-describedby="ayudaButacas" required><button type="submit">Comprobar</button></div>
+          <p class="ruta-reto__feedback" role="status" aria-live="polite"></p>
+          <div class="ruta-reto__ayudas">
+            <details><summary>💡 Una pista</summary><p id="ayudaButacas">Si hay más personas que asientos, calcula la diferencia. ¿Qué número es mayor?</p></details>
+            <details><summary>🧩 Ver cómo se resuelve</summary><p>429 − 386 = <strong>43 asientos</strong>. Compruebo: 386 + 43 = 429.</p></details>
+          </div>
+        </form>
+        <form class="ruta-reto" data-respuesta="57" novalidate>
+          <p class="ruta-reto__etiqueta">Reto 2 · Reparto exacto</p>
+          <h3 id="retoCajas">📦 Las cajas</h3>
+          <p class="ruta-enunciado">Tenemos <strong>456 piezas</strong>. En cada caja caben <strong>8 piezas</strong>. ¿Cuántas cajas llenamos?</p>
+          <label for="respuestaCajas">Escribo cuántas cajas se llenan</label>
+          <div class="ruta-reto__entrada"><input id="respuestaCajas" type="text" inputmode="numeric" autocomplete="off" placeholder="Mi número" aria-describedby="ayudaCajas" required><button type="submit">Comprobar</button></div>
+          <p class="ruta-reto__feedback" role="status" aria-live="polite"></p>
+          <div class="ruta-reto__ayudas">
+            <details><summary>💡 Una pista</summary><p id="ayudaCajas">Busca cuántos grupos iguales de ocho caben en 456. Es una división.</p></details>
+            <details><summary>🧩 Ver cómo se resuelve</summary><p>456 ÷ 8 = <strong>57 cajas</strong>. Compruebo: 57 × 8 = 456. No sobra nada.</p></details>
+          </div>
+        </form>
+      </div>
+      <aside class="ruta-enlaces">
+        <h3>🌟 ¿Quiero seguir entrenando?</h3>
+        <p>En Matezonas puedo practicar operaciones con pistas.</p>
+        <div class="ruta-enlaces__botones">
+          <a href="../../zonas/matezonas/dale-al-coco-zonas-1/" target="academia-ruta-matematica" rel="opener">Ir a Matezonas <span aria-hidden="true">↗</span></a>
+          <a href="../../../../herramientas/matematicas/sentido-operaciones/" target="academia-ruta-matematica" rel="opener">Entender las operaciones <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="ruta-enlaces__nota">En Matezonas: Material → Matezona de operaciones. Se abre otra pestaña; vuelve aquí cuando termines.</p>
+      </aside>
+      <footer class="ruta-panel__pie">
+        <button type="button" class="ruta-marcar" data-marcar="operaciones" aria-pressed="false">✓ Ya practiqué esta parada</button>
+        <button type="button" class="ruta-siguiente" data-ir="numeros">Siguiente: números <span aria-hidden="true">→</span></button>
+      </footer>
+    </section>
+
+    <section class="ruta-panel curso6-superficie" data-panel="numeros" aria-labelledby="tituloNumeros">
+      <header class="ruta-panel__cabecera">
+        <div><p class="ruta-sobrelinea">Parada 2 de 3 · Sigo descubriendo</p><h2 id="tituloNumeros" tabindex="-1">🔢 ¡Doy saltos con los números!</h2>
+          <p class="ruta-instruccion">Miro qué cambia cuando sumo o resto 10, 100 o 1.000.</p>
+        </div>
+        <button type="button" class="ruta-voz" data-escuchar="numeros">🔊 Escuchar esta parada</button>
+      </header>
+      <div class="ruta-recta" aria-label="Ejemplo de salto de 100: de 43.550 a 43.650">
+        <span>43.550</span><strong aria-hidden="true">+ 100 →</strong><span>43.650</span>
+      </div>
+      <div class="ruta-retos ruta-retos--uno">
+        <form class="ruta-reto" data-respuesta="63390" novalidate>
+          <p class="ruta-reto__etiqueta">Reto 3 · Saltos</p>
+          <h3>🚀 Dos saltos</h3>
+          <p class="ruta-enunciado">Empiezo en <strong>63.480</strong>. Sumo <strong>10</strong> y después resto <strong>100</strong>. ¿A qué número llego?</p>
+          <label for="respuestaSalto">Escribo el número de llegada</label>
+          <div class="ruta-reto__entrada"><input id="respuestaSalto" type="text" inputmode="numeric" autocomplete="off" placeholder="Mi número" aria-describedby="ayudaSalto" required><button type="submit">Comprobar</button></div>
+          <p class="ruta-reto__feedback" role="status" aria-live="polite"></p>
+          <div class="ruta-reto__ayudas">
+            <details><summary>💡 Una pista</summary><p id="ayudaSalto">Haz primero +10. Con el número nuevo, haz −100. Mira qué cifras cambian.</p></details>
+            <details><summary>🧩 Ver cómo se resuelve</summary><p>63.480 + 10 = 63.490. Después, 63.490 − 100 = <strong>63.390</strong>.</p></details>
+          </div>
+        </form>
+      </div>
+      <aside class="ruta-enlaces">
+        <h3>🧩 ¿Y los números de la ficha?</h3>
+        <p>En Números hasta 100.000 encuentro «Comparo» y «Salto»: rectas, números mayores y menores, y orden ascendente.</p>
+        <div class="ruta-enlaces__botones">
+          <a href="../../mates/numeros-hasta-100000/" target="academia-ruta-matematica" rel="opener">Explorar números <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="ruta-enlaces__nota">Los apartados 1–4 de la ficha del colegio trabajan estas ideas.</p>
+      </aside>
+      <footer class="ruta-panel__pie">
+        <button type="button" class="ruta-marcar" data-marcar="numeros" aria-pressed="false">✓ Ya practiqué esta parada</button>
+        <button type="button" class="ruta-siguiente" data-ir="problemas">Siguiente: problemas <span aria-hidden="true">→</span></button>
+      </footer>
+    </section>
+
+    <section class="ruta-panel curso6-superficie" data-panel="problemas" aria-labelledby="tituloProblemas">
+      <header class="ruta-panel__cabecera">
+        <div><p class="ruta-sobrelinea">Parada 3 de 3 · ¡Ya casi está!</p><h2 id="tituloProblemas" tabindex="-1">🧠 ¡Puedo resolver historias!</h2>
+          <p class="ruta-instruccion">Busco los datos y la pregunta. A veces necesito una operación; otras veces, dos.</p>
+        </div>
+        <button type="button" class="ruta-voz" data-escuchar="problemas">🔊 Escuchar esta parada</button>
+      </header>
+      <div class="ruta-preguntas"><span>❓ ¿Qué sé?</span><span>🎯 ¿Qué me piden?</span><span>🧮 ¿Qué hago primero?</span></div>
+      <div class="ruta-retos">
+        <form class="ruta-reto" data-respuesta="21" novalidate>
+          <p class="ruta-reto__etiqueta">Reto 4 · Grupos iguales</p>
+          <h3>📚 Los libros</h3>
+          <p class="ruta-enunciado">Hay <strong>3 mesas</strong>. En cada mesa hay <strong>7 libros</strong>. ¿Cuántos libros hay en total?</p>
+          <label for="respuestaLibros">Escribo cuántos libros hay</label>
+          <div class="ruta-reto__entrada"><input id="respuestaLibros" type="text" inputmode="numeric" autocomplete="off" placeholder="Mi número" aria-describedby="ayudaLibros" required><button type="submit">Comprobar</button></div>
+          <p class="ruta-reto__feedback" role="status" aria-live="polite"></p>
+          <div class="ruta-reto__ayudas">
+            <details><summary>💡 Una pista</summary><p id="ayudaLibros">Son tres grupos de siete. Piensa en 7 + 7 + 7.</p></details>
+            <details><summary>🧩 Ver cómo se resuelve</summary><p>3 × 7 = <strong>21 libros</strong>. También 7 + 7 + 7 = 21. No se calcula 3 + 7.</p></details>
+          </div>
+        </form>
+        <form class="ruta-reto" data-respuesta="101" novalidate>
+          <p class="ruta-reto__etiqueta">Reto 5 · Dos pasos</p>
+          <h3>✉️ Los sobres</h3>
+          <p class="ruta-enunciado">Llegan <strong>6 cajas</strong> con <strong>9 sobres</strong> cada una. Ya había <strong>47 sobres</strong>. ¿Cuántos hay ahora?</p>
+          <label for="respuestaSobres">Escribo cuántos sobres hay ahora</label>
+          <div class="ruta-reto__entrada"><input id="respuestaSobres" type="text" inputmode="numeric" autocomplete="off" placeholder="Mi número" aria-describedby="ayudaSobres" required><button type="submit">Comprobar</button></div>
+          <p class="ruta-reto__feedback" role="status" aria-live="polite"></p>
+          <div class="ruta-reto__ayudas">
+            <details><summary>💡 Una pista</summary><p id="ayudaSobres">Primero cuenta los sobres que llegaron. Después suma los que ya había.</p></details>
+            <details><summary>🧩 Ver cómo se resuelve</summary><p>6 × 9 = 54 sobres nuevos. Después, 54 + 47 = <strong>101 sobres</strong>. Compruebo: 101 − 47 = 54.</p></details>
+          </div>
+        </form>
+      </div>
+      <aside class="ruta-enlaces">
+        <h3>🌈 ¿Quiero seguir aprendiendo?</h3>
+        <p>En «Me preparo para los problemas» puedo practicar más historias. El Paso 3 tiene 10 problemas, en dos bloques de cinco.</p>
+        <div class="ruta-enlaces__botones">
+          <a href="../../mates/preparacion-problemas/" target="academia-ruta-matematica" rel="opener">Me preparo para los problemas <span aria-hidden="true">↗</span></a>
+          <a href="../../mates/piloto-problemas.html" target="academia-ruta-matematica" rel="opener">Entender antes de calcular <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="ruta-enlaces__nota">«Mi ficha de Gaudem» (Paso 2) pertenece a otra ficha anterior; los apartados 5–8 de este Plan Semanal son distintos.</p>
+      </aside>
+      <footer class="ruta-panel__pie">
+        <button type="button" class="ruta-marcar" data-marcar="problemas" aria-pressed="false">✓ Ya practiqué esta parada</button>
+        <button type="button" class="ruta-siguiente" data-ir="operaciones">Volver a operaciones <span aria-hidden="true">↺</span></button>
+      </footer>
+    </section>
+  </div>
+
+  <section class="ruta-cierre curso6-superficie" aria-labelledby="tituloCierre">
+    <div aria-hidden="true" class="ruta-cierre__icono">🌟</div>
+    <div>
+      <h2 id="tituloCierre">Mi esfuerzo cuenta</h2>
+      <p id="rutaMensaje">Puedo practicar una parada hoy y otra después. Lo importante es comprender cada paso.</p>
     </div>
-    <p class="plan-procedencia">Refuerzo adicional de esta ficha: saltos de ±10 y casillas vacías de una recta, sin crear otro Tema.</p>
   </section>
 
-  <section class="curso6-superficie plan-bloque" aria-labelledby="problemas">
-    <h2 id="problemas">3 · 🧠 Problemas: qué sé, qué me preguntan y qué hago</h2>
-    <p><strong>Ficha del cole, apartados 5–8 (págs. 3–4):</strong> cuántas butacas faltan, cómo repartir exactamente los cómics, contar vestidos en grupos iguales y calcular existencias después de recibir cajas nuevas.</p>
-    <p>Antes de resolver cada problema, distingue <strong>datos</strong>, <strong>pregunta final</strong> y <strong>operaciones necesarias</strong>. La respuesta debe incluir su unidad y una comprobación.</p>
-    <div class="plan-acciones">
-      <a class="boton-academia" href="../../mates/preparacion-problemas/">Me preparo para los problemas →</a>
-      <a class="boton-academia" href="../../mates/piloto-problemas.html">Entender antes de calcular →</a>
+  <details class="ruta-familia curso6-superficie">
+    <summary>👨‍👩‍👧 Para la familia · Plan escolar y seguimiento</summary>
+    <div>
+      <p><strong>Origen:</strong> Plan Semanal de Matemáticas de Gaudem, Adaptación Significativa, cuatro páginas, fechado 10/12/2026. Academia lo agrupa en la semana 7–13/12 por calendario; no es una fecha oficial de entrega.</p>
+      <p><strong>Cobertura:</strong> rectas y series, comparar/ordenar, saltos de 10/100/1.000, resta de diferencia, división exacta, grupos iguales y multiplicar seguido de sumar.</p>
+      <p><strong>Seguimiento:</strong> las tres marcas de esta página son orientativas, manuales y temporales; no guardan sesiones, notas ni resultados. Las evidencias académicas están en las Misiones/Pruebas de los recursos ya existentes. En «Me preparo para los problemas», la Misión «Compruebo que puedo» se completa al terminar dos bloques de cinco.</p>
+      <p>Los cinco retos de esta ruta son originales de Academia. No se publica la ficha escaneada ni anotaciones personales.</p>
     </div>
-    <p class="plan-procedencia">En «Me preparo para los problemas», el Paso 3 ofrece diez situaciones en dos bloques de cinco. El Paso 2 «Mi ficha de Gaudem» pertenece a otro material escolar anterior, no a esta ficha de diciembre.</p>
-  </section>
-
-  <section class="curso6-superficie plan-bloque" aria-labelledby="miniRetos">
-    <h2 id="miniRetos">4 · ✏️ Refuerzo corto · Lo intento y lo compruebo</h2>
-    <p>Estos cinco ejercicios son <strong>originales de Academia</strong>, inspirados en los tipos de razonamiento de la ficha, pero con números nuevos. Haz cada operación primero en papel o mentalmente; abre la solución solo después del intento. Puedes repetirlos sin presión.</p>
-    <ol>
-      <li><strong>Salto:</strong> parte de 63.480, suma 10 y después resta 100.
-        <details><summary>Comprobar el salto</summary><p>63.480 + 10 = 63.490; 63.490 − 100 = <strong>63.390</strong>. En cada salto cambia la posición correspondiente.</p></details>
-      </li>
-      <li><strong>¿Cuánto falta?</strong> Una sala tiene 386 asientos y llegan 429 personas. ¿Cuántos asientos adicionales se necesitan?
-        <details><summary>Comprobar la resta</summary><p>429 − 386 = <strong>43 asientos</strong>. Comprobación: 386 + 43 = 429.</p></details>
-      </li>
-      <li><strong>Reparto exacto:</strong> colocamos 456 piezas en cajas de 8. ¿Cuántas cajas se llenan?
-        <details><summary>Comprobar la división</summary><p>456 ÷ 8 = <strong>57 cajas</strong>; no sobra ninguna pieza. Comprobación: 57 × 8 = 456.</p></details>
-      </li>
-      <li><strong>Grupos iguales:</strong> tres mesas tienen 7 libros cada una. ¿Cuántos libros hay?
-        <details><summary>Comprobar la multiplicación</summary><p>3 × 7 = <strong>21 libros</strong>. También 7 + 7 + 7 = 21; no es 3 + 7.</p></details>
-      </li>
-      <li><strong>Dos pasos:</strong> llegan 6 cajas con 9 sobres cada una. Ya había 47 sobres. ¿Cuántos hay ahora?
-        <details><summary>Comprobar los dos pasos</summary><p>Primero, 6 × 9 = 54 sobres nuevos. Después, 54 + 47 = <strong>101 sobres en total</strong>. Comprobación: 101 − 47 = 54.</p></details>
-      </li>
-    </ol>
-    <p class="plan-procedencia">Este refuerzo corto no guarda respuestas ni genera una Prueba adicional.</p>
-  </section>
-
-  <section class="curso6-superficie plan-bloque" aria-labelledby="seguimiento">
-    <h2 id="seguimiento">5 · 📋 Para dejar constancia del estudio</h2>
-    <p>Esta página semanal no guarda sesiones ni resultados; el registro académico se realiza en los recursos existentes. Si la familia quiere crear Misiones con evidencia, puede utilizar:</p>
-    <ul>
-      <li><strong>Números hasta 100.000:</strong> estudiar «Comparo» y «Salto» y completar la Prueba propia del Tema.</li>
-      <li><strong>Me preparo para los problemas → Compruebo que puedo:</strong> completar sus dos bloques de cinco para la Misión específica de ese recorrido.</li>
-    </ul>
-    <p>Para el refuerzo de operaciones en Matezonas, seguir el mecanismo de seguimiento de ese recurso si está disponible; no atribuir automáticamente a esta ficha semanal un resultado que no ha registrado.</p>
-  </section>
-
-  <footer class="curso6-superficie plan-bloque">
-    <p class="plan-procedencia">Fuente: Colegio Gaudem · Plan Semanal de Matemáticas · Adaptación Significativa · documento fechado 10/12/2026, 4 páginas. Contenido de orientación y microejercicios elaborados por Academia. El documento escaneado y sus respuestas manuscritas no se publican.</p>
-    <div class="plan-acciones"><a class="boton-academia" href="../">← Volver a Plan Semanal</a></div>
-  </footer>
+  </details>
+  <footer class="ruta-pie"><a href="../">← Volver a Plan Semanal</a><span>Academia Gloria Valentina · Aprendo a mi ritmo</span></footer>
 </main>
 <script src="../../../../compartido/js/navegacion.js"></script>
 <script type="module" src="../../../../compartido/componentes/navegacion-global.js?v=7"></script>
+<script type="module" src="./ruta-matematica.js?v=1"></script>
+<noscript><p>Activa JavaScript para comprobar tus respuestas y marcar las paradas. Las pistas y los enlaces siguen disponibles.</p></noscript>
 </body>
 </html>
