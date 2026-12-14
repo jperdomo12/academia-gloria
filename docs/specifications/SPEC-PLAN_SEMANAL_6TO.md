@@ -5,7 +5,7 @@
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-PLAN_SEMANAL_6TO.md` |
 | **Versión** | 2.0 |
-| **Estado** | Materiales existentes publicados; ampliación de Matemáticas del 10/12 candidata en PR, sin integrar |
+| **Estado** | Publicada para validación familiar · no declarada estable |
 | **Última actualización** | 14/12/2026 |
 | **Propietario** | Experiencia curricular · 6.º de Primaria |
 | **Responsables** | Product Owner + AI Collaborator |
@@ -24,7 +24,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
-| 2.0 | 14/12/2026 | Product Owner + AI Collaborator | Issue #287: guía curada del Plan Semanal de Matemáticas 10/12/2026, enlaces a Temas existentes, prioridad pedagógica de operaciones comunicada por familia tras reunión con Pilar y cinco refuerzos originales breves. Candidata en rama, publicación pendiente de PR y aprobación. |
+| 2.0 | 14/12/2026 | Product Owner + AI Collaborator | Issue #287: guía curada del Plan Semanal de Matemáticas 10/12/2026, enlaces a Temas existentes, prioridad pedagógica de operaciones comunicada por familia tras reunión con Pilar y cinco refuerzos originales breves. PR #288 aprobada e integrada (merge `8d4d27db`); Pages run #49362560361 success; página publicada y accesible; uso real pendiente. |
 | 1.9 | 03/11/2026 | Product Owner + AI Collaborator | Publica y verifica Matemáticas · Potencias ANS mediante #242 / Pages #851; conserva Nutrición, RAP y retorno. Validación familiar y contraste visual directo con PDF pendientes. |
 | 1.8 | 03/11/2026 | Product Owner + AI Collaborator | Incorpora Matemáticas · Potencias ANS, 02–09/11/2026, caso material que introduce Tema nuevo. Acceso a ficha del Tema propietario, sin copia ni requisito previo en papel. Publicación en curso. |
 | 1.7 | 27/10/2026 | Product Owner + AI Collaborator | Primera actividad semanal independiente según §5.3: English/Irregular Verbs RAP (26/10–02/11), gobernada por su SPEC. Catálogo con entrega opcional y cabecera transversal, sin forzar paper-first fuera de las fichas que lo exigen. Nutrición y persistencia intactas. |
@@ -433,11 +433,11 @@ Fuente propietaria: `SPEC-MATEMATICAS_6TO_POTENCIAS.md`. Material `6_PS_ANS_Pote
 
 **Prioridad pedagógica contextual (comunicada por la familia):** la tutora Pilar destaca **operaciones matemáticas** como el área de mayor necesidad de refuerzo. Esta observación orienta el orden de acceso **operaciones → numeración → problemas** y la ayuda a justificar/comprobar operaciones. **No se incorpora como dato clínico ni como resultado académico inferido de una hoja**, y no se exponen observaciones personales en el contenido público.
 
-**Implementación candidata:**
+**Implementación publicada:**
 - Catálogo único: `cursos/6to/plan-semanal/materiales.js`, nueva entrada `mates-operaciones-numeracion-problemas-2026-12-10`; guía curada en `cursos/6to/plan-semanal/matematicas-2026-12-10/index.html`. No se añade Tema a `temas-matematicas.js` ni se duplica un motor académico.
 - Operaciones: `cursos/6to/zonas/matezonas/dale-al-coco-zonas-1/` (Material → Matezona de operaciones) y `herramientas/matematicas/sentido-operaciones/`.
 - Numeración: Tema canónico `cursos/6to/mates/numeros-hasta-100000/`; ya cubre comparación y orden, incluyendo el mismo conjunto de cuatro números, y ejemplos exactos de saltos del documento (43.550+100, 34.829−1.000, 35.980+100, 70.211−1.000). Refuerzo complementario de ±10 y casillas de recta como apoyo, sin cambiar el Tema.
 - Problemas: `cursos/6to/mates/preparacion-problemas/` (Paso 3 = 10 problemas, dos bloques) y `cursos/6to/mates/piloto-problemas.html`. Advertir que **«Mi ficha de Gaudem» Paso 2** responde a otra ficha anterior, no al Plan Semanal de diciembre.
 - Cinco microejercicios **originales y no persistentes** con respuesta oculta hasta apertura voluntaria: salto +10/−100; déficit de asientos; división exacta; grupos iguales; multiplicar y sumar existencias. No existe Prueba/Misión propia para esta guía. Los Temas de destino conservan su propio contrato de sesiones y evidencias.
 
-**Pruebas y restricciones:** comprobar enlaces desde la nueva carpeta y existencia del destino real, etiquetas y orden de la semana, renovación de caché del catálogo, claves independientes de las cinco microactividades, lectura/responsive/teclado de `details/summary` y retorno a Plan Semanal. Prueba automatizada propietaria: `tests/plan-semanal-mates-2026-12-10.test.mjs`. No hay cambios en Firestore, Misiones, bancos, fuentes docentes ni persistencia. **Estado: candidata en rama técnica; no se declara publicada ni estable sin aprobación y verificación posterior.**
+**Pruebas y restricciones:** comprobar enlaces desde la nueva carpeta y existencia del destino real, etiquetas y orden de la semana, renovación de caché del catálogo, claves independientes de las cinco microactividades, lectura/responsive/teclado de `details/summary` y retorno a Plan Semanal. Prueba automatizada propietaria: `tests/plan-semanal-mates-2026-12-10.test.mjs`. No hay cambios en Firestore, Misiones, bancos, fuentes docentes ni persistencia. **Estado: integrada en `main` por PR #288 aprobada (`8d4d27db133fdb44556c0453dd12c79ef4b74808`); despliegue Pages #49362560361 `success` y página pública comprobada accesible con título y contenido. Verificaciones estáticas 13/13 y rutas internas 5/5 realizadas. NO se ha ejecutado la prueba Node incluida ni se han verificado responsive, voz, roles o uso familiar en navegador autenticado; no declarar estabilidad.**
