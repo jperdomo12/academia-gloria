@@ -48,7 +48,8 @@
 .ruta-estrategia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0 0 22px}
 .ruta-estrategia li{display:flex;align-items:center;gap:9px;border-radius:13px;background:#f0f7f1;padding:10px 11px;font-weight:700;line-height:1.35;font-size:.95rem;margin:0}
 .ruta-estrategia b{display:grid;place-items:center;width:29px;height:29px;min-width:29px;border-radius:50%;background:#2b7656;color:#fff}
-.ruta-retos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.ruta-retos{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch}
+.ruta-reto{width:100%;max-width:780px;margin-inline:auto}
 .ruta-retos--uno{grid-template-columns:1fr}
 .ruta-reto{display:flex;flex-direction:column;min-width:0;border:1px solid #e0e7e0;border-radius:20px;background:#fcfdfc;padding:clamp(16px,2.5vw,22px);box-shadow:0 3px 12px #3150400a}
 .ruta-reto__etiqueta{font-size:.82rem!important;font-weight:800;color:#386a50;letter-spacing:.03em;margin:0 0 7px!important}
@@ -98,3 +99,10 @@
 @media(max-width:650px){.ruta-hero{grid-template-columns:1fr;padding:24px 20px}.ruta-hero__arte{width:138px;position:absolute;right:-30px;top:8px;opacity:.28;pointer-events:none}.ruta-hero h1,.ruta-hero__lema,.ruta-hero__idea,.ruta-hero__cta{position:relative;z-index:1}.ruta-mapa__pasos{grid-template-columns:1fr}.ruta-paso{min-height:70px}.ruta-paso__icono{width:40px;height:40px}.ruta-panel__cabecera{flex-direction:column}.ruta-estrategia{grid-template-columns:1fr}.ruta-panel__pie{flex-direction:column}.ruta-panel__pie button{width:100%}.ruta-voz{max-width:100%}.ruta-enlaces__botones a{width:100%}}
 @media(max-width:360px){.ruta-mapa,.ruta-panel{padding:15px}.ruta-hero__idea{gap:4px;font-size:.91rem}.ruta-hero__idea strong{padding:6px}.ruta-reto__entrada input{flex-basis:100%}.ruta-reto__entrada button{flex:1}.ruta-cierre{padding:16px}}
 @media(prefers-reduced-motion:reduce){.ruta-barra>span{transition:none}}
+
+
+.ruta-retos-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px;border-radius:14px;background:#f6faf8}
+.ruta-retos-nav__posicion{font-weight:850;font-size:.95rem;margin:0;color:#315d4c}
+.ruta-retos-nav button{min-height:44px;border-radius:12px;border:1px solid #b5d5c1;background:#fff;color:#235a46;font:inherit;font-weight:800;cursor:pointer;padding:9px 13px}
+.ruta-retos-nav button:disabled{opacity:.42;cursor:default}
+@media(max-width:650px){.ruta-retos-nav{display:grid;grid-template-columns:1fr 1fr}.ruta-retos-nav__posicion{grid-column:1 / -1;text-align:center}.ruta-retos-nav button{width:100%}}
