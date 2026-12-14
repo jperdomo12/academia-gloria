@@ -461,4 +461,4 @@ Fuente propietaria: `SPEC-MATEMATICAS_6TO_POTENCIAS.md`. Material `6_PS_ANS_Pote
 
 **Calidad y regresiones:** tests/plan-semanal-mates-2026-12-10.test.mjs debe cubrir cinco claves, cinco enlaces existentes, tres paradas, seguimiento efímero, un reto por vez, audio reutilizado, CSS hidden y prefers-reduced-motion. Verificación visual y navegador real, audio físico, y pruebas con usuario real quedan explícitamente pendientes hasta que se ejecuten. La revisión de la familia antes de integrar/publicar sigue siendo obligatoria.
 
-**Estado:** candidata en rama feat/plan-semanal-mates-ruta-tel-290. **Sin merge ni publicación hasta aprobación del Product Owner.**
+**Estado:** candidata en rama feat/plan-semanal-mates-ruta-clara-290. **Sin merge ni publicación hasta aprobación del Product Owner.**
