@@ -4,8 +4,8 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-PLAN_SEMANAL_6TO.md` |
-| **Versión** | 2.0 |
-| **Estado** | Publicada para validación familiar · no declarada estable |
+| **Versión** | 2.1 (candidata #290) |
+| **Estado** | Versión 2.0 publicada; mejora de experiencia #290 candidata, pendiente de aprobación e integración |
 | **Última actualización** | 14/12/2026 |
 | **Propietario** | Experiencia curricular · 6.º de Primaria |
 | **Responsables** | Product Owner + AI Collaborator |
@@ -24,6 +24,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 2.1-rc | 14/12/2026 | Product Owner + AI Collaborator | Issue #290: revisión familiar de la ficha semanal de Matemáticas por exceso de texto y escasa motivación. Candidata «Mi ruta matemática»: tres paradas, un reto por vez, navegación y avance manual temporal, voz compartida, pistas y feedback numérico sin nota. PR pendiente; sin publicación ni uso familiar validados. |
 | 2.0 | 14/12/2026 | Product Owner + AI Collaborator | Issue #287: guía curada del Plan Semanal de Matemáticas 10/12/2026, enlaces a Temas existentes, prioridad pedagógica de operaciones comunicada por familia tras reunión con Pilar y cinco refuerzos originales breves. PR #288 aprobada e integrada (merge `8d4d27db`); Pages run #49362560361 success; página publicada y accesible; uso real pendiente. |
 | 1.9 | 03/11/2026 | Product Owner + AI Collaborator | Publica y verifica Matemáticas · Potencias ANS mediante #242 / Pages #851; conserva Nutrición, RAP y retorno. Validación familiar y contraste visual directo con PDF pendientes. |
 | 1.8 | 03/11/2026 | Product Owner + AI Collaborator | Incorpora Matemáticas · Potencias ANS, 02–09/11/2026, caso material que introduce Tema nuevo. Acceso a ficha del Tema propietario, sin copia ni requisito previo en papel. Publicación en curso. |
@@ -441,3 +442,23 @@ Fuente propietaria: `SPEC-MATEMATICAS_6TO_POTENCIAS.md`. Material `6_PS_ANS_Pote
 - Cinco microejercicios **originales y no persistentes** con respuesta oculta hasta apertura voluntaria: salto +10/−100; déficit de asientos; división exacta; grupos iguales; multiplicar y sumar existencias. No existe Prueba/Misión propia para esta guía. Los Temas de destino conservan su propio contrato de sesiones y evidencias.
 
 **Pruebas y restricciones:** comprobar enlaces desde la nueva carpeta y existencia del destino real, etiquetas y orden de la semana, renovación de caché del catálogo, claves independientes de las cinco microactividades, lectura/responsive/teclado de `details/summary` y retorno a Plan Semanal. Prueba automatizada propietaria: `tests/plan-semanal-mates-2026-12-10.test.mjs`. No hay cambios en Firestore, Misiones, bancos, fuentes docentes ni persistencia. **Estado: integrada en `main` por PR #288 aprobada (`8d4d27db133fdb44556c0453dd12c79ef4b74808`); despliegue Pages #49362560361 `success` y página pública comprobada accesible con título y contenido. Verificaciones estáticas 13/13 y rutas internas 5/5 realizadas. NO se ha ejecutado la prueba Node incluida ni se han verificado responsive, voz, roles o uso familiar en navegador autenticado; no declarar estabilidad.**
+
+
+## Evolución de experiencia · Matemáticas 10/12/2026 · Issue #290 · candidata
+
+**Observación de uso familiar:** la primera versión publicada del Plan Semanal resulta informativa, pero excesivamente extensa y poco estimulante para seguirla de forma autónoma. Se aprueba plantear una guía progresiva **sin cambiar contenidos escolares, Temas ni evidencias**.
+
+**Contrato de experiencia candidato:**
+
+- **«Mi ruta matemática»** sustituye la presentación de cinco secciones largas por un mapa de **tres paradas**: 1) Operaciones —prioridad de refuerzo—, 2) Números, 3) Problemas. Solo la parada elegida es visible; se puede cambiar de parada sin penalización ni obligación de completar todo de una vez.
+- **Un reto visible a la vez** dentro de las paradas con dos ejercicios, con botones anterior/siguiente y foco accesible. Los cinco retos originales de Academia se conservan con sus claves: déficit de asientos 43, división exacta 57, saltos hasta 63.390, grupos 21, dos pasos 101. Se sitúan junto al contenido que refuerzan, no al final en una lista única.
+- **Leer → pensar → comprobar**: textos breves, datos importantes destacados, campo de respuesta y comprobación numérica en el navegador; feedback amable que **solo confirma el número**, sin fingir comprensión del procedimiento. Cada reto ofrece pista y solución paso a paso desplegables. Comprobación voluntaria sin revelar automáticamente respuestas ni imponer límite de tiempo.
+- **Apoyo auditivo opcional** por parada mediante el lector compartido (compartido/js/lector-texto.js), voz en español a velocidad moderada; ocultar el control si no está disponible. Lectura limitada a instrucciones y al reto actualmente visible, sin revelar soluciones.
+- **Seguimiento visual manual de esta visita**, mediante «Ya practiqué esta parada»: 0–3 marcas y barra de progreso. **No equivale a resultado académico**, no se guarda en almacenamiento local o de sesión ni en Firestore y se reinicia al recargar. Los enlaces a actividades existentes se abren en otra pestaña de Academia para poder volver al mapa sin perder el contexto de la visita.
+- **Seguimiento familiar real** explicado en bloque secundario: las sesiones de Prueba de Numeración y las Misiones existentes de «Compruebo que puedo» siguen siendo las únicas evidencias de sus respectivas actividades. No se crean nuevas Misiones, sesiones, notas, colecciones ni contratos.
+- Mantener la procedencia escolar y la fecha documental 10/12/2026; no presentar 7–13/12 como plazo de entrega; no publicar el escaneo ni comentarios personales. El registro del Plan Semanal sigue en materiales.js, sin una segunda entrada ni Tema nuevo.
+- CSS propio acotado y JS pequeño. Componentes nativos accesibles: details, summary, form, input, button, aria-live, progressbar y foco visible; anchos 320–1440 y reducción de movimiento.
+
+**Calidad y regresiones:** tests/plan-semanal-mates-2026-12-10.test.mjs debe cubrir cinco claves, cinco enlaces existentes, tres paradas, seguimiento efímero, un reto por vez, audio reutilizado, CSS hidden y prefers-reduced-motion. Verificación visual y navegador real, audio físico, y pruebas con usuario real quedan explícitamente pendientes hasta que se ejecuten. La revisión de la familia antes de integrar/publicar sigue siendo obligatoria.
+
+**Estado:** candidata en rama feat/plan-semanal-mates-ruta-tel-290. **Sin merge ni publicación hasta aprobación del Product Owner.**
