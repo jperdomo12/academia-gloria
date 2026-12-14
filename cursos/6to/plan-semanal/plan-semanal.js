@@ -1,4 +1,4 @@
-import { MATERIALES_PLAN, urlMaterial, etiquetaSemana, organizarSemanas } from "./materiales.js?v=3";
+import { MATERIALES_PLAN, urlMaterial, etiquetaSemana, organizarSemanas } from "./materiales.js?v=4";
 
 function elemento(etiqueta, clase, texto) {
   const nodo = document.createElement(etiqueta);
