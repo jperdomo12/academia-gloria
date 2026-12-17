@@ -4,8 +4,8 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-SORTEOS.md` |
-| **Versión** | 1.2-rc · candidata técnica |
-| **Estado** | Contrato funcional aprobado; arquitectura propuesta y prueba de integración local candidata; activación real pendiente |
+| **Versión** | 1.2 |
+| **Estado** | Contrato funcional y arquitectura aprobados; laboratorio integrado y formulario publicado deshabilitado; correo real pendiente |
 | **Fecha de origen** | 17/12/2026 |
 | **Última actualización** | 17/12/2026 |
 | **Propietario** | Experiencias transversales · Sorteos |
@@ -27,6 +27,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.2 | 17/12/2026 | Product Owner + AI Collaborator | Product Owner aprueba arquitectura y PR #296; merge `9a20c27b89fb32ee868070fce33c6eb4502993b5`, Pages #896/run 50137466900 success. Nueve archivos públicos HTTP 200 idénticos al árbol aprobado; formulario y handler siguen deshabilitados, sin despliegue de backend ni correo real. 43 Node repetidas antes del merge; pruebas previas de emulador/navegador conservadas con sus límites. Configuración privada y prueba Gmail integradas siguen pendientes, no estable. |
 | 1.2-rc | 17/12/2026 | Product Owner + AI Collaborator | Fase A: evaluación Pages/Auth/Firestore/Rules/Admin y propuesta backend mínimo + Apps Script API OAuth privado. Candidata Fase B local con OTP CSPRNG, aislamiento y límites transaccionales, adaptador Firestore y formulario cerrado por defecto. 43 Node, Firestore emulado con Rules y concurrencia, navegador 320–1440. Sin envío Gmail integrado real, infraestructura/coste aprobado, despliegue, merge ni publicación. |
 | 1.1 | 17/12/2026 | Product Owner + AI Collaborator | Prueba de concepto externa de Gmail + Google Apps Script: seis comprobaciones con evidencias visuales del Product Owner; envío y recepción, código de seis dígitos, validación correcta, uso único, bloqueo tras tres errores y rechazo de caducidad simulada. Sin conexión al producto ni seguridad multiusuario validada. |
 | 1.0 | 17/12/2026 | Product Owner + AI Collaborator | Consolida decisiones funcionales aprobadas: dos experiencias, email solo para verificación, resultado privado en pantalla, estados sin pareja permanente, Firestore existente. Identifica riesgos y diseño técnico pendiente; ninguna aplicación implementada. |
@@ -72,7 +73,7 @@ La especificación es propietaria del comportamiento de Sorteos; no redefine la 
 - Academia no conserva **permanentemente** la relación `quién regala → a quién`. Se necesitan al menos dos estados por participante: `yaSorteo` y `yaFueElegido`.
 - Reutilizar la base de datos Cloud Firestore, Firebase Auth y la infraestructura de Administración existentes; **sin otra base de datos, otro módulo administrativo general, ni altas de usuarios personales de Academia por participante**.
 
-**NO IMPLEMENTADO EN PRODUCTO:** no existe aplicación de sorteos ni servicio seguro de asignación integrado. La candidata técnica de §13 incorpora exclusivamente un laboratorio de verificación de correo, sin activar infraestructura ni envío real integrado. No equivale a aprobación técnica de producción ni a publicación.
+**NO IMPLEMENTADO EN PRODUCTO:** no existe aplicación de sorteos ni servicio seguro de asignación integrado. §13 incorpora exclusivamente un laboratorio de verificación de correo aprobado e integrado. El formulario está publicado deshabilitado; no se ha activado infraestructura ni envío real integrado. No equivale a certificación de producción.
 
 ## 🛡️ 3. Administración · Gestionar Sorteos
 
@@ -151,7 +152,7 @@ La modalidad genérica de «sorteos» podrá en el futuro tener otros criterios 
 - **Verificar posesión de un email no valida la identidad correspondiente al nombre escogido**. En grupo de confianza puede aceptarse «primera vinculación verificada del nombre» solo si el Product Owner valida expresamente este riesgo; alternativas de invitación privada por participante quedan para decisión técnica/funcional posterior.
 - El acceso mediante un usuario genérico de consulta sugerido es una **posibilidad por evaluar**, no una autorización para leer datos privados, modificar el evento ni operar fuera del contexto del sorteo. Se prefiere acceso directo por enlace con permisos mínimos.
 - No se permite ejecutar la selección sensible ni el envío de Gmail desde un JavaScript público con credenciales, reglas fácilmente eludibles ni una cuenta genérica que pueda escribir estados arbitrarios.
-- La infraestructura actual utiliza GitHub Pages + Firebase Auth/Firestore y **no dispone de backend propio ni Cloud Functions**. El servicio seguro mínimo no está operativo: §13 propone la arquitectura candidata para verificación, con asignación todavía pendiente; **no se autoriza otra base de datos ni una nueva administración**.
+- La infraestructura actual utiliza GitHub Pages + Firebase Auth/Firestore y **no dispone de backend propio ni Cloud Functions**. El servicio seguro mínimo no está operativo: §13 recoge la arquitectura aprobada para verificación, todavía sin configurar/activar, con asignación pendiente; **no se autoriza otra base de datos ni una nueva administración**.
 - Alinear autenticación, permisos de aplicación y **Firestore Rules**. Verificar despliegue real de Rules antes de habilitar participantes.
 
 ## 🔄 8. Estados, excepciones y reinicio
@@ -170,7 +171,7 @@ La modalidad genérica de «sorteos» podrá en el futuro tener otros criterios 
 
 **No crear:** otra base de datos, otro módulo general de gestión de usuarios, perfiles educativos por invitado, Misiones, evidencias académicas, bandeja interna de correos ni panel de revelación para el administrador.
 
-El contrato funcional no aprobó todavía un despliegue o proveedor operativo. §13 propone un canal concreto Apps Script API + backend mínimo, pendiente de aprobación de infraestructura y validación real; no lo declara implementado en producción. La elección mantiene el criterio de coste/complejidad mínimo y seguridad verificable.
+El contrato funcional no aprobó todavía un despliegue o proveedor operativo. §13 recoge el canal Apps Script API + backend mínimo aprobado por el Product Owner, con configuración de infraestructura y validación real pendientes; no lo declara implementado en producción. La elección mantiene el criterio de coste/complejidad mínimo y seguridad verificable.
 
 ## ✅ 10. Criterios de aceptación para DESA
 
@@ -222,9 +223,11 @@ El contrato funcional no aprobó todavía un despliegue o proveedor operativo. �
 
 ---
 
-## 🏗️ 13. Fase A · análisis técnico y Fase B · candidata local · 17/12/2026
+## 🏗️ 13. Fase A · arquitectura aprobada y Fase B · laboratorio integrado · 17/12/2026
 
-**Estado inequívoco:** propuesta técnica y código candidato en [PR #296 (borrador)](https://github.com/jperdomo12/academia-gloria/pull/296), rama `feat/sorteos-verificacion-email`, desde `main` `851b7d3f46e3ff7b9dc69fff2d2c886bf3ae0162`. Se respetan las decisiones funcionales 1.1. No se publica servicio ni se modifica el proyecto externo del Product Owner. La Fase B se verifica **localmente con correo interceptado**; **no está completada la integración real Academia → Gmail técnico**. No usar con participantes reales antes de los gates de §13.7.
+**Estado inequívoco:** el Product Owner aprobó la arquitectura presentada y el resultado de [PR #296](https://github.com/jperdomo12/academia-gloria/pull/296), integrada en `main` `9a20c27b89fb32ee868070fce33c6eb4502993b5` desde head `7ab2c0601417f550f3defb2474ab4ea1b1e699d8` (árbol `93200b4bbe0b312420c67af9402eb2052fc6c61f`), base `851b7d3f46e3ff7b9dc69fff2d2c886bf3ae0162`. [Pages #896](https://github.com/jperdomo12/academia-gloria/actions/runs/50137466900) terminó en `success`. Los nueve archivos de formulario/servicio fuente respondieron HTTP 200 e idénticos al árbol aprobado, incluido `conexion.js` con endpoint nulo. **Publicar estos archivos estáticos no despliega un backend ni activa envío.**
+
+Se mantienen las decisiones funcionales y los límites informados. No se modificó el proyecto externo del Product Owner, facturación, IAM, OAuth, App Check ni Rules desplegadas. La Fase B solo está verificada **localmente con correo interceptado**; **no está completada la integración real Academia → Gmail técnico**. No usar con participantes reales antes de los gates de §13.7. No volver a solicitar la aprobación funcional/arquitectónica ya recibida; la configuración privada y la comprobación real siguen siendo trabajo pendiente.
 
 ### 13.1 Evidencia de arquitectura actual
 
@@ -236,7 +239,7 @@ El contrato funcional no aprobó todavía un despliegue o proveedor operativo. �
 | Repositorio y §7 | Pages estático, sin manifiesto/backend Cloud Functions. Las Rules se describen como Spark/sin Functions. **No se ha consultado la consola de facturación ni certificado el plan efectivo actual.** |
 | PoC externa de §12 | Capacidad de MailApp demostrada por el Product Owner; código del editor no disponible en Git. No asumir despliegue, OAuth externo, remitente/alias arbitrario ni configuración multiusuario. |
 
-### 13.2 Arquitectura mínima recomendada · pendiente de aprobación de infraestructura
+### 13.2 Arquitectura mínima aprobada · configuración y activación pendientes
 
 ```mermaid
 flowchart TD
@@ -280,7 +283,7 @@ La UI reutiliza CSS base y cabecera de Academia en modo público/Vista previa, s
 4. Cuota oficial de MailApp para cuentas personales: **100 destinatarios/día**, compartida por usuario y sujeta a cambio/restricciones de la cuenta; no son 100 por evento. El límite de laboratorio de 20 es deliberadamente menor y `getRemainingDailyQuota()` se comprueba antes de enviar. No sirve como plataforma masiva ni garantía de entrega.
 5. App Check es una barrera adicional, no identidad ni protección absoluta frente a bots/DoS. Configuración real, abuso por IP, solicitudes inválidas, cuotas de infraestructura e impacto económico quedan como gate; no ampliar esta candidata a un registro de invitados abierto.
 
-**Impedimento material para correo integrado real hoy:** no hay backend autorizado/desplegado ni OAuth/API Executable configurados y accesibles a Desarrollo. La ejecución local segura sí es viable; la activación online exige aprobación expresa de infraestructura/configuración y del resultado técnico. No se solicitan contraseñas ni tokens pegados en el chat.
+**Impedimento material para correo integrado real hoy:** la aprobación de la arquitectura ya existe, pero no hay backend desplegado ni OAuth/API Executable configurados y accesibles a Desarrollo. La ejecución local está verificada; falta preparar el adaptador de despliegue y configurar los accesos privados antes de activar el ensayo online. No se solicitan contraseñas ni tokens pegados en el chat.
 
 ### 13.5 Código candidato y pruebas reproducibles
 
@@ -313,7 +316,7 @@ Dependencias de QA fuera del producto: Playwright, `@google-cloud/firestore`, `@
 
 ### 13.7 Secuencia segura de cierre
 
-1. Product Owner revisa la PR candidata y la recomendación de backend/coste. **No merge, publicación, cambio de plan o permisos sin aprobación expresa.**
+1. **Completado:** Product Owner aprueba la arquitectura presentada y PR #296; merge y verificación de Pages/archivos completados. No se interpreta esta aprobación como configuración ya realizada ni como certificación de producción. No pedir de nuevo la misma decisión funcional/arquitectónica.
 2. Tras decidir infraestructura, construir/fijar el adaptador de despliegue y SDKs (incluida la lectura de `rawBody`/`body` ya procesado por Functions, sin asumir el stream Node local intacto), cuenta de ejecución de mínimo privilegio, secretos y App Check reales; volver a revisar límites/IAM/TTL y abuso. Mantener el servicio cerrado durante la configuración. No interpretar aprobar esta PR como certificación automática de producción.
 3. Preparar OAuth y API Executable restringido con la cuenta técnica, sin revelar secretos. Habilitar exclusivamente direcciones de prueba autorizadas y repetir envío real, dos participantes simultáneos, acierto/bloqueo/reutilización/caducidad natural/fallo, sin afectar datos educativos.
 4. Verificar despliegue y cierre del acceso de prueba, limpieza de datos y ausencia de filtraciones; registrar resultados reales aquí. Solo después evaluar la incorporación al flujo completo de Sorteos y resolver su contrato de identidad pendiente.
@@ -343,8 +346,8 @@ Dependencias de QA fuera del producto: Playwright, `@google-cloud/firestore`, `@
 | **Versión activa o propuesta** | 1.0 |
 | **Fecha de aprobación funcional** | 17/12/2026 |
 | **Aprobado funcionalmente por** | Product Owner |
-| **Aprobación técnica / implementación** | Arquitectura propuesta y prueba local candidata de §13; activación real pendiente |
+| **Aprobación técnica / implementación** | Arquitectura y laboratorio aprobados; PR #296 integrada y formulario estático deshabilitado publicado/verificado; configuración/activación real pendiente |
 | **Sustituye** | — |
 | **Sustituido por** | — |
 
-**Impacto:** la especificación consolida las decisiones funcionales y habilita su análisis técnico en DESA. **No se ha integrado, desplegado ni publicado ninguna aplicación de Sorteos. §13 distingue el laboratorio candidato y sus pruebas locales de un servicio online.** La vigencia del documento no equivale a aprobación de una implementación técnica insegura.
+**Impacto:** la especificación consolida las decisiones funcionales y habilita su análisis técnico en DESA. **No existe todavía la aplicación completa de Sorteos ni un servicio online de correo operativo. §13 distingue el laboratorio integrado/publicado deshabilitado de la configuración privada pendiente.** La vigencia del documento no equivale a aprobación de una implementación técnica insegura.
