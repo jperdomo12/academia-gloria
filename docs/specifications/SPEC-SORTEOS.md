@@ -224,7 +224,7 @@ El contrato funcional no aprobó todavía un despliegue o proveedor operativo. �
 
 ## 🏗️ 13. Fase A · análisis técnico y Fase B · candidata local · 17/12/2026
 
-**Estado inequívoco:** propuesta técnica y código candidato en `feat/sorteos-verificacion-email`, desde `main` `851b7d3f46e3ff7b9dc69fff2d2c886bf3ae0162`. Se respetan las decisiones funcionales 1.1. No se publica servicio ni se modifica el proyecto externo del Product Owner. La Fase B se verifica **localmente con correo interceptado**; **no está completada la integración real Academia → Gmail técnico**. No usar con participantes reales antes de los gates de §13.7.
+**Estado inequívoco:** propuesta técnica y código candidato en [PR #296 (borrador)](https://github.com/jperdomo12/academia-gloria/pull/296), rama `feat/sorteos-verificacion-email`, desde `main` `851b7d3f46e3ff7b9dc69fff2d2c886bf3ae0162`. Se respetan las decisiones funcionales 1.1. No se publica servicio ni se modifica el proyecto externo del Product Owner. La Fase B se verifica **localmente con correo interceptado**; **no está completada la integración real Academia → Gmail técnico**. No usar con participantes reales antes de los gates de §13.7.
 
 ### 13.1 Evidencia de arquitectura actual
 
@@ -314,7 +314,7 @@ Dependencias de QA fuera del producto: Playwright, `@google-cloud/firestore`, `@
 ### 13.7 Secuencia segura de cierre
 
 1. Product Owner revisa la PR candidata y la recomendación de backend/coste. **No merge, publicación, cambio de plan o permisos sin aprobación expresa.**
-2. Tras decidir infraestructura, construir/fijar el adaptador de despliegue y SDKs, cuenta de ejecución de mínimo privilegio, secretos y App Check reales; volver a revisar límites/IAM/TTL y abuso. Mantener el servicio cerrado durante la configuración. No interpretar aprobar esta PR como certificación automática de producción.
+2. Tras decidir infraestructura, construir/fijar el adaptador de despliegue y SDKs (incluida la lectura de `rawBody`/`body` ya procesado por Functions, sin asumir el stream Node local intacto), cuenta de ejecución de mínimo privilegio, secretos y App Check reales; volver a revisar límites/IAM/TTL y abuso. Mantener el servicio cerrado durante la configuración. No interpretar aprobar esta PR como certificación automática de producción.
 3. Preparar OAuth y API Executable restringido con la cuenta técnica, sin revelar secretos. Habilitar exclusivamente direcciones de prueba autorizadas y repetir envío real, dos participantes simultáneos, acierto/bloqueo/reutilización/caducidad natural/fallo, sin afectar datos educativos.
 4. Verificar despliegue y cierre del acceso de prueba, limpieza de datos y ausencia de filtraciones; registrar resultados reales aquí. Solo después evaluar la incorporación al flujo completo de Sorteos y resolver su contrato de identidad pendiente.
 
