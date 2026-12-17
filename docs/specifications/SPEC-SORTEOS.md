@@ -4,8 +4,8 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-SORTEOS.md` |
-| **Versión** | 1.1 |
-| **Estado** | Activo · contrato funcional aprobado; PoC local de códigos verificada; integración y seguridad pendientes |
+| **Versión** | 1.2-rc · candidata técnica |
+| **Estado** | Contrato funcional aprobado; arquitectura propuesta y prueba de integración local candidata; activación real pendiente |
 | **Fecha de origen** | 17/12/2026 |
 | **Última actualización** | 17/12/2026 |
 | **Propietario** | Experiencias transversales · Sorteos |
@@ -27,6 +27,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.2-rc | 17/12/2026 | Product Owner + AI Collaborator | Fase A: evaluación Pages/Auth/Firestore/Rules/Admin y propuesta backend mínimo + Apps Script API OAuth privado. Candidata Fase B local con OTP CSPRNG, aislamiento y límites transaccionales, adaptador Firestore y formulario cerrado por defecto. 43 Node, Firestore emulado con Rules y concurrencia, navegador 320–1440. Sin envío Gmail integrado real, infraestructura/coste aprobado, despliegue, merge ni publicación. |
 | 1.1 | 17/12/2026 | Product Owner + AI Collaborator | Prueba de concepto externa de Gmail + Google Apps Script: seis comprobaciones con evidencias visuales del Product Owner; envío y recepción, código de seis dígitos, validación correcta, uso único, bloqueo tras tres errores y rechazo de caducidad simulada. Sin conexión al producto ni seguridad multiusuario validada. |
 | 1.0 | 17/12/2026 | Product Owner + AI Collaborator | Consolida decisiones funcionales aprobadas: dos experiencias, email solo para verificación, resultado privado en pantalla, estados sin pareja permanente, Firestore existente. Identifica riesgos y diseño técnico pendiente; ninguna aplicación implementada. |
 
@@ -46,6 +47,7 @@
 | 10. Criterios de aceptación | Validación necesaria antes de publicar. |
 | 11. Pendientes técnicos | Decisiones de diseño no convertidas en requisitos funcionales aprobados. |
 | 12. PoC de códigos · 17/12/2026 | Resultado verificable y sus límites antes de transferir a DESA. |
+| 13. Análisis técnico y candidata local | Arquitectura, controles, costes, pruebas y bloqueos reales. |
 | Decisiones adoptadas | Contrato funcional consolidado por el Product Owner. |
 | DECISIÓN | Estado del documento y alcance de la aprobación. |
 
@@ -70,7 +72,7 @@ La especificación es propietaria del comportamiento de Sorteos; no redefine la 
 - Academia no conserva **permanentemente** la relación `quién regala → a quién`. Se necesitan al menos dos estados por participante: `yaSorteo` y `yaFueElegido`.
 - Reutilizar la base de datos Cloud Firestore, Firebase Auth y la infraestructura de Administración existentes; **sin otra base de datos, otro módulo administrativo general, ni altas de usuarios personales de Academia por participante**.
 
-**NO IMPLEMENTADO:** No existe hoy la aplicación de sorteos, su colección o sus reglas específicas, un flujo de códigos personalizados por email ni el servicio seguro de asignación. Este documento no supone su aprobación técnica ni su publicación.
+**NO IMPLEMENTADO EN PRODUCTO:** no existe aplicación de sorteos ni servicio seguro de asignación integrado. La candidata técnica de §13 incorpora exclusivamente un laboratorio de verificación de correo, sin activar infraestructura ni envío real integrado. No equivale a aprobación técnica de producción ni a publicación.
 
 ## 🛡️ 3. Administración · Gestionar Sorteos
 
@@ -149,7 +151,7 @@ La modalidad genérica de «sorteos» podrá en el futuro tener otros criterios 
 - **Verificar posesión de un email no valida la identidad correspondiente al nombre escogido**. En grupo de confianza puede aceptarse «primera vinculación verificada del nombre» solo si el Product Owner valida expresamente este riesgo; alternativas de invitación privada por participante quedan para decisión técnica/funcional posterior.
 - El acceso mediante un usuario genérico de consulta sugerido es una **posibilidad por evaluar**, no una autorización para leer datos privados, modificar el evento ni operar fuera del contexto del sorteo. Se prefiere acceso directo por enlace con permisos mínimos.
 - No se permite ejecutar la selección sensible ni el envío de Gmail desde un JavaScript público con credenciales, reglas fácilmente eludibles ni una cuenta genérica que pueda escribir estados arbitrarios.
-- La infraestructura actual utiliza GitHub Pages + Firebase Auth/Firestore y **no dispone de backend propio ni Cloud Functions**. El servicio seguro mínimo para código, verificación y asignación sigue pendiente de diseño; **no se autoriza otra base de datos ni una nueva administración**.
+- La infraestructura actual utiliza GitHub Pages + Firebase Auth/Firestore y **no dispone de backend propio ni Cloud Functions**. El servicio seguro mínimo no está operativo: §13 propone la arquitectura candidata para verificación, con asignación todavía pendiente; **no se autoriza otra base de datos ni una nueva administración**.
 - Alinear autenticación, permisos de aplicación y **Firestore Rules**. Verificar despliegue real de Rules antes de habilitar participantes.
 
 ## 🔄 8. Estados, excepciones y reinicio
@@ -168,7 +170,7 @@ La modalidad genérica de «sorteos» podrá en el futuro tener otros criterios 
 
 **No crear:** otra base de datos, otro módulo general de gestión de usuarios, perfiles educativos por invitado, Misiones, evidencias académicas, bandeja interna de correos ni panel de revelación para el administrador.
 
-No se selecciona ni declara implementado en esta versión un proveedor, servicio de correo, App Script, Firebase Function o endpoint de verificación concreto: esa elección debe responder a una prueba de seguridad y viabilidad, manteniendo el coste/complejidad mínimo.
+El contrato funcional no aprobó todavía un despliegue o proveedor operativo. §13 propone un canal concreto Apps Script API + backend mínimo, pendiente de aprobación de infraestructura y validación real; no lo declara implementado en producción. La elección mantiene el criterio de coste/complejidad mínimo y seguridad verificable.
 
 ## ✅ 10. Criterios de aceptación para DESA
 
@@ -220,6 +222,106 @@ No se selecciona ni declara implementado en esta versión un proveedor, servicio
 
 ---
 
+## 🏗️ 13. Fase A · análisis técnico y Fase B · candidata local · 17/12/2026
+
+**Estado inequívoco:** propuesta técnica y código candidato en `feat/sorteos-verificacion-email`, desde `main` `851b7d3f46e3ff7b9dc69fff2d2c886bf3ae0162`. Se respetan las decisiones funcionales 1.1. No se publica servicio ni se modifica el proyecto externo del Product Owner. La Fase B se verifica **localmente con correo interceptado**; **no está completada la integración real Academia → Gmail técnico**. No usar con participantes reales antes de los gates de §13.7.
+
+### 13.1 Evidencia de arquitectura actual
+
+| Fuente real | Hecho y consecuencia |
+|---|---|
+| `compartido/firebase/firebase-config.js` | Proyecto canónico `academia-gloria`, Auth y Firestore compartidos. Configuración de cliente pública, no credencial de correo ni autorización administrativa. |
+| `compartido/js/auth-guard.js`, `contexto-usuario.js` y `administracion/usuarios/` | Interfaz administrativa existente con niveles/identidad/Persona Activa; reutilizarla para la aplicación completa. Una comprobación de UI no protege un endpoint externo. |
+| `compartido/firebase/FireStore Rules.txt` | Administración se resuelve por UID Firebase → `usuarioRoles` activo → `roles` activo y `nivelAcceso == administracion`. No hay autorización pública para estados de OTP. El fallback legacy vive bajo `usuarios`, no sobre todas las colecciones raíz. |
+| Repositorio y §7 | Pages estático, sin manifiesto/backend Cloud Functions. Las Rules se describen como Spark/sin Functions. **No se ha consultado la consola de facturación ni certificado el plan efectivo actual.** |
+| PoC externa de §12 | Capacidad de MailApp demostrada por el Product Owner; código del editor no disponible en Git. No asumir despliegue, OAuth externo, remitente/alias arbitrario ni configuración multiusuario. |
+
+### 13.2 Arquitectura mínima recomendada · pendiente de aprobación de infraestructura
+
+```mermaid
+flowchart TD
+  A["Academia · formulario de prueba"] -->|"HTTPS + App Check + acceso temporal"| B["Backend mínimo · Node / Cloud Functions"]
+  B --> C["Firestore existente · estado privado"]
+  B -->|"OAuth de cuenta técnica"| D["Apps Script API · executable privado"]
+  D --> E["MailApp · código al correo autorizado"]
+  F["Firebase Auth · USER_ROLE / ROLE"] -->|"Autoriza crear accesos de prueba"| B
+```
+
+- **Pages:** presenta email/código, sin secretos de servidor, cálculo sensible ni acceso directo a documentos privados.
+- **Backend:** candidato HTTP y núcleo Node; recomendación de ejecución futura en Cloud Functions del mismo proyecto, runtime soportado y SDKs oficiales. El código de esta PR **no exporta ni despliega una Cloud Function**, no incluye infraestructura activa ni inicia un listener público.
+- **Correo:** reutiliza «ACADEMIA - Servicio de Notificaciones». Llamada servidor→`scripts.run`, OAuth de la cuenta técnica y función fija `enviarCodigoPruebaAcademia`; sin `doGet/doPost` público. La referencia oficial vigente usa **deployment ID de API Executable** en `POST /v1/scripts/{deploymentId}:run`, no confundirlo con ID de proyecto/script o URL Web App. OAuth2Client de `google-auth-library`, no tokens/JWT artesanales. No usar service account como sustituto del OAuth de Apps Script: la API no la admite.
+- **Firestore:** única persistencia de servicio; colección propuesta `sorteosVerificacionPrueba`, separada de datos educativos. Clientes incluidos administradores no la leen/escriben; API valida permisos. Admin SDK/IAM **omite Rules**, por lo que su cuenta de ejecución y validación de servidor son críticas, no quedan protegidas por añadir `allow false`. `ScriptProperties` se limita a configuración privada de la prueba, nunca a otra base de estados OTP.
+- **No elegir para esta candidata:** `fetch` directo Pages→Web App que envía a cualquier dirección; secreto en JavaScript; JSONP o `no-cors` para eludir controles; usuario genérico con escritura amplia; códigos generados en cliente; derivación criptográfica casera sobre `Math.random()`/UUID no certificados. Apps Script como backend completo **no se declara imposible**, pero requeriría resolver y verificar generación segura, autorización Firestore, puente de navegador y abuso; no se considera resuelto con las seis pruebas de editor.
+
+### 13.3 Prueba controlada · contrato y protecciones implementadas
+
+**Este acceso de laboratorio no define la política definitiva de invitados de Sorteos.** El administrador existente autoriza un acceso temporal aleatorio; el participante prueba posesión de un correo previamente incluido en una lista privada de **1–5 direcciones de ensayo**. No se vinculan nombres reales ni eventos, no se hace sorteo y no se crean USER/PERSON/Firebase Auth personales para invitados. No se asume aceptado el riesgo de apropiarse del nombre mediante el primer email verificado: sigue abierto para la aplicación completa.
+
+| Operación/control | Candidata |
+|---|---|
+| Crear acceso de prueba | ID token del actor real verificado con Admin SDK/revocación; USER_ROLE/ROLE canónicos. No usar Persona Activa como privilegio. 10 accesos por ventana de 24 h; no hay otro panel administrativo general. |
+| Acceso de participante | Token de 256 bits, hash en Firestore, 30 min de validez. Se introduce en campo privado para esta prueba, no en URL, logs o almacenamiento del navegador. La entrega de ese acceso queda a los ensayos controlados; no es contrato nuevo de invitación del evento. |
+| OTP | Seis cifras con `crypto.randomInt`, incluidos ceros iniciales. HMAC-SHA-256 con clave privada de al menos 32 bytes, contexto de acceso/generación/solicitud/email, comparación `timingSafeEqual`. No código claro persistido ni devuelto por la API. |
+| Caducidad/intentos | 5 min, 3 errores por código, uso único. Reenvío invalida el anterior. Caducidad se aplica por reloj de servidor, no depende de limpiar documentos. |
+| Límites de envío | 60 s entre envíos, 3 envíos por acceso, 5 por email/24 h, 20 globales/24 h; ventanas desde la primera solicitud. Creación, contadores y decisiones de uso único en transacciones Firestore. No confiar en controles de UI. |
+| Transacción y correo | Reservar antes; enviar **fuera** de la transacción para que un retry de Firestore no duplique correos. Finalización condicionada a la misma solicitud. Ante timeout/error de entrega se invalida el código; se consume la reserva y no se reenvía automáticamente. Un correo aceptado por proveedor puede llegar aunque se perdiera el acuse; no se promete entrega exactamente una vez. |
+| Transporte | Destinatario restringido en backend y Apps Script; asunto/cuerpo/función fijos, sin destinatarios múltiples ni remitente arbitrario. Solo código de verificación, nunca asignaciones. |
+| Red | Handler deshabilitado por defecto; exige adaptadores de autorización/App Check, origen exacto, POST JSON de hasta 4 KiB y campos cerrados. CORS no se presenta como autenticación. Respuestas sin caché y errores sanitizados. No hay endpoint/configuración productiva en esta candidata. |
+| Retención | Solo estado mínimo privado y email necesario para la prueba. `borrarDespues` como fecha candidata para TTL (24 h en accesos; ventana+24 h en contadores). **TTL no está configurado**: eliminación real, demora y permiso/coste requieren revisión; no prometer borrado inmediato ni usar TTL como control de acceso. |
+| Resultado | `verificado: true`, alcance `prueba-email-v1`; no concede sesión de Academia ni autorización sobre un nombre/evento. No crea parejas ni modifica asignaciones. |
+
+La UI reutiliza CSS base y cabecera de Academia en modo público/Vista previa, sin mostrar datos de usuarios. `conexion.js` contiene endpoint nulo y no permite activarlo desde query/hash. API key de Firebase no se trata como secreto; OAuth/refresh token/HMAC no aparecen en repositorio, cliente, capturas ni logs de aplicación.
+
+### 13.4 Costes y requisitos materiales de activación
+
+1. Cloud Functions requiere **Blaze**. Si el proyecto continúa en Spark, hay que aprobar y efectuar un cambio de facturación; **no se ha hecho**. Puede haber cuota gratuita para bajo uso, pero también costes de cómputo, red, Firestore, Secret Manager y artefactos. No se promete coste cero. Proponer `minInstances=0`, `maxInstances=1`, límites de concurrencia/cuotas/monitorización antes de habilitar; límites de instancias y alertas no equivalen a techo total de gasto.
+2. Apps Script API necesita **proyecto Google Cloud estándar común** para el script y el cliente OAuth, API habilitada, API Executable privado y consentimiento de la cuenta técnica. Vincular el script al proyecto existente puede requerir reautorización: no modificarlo silenciosamente. Revisar todos los scopes del proyecto, no solo los de la nueva función; evitar Gmail/Drive de lectura si no son necesarios. API Executable solo accesible por la cuenta técnica, no «cualquiera».
+3. Guardar client secret, refresh token y HMAC en gestor privado de secretos del backend; usar identidad de ejecución administrada para Firestore, no descargar ni publicar claves. OAuth externo en estado Testing puede caducar a los **7 días** para estos scopes: prever revocación/reautorización; no confundir una prueba de editor con renovación desatendida validada.
+4. Cuota oficial de MailApp para cuentas personales: **100 destinatarios/día**, compartida por usuario y sujeta a cambio/restricciones de la cuenta; no son 100 por evento. El límite de laboratorio de 20 es deliberadamente menor y `getRemainingDailyQuota()` se comprueba antes de enviar. No sirve como plataforma masiva ni garantía de entrega.
+5. App Check es una barrera adicional, no identidad ni protección absoluta frente a bots/DoS. Configuración real, abuso por IP, solicitudes inválidas, cuotas de infraestructura e impacto económico quedan como gate; no ampliar esta candidata a un registro de invitados abierto.
+
+**Impedimento material para correo integrado real hoy:** no hay backend autorizado/desplegado ni OAuth/API Executable configurados y accesibles a Desarrollo. La ejecución local segura sí es viable; la activación online exige aprobación expresa de infraestructura/configuración y del resultado técnico. No se solicitan contraseñas ni tokens pegados en el chat.
+
+### 13.5 Código candidato y pruebas reproducibles
+
+- Servicio: `servicios/notificaciones/otp.mjs`, `firestore.mjs`, `http.mjs`, `apps-script.mjs` y `apps-script/Codigo.gs`.
+- Formulario no enlazado desde menús ni Administración: `herramientas/sorteos/prueba-email/` (`index.html`, `prueba.css`, `prueba.js`, `conexion.js`). Por defecto informa que no está habilitado y no hace solicitudes al servicio.
+- QA: `tests/sorteos-verificacion.test.mjs`, `sorteos-http.test.mjs`, `sorteos-firestore-emulador.mjs`, `sorteos-verificacion-browser.cjs` y fixture efímera `tests/helpers/sorteos-otp-fixture.mjs`. La fixture no es persistencia ni proveedor de correo alternativos; solo datos sintéticos `example.invalid`.
+
+**Evidencias ejecutadas, sin producción:**
+
+- **43/43 Node:** 15 casos nuevos de núcleo/HTTP/contratos y 28 regresiones de Misiones/sesiones de Matemáticas y Sociales. Aislamiento, uso único, tercer error, tiempo simulado, reenvíos, límites, fallo y respuesta tardía de correo, roles, transporte OAuth y Apps Script bajo VM. Se ejecuta `MailApp` controlado; no envío real.
+- **Firestore Emulator 1.19.8 / Java 21:** adaptador con SDK real, proyecto exclusivamente `demo-academia-sorteos`, loopback y Rules canónicas cargadas sin cambios. 12 solicitudes concurrentes entre dos accesos generan dos envíos; 10 verificaciones concurrentes permiten un solo uso; tercer error atómico. Seis lecturas/escrituras privadas denegadas: anónimo, invitado y administrador. El token `owner` del emulador es exclusivamente QA; no es un token de producción. No prueba IAM/Rules desplegadas ni firma real de Firebase Auth.
+- **Chromium 131:** formulario y API/núcleo reales sobre servidor local; dos participantes, código erróneo/correcto, rechazo de reutilización, reenvío limitado, respuesta de confirmación, configuración inicial cerrada. Responsive 320/390/768/1024/1440, sin overflow; capturas de confirmación móvil/escritorio inspeccionadas. Sin almacenamiento de credenciales en navegador. Recursos tipográficos controlados en QA; respuestas HTTP 400/429 intencionadas por las pruebas negativas no son fallos JS.
+- Sintaxis y diff revisados. Sin cambios en Rules, Auth/Administración existente, datos educativos, Misiones, sesiones, navegación general ni asignación. No se ejecutan despliegues ni se envían correos a direcciones reales.
+
+```bash
+node --experimental-vm-modules --test tests/sorteos-verificacion.test.mjs tests/sorteos-http.test.mjs tests/misiones-repaso-ui.test.mjs tests/mates-preparacion-sesiones.test.mjs tests/sociales-formativo.test.mjs
+QA_NODE_MODULES=/ruta/node_modules FIRESTORE_EMULATOR_JAR=/ruta/emulador.jar node tests/sorteos-firestore-emulador.mjs
+NODE_PATH=/ruta/node_modules CHROMIUM_EXECUTABLE=/ruta/chromium node tests/sorteos-verificacion-browser.cjs
+```
+
+Dependencias de QA fuera del producto: Playwright, `@google-cloud/firestore`, `@firebase/rules-unit-testing`, Firebase Web SDK y Google Auth Library. La integración final deberá fijar/versionar Admin SDK, Functions y OAuth2Client al construir el adaptador de despliegue aprobado; no se introducen paquetes productivos sin runtime todavía elegido.
+
+### 13.6 Riesgos que no quedan certificados
+
+- No se ha recibido un código desde Gmail en el **nuevo recorrido integrado**; las seis pruebas manuales originales siguen siendo las únicas evidencias reales de correo. El cliente OAuth y `scripts.run` reales no se han probado; tampoco renovación/consentimiento, remitente final, carpeta spam, retrasos ni correo natural tras 5 min.
+- No se ha accedido al editor ni al manifiesto de scopes del Apps Script externo. `Codigo.gs` es una función candidata para ese mismo proyecto; no afirma reflejar su estado real.
+- No hay Functions/Secret Manager/IAM/App Check de producción configurados, Rules desplegadas verificadas, TTL activo, borrado real probado ni prueba adversarial de Internet. Emulador y callbacks controlados no son certificación de producción.
+- No existe enlace entre correo y nombre real ni mecanismo definitivo de invitados; ni contador/estado de sorteo, asignación, recuperación o reinicio. No reutilizar la confirmación de laboratorio como autorización del evento.
+- El proveedor necesita el OTP para enviarlo y guarda correo enviado. No se garantiza ausencia de parámetros en registros internos del proveedor: revisar auditoría y no activar logs de cuerpos/tokens. La aplicación no registra PII/códigos ni errores originales del proveedor.
+
+### 13.7 Secuencia segura de cierre
+
+1. Product Owner revisa la PR candidata y la recomendación de backend/coste. **No merge, publicación, cambio de plan o permisos sin aprobación expresa.**
+2. Tras decidir infraestructura, construir/fijar el adaptador de despliegue y SDKs, cuenta de ejecución de mínimo privilegio, secretos y App Check reales; volver a revisar límites/IAM/TTL y abuso. Mantener el servicio cerrado durante la configuración. No interpretar aprobar esta PR como certificación automática de producción.
+3. Preparar OAuth y API Executable restringido con la cuenta técnica, sin revelar secretos. Habilitar exclusivamente direcciones de prueba autorizadas y repetir envío real, dos participantes simultáneos, acierto/bloqueo/reutilización/caducidad natural/fallo, sin afectar datos educativos.
+4. Verificar despliegue y cierre del acceso de prueba, limpieza de datos y ausencia de filtraciones; registrar resultados reales aquí. Solo después evaluar la incorporación al flujo completo de Sorteos y resolver su contrato de identidad pendiente.
+
+**Referencias primarias consultadas 17/12/2026:** [Apps Script API y requisitos](https://developers.google.com/apps-script/api/how-tos/execute), [scripts.run / deploymentId](https://developers.google.com/apps-script/api/reference/rest/v1/scripts/run), [cuotas de Apps Script](https://developers.google.com/apps-script/guides/services/quotas), [OAuth y caducidad](https://developers.google.com/identity/protocols/oauth2#expiration), [Cloud Functions / Blaze](https://firebase.google.com/docs/functions), [control de instancias](https://firebase.google.com/docs/functions/manage-functions), [alertas/costes Firebase](https://firebase.google.com/support/faq), [Firestore REST, IAM y Rules](https://firebase.google.com/docs/firestore/use-rest-api), [transacciones](https://firebase.google.com/docs/firestore/manage-data/transactions), [ID token](https://firebase.google.com/docs/auth/admin/verify-id-tokens), [App Check](https://firebase.google.com/docs/app-check/custom-resource-backend), [Node crypto](https://nodejs.org/api/crypto.html).
+
+---
+
 ## 📌 Decisiones adoptadas
 
 | ID | Decisión aprobada | Alcance |
@@ -241,8 +343,8 @@ No se selecciona ni declara implementado en esta versión un proveedor, servicio
 | **Versión activa o propuesta** | 1.0 |
 | **Fecha de aprobación funcional** | 17/12/2026 |
 | **Aprobado funcionalmente por** | Product Owner |
-| **Aprobación técnica / implementación** | Pendiente |
+| **Aprobación técnica / implementación** | Arquitectura propuesta y prueba local candidata de §13; activación real pendiente |
 | **Sustituye** | — |
 | **Sustituido por** | — |
 
-**Impacto:** la especificación consolida las decisiones funcionales y habilita su análisis técnico en DESA. **No se ha desarrollado, desplegado, probado ni publicado ninguna aplicación de Sorteos.** La vigencia del documento no equivale a aprobación de una implementación técnica insegura.
+**Impacto:** la especificación consolida las decisiones funcionales y habilita su análisis técnico en DESA. **No se ha integrado, desplegado ni publicado ninguna aplicación de Sorteos. §13 distingue el laboratorio candidato y sus pruebas locales de un servicio online.** La vigencia del documento no equivale a aprobación de una implementación técnica insegura.
