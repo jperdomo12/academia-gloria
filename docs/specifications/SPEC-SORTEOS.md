@@ -1,0 +1,218 @@
+# 🎁 Sorteos y asignaciones de eventos
+## Academia Gloria Valentina
+
+| Campo | Valor |
+|---|---|
+| **Ruta oficial** | `docs/specifications/SPEC-SORTEOS.md` |
+| **Versión** | 1.0 |
+| **Estado** | Activo · contrato funcional aprobado; análisis técnico e implementación pendientes |
+| **Fecha de origen** | 17/12/2026 |
+| **Última actualización** | 17/12/2026 |
+| **Propietario** | Experiencias transversales · Sorteos |
+| **Responsables** | Product Owner + AI Collaborator |
+| **Ámbito** | Preparación administrativa y participación autónoma en sorteos genéricos, con primera modalidad de asignación secreta entre participantes |
+
+## 🔗 Documentos relacionados
+
+| Documento | Relación |
+|---|---|
+| `docs/DOCUMENTATION_STANDARD.md` | Gobierna estructura, estados y aprobación de esta especificación. |
+| `docs/project/PRODUCT_DEVELOPMENT_WORKFLOW.md` | Gobierna rama, PR, revisión, aprobación, publicación y cierre. |
+| `docs/standards/STD-USUARIOS_ROLES_Y_ACCESOS.md` | Gobierna identidades, nivel `administracion`, acceso y seguridad. |
+| `docs/models/MODELO_NAVEGACION.md` y `compartido/modelos/navegacion.js` | Definen navegación existente y requisitos de acceso. |
+| `compartido/firebase/FireStore Rules.txt` | Reglas canónicas actuales: cualquier regla nueva requiere revisión y despliegue real independiente. |
+| `docs/project/ACADEMIA_GLORIA_HANDOFF_PLANTILLA.md` | Continuidad del análisis hacia el chat de desarrollo. |
+
+## 🕘 Historial de versiones
+
+| Versión | Fecha | Responsables | Cambios |
+|---|---:|---|---|
+| 1.0 | 17/12/2026 | Product Owner + AI Collaborator | Consolida decisiones funcionales aprobadas: dos experiencias, email solo para verificación, resultado privado en pantalla, estados sin pareja permanente, Firestore existente. Identifica riesgos y diseño técnico pendiente; ninguna aplicación implementada. |
+
+## 🧭 Resumen de contenido
+
+| Punto | Contenido |
+|---|---|
+| 1. Propósito | Objetivo genérico y experiencia inicial. |
+| 2. Alcance y estado | Qué se ha aprobado y qué no se ha construido. |
+| 3. Administración | Creación, configuración, seguimiento y reinicio del evento. |
+| 4. Participación | Secuencia independiente de ingreso, verificación, asignación y revelación. |
+| 5. Datos y privacidad | Información conservada, excluida y limitaciones del anonimato. |
+| 6. Reglas de asignación | Unicidad, no autoasignación, asignación progresiva y concurrencia. |
+| 7. Seguridad y correo | Identificación, cuenta remitente autorizada, acceso y necesidad de ejecución confiable. |
+| 8. Estados y excepciones | Recuperación, fallos, reinicio y cierre. |
+| 9. Arquitectura y no objetivos | Reutilización y límites para el desarrollo. |
+| 10. Criterios de aceptación | Validación necesaria antes de publicar. |
+| 11. Pendientes técnicos | Decisiones de diseño no convertidas en requisitos funcionales aprobados. |
+| Decisiones adoptadas | Contrato funcional consolidado por el Product Owner. |
+| DECISIÓN | Estado del documento y alcance de la aprobación. |
+
+---
+
+## 🎯 1. Propósito
+
+Ofrecer una capacidad **genérica de Sorteos de Academia**, no una aplicación exclusiva para «Amigo Invisible». Cada evento tiene organizador, participantes, fecha, descripción y comunicaciones. La **primera modalidad** a diseñar es un intercambio secreto uno-a-uno: cada persona recibe exactamente un nombre distinto del suyo.
+
+Principio de experiencia: **el organizador prepara el evento y los participantes realizan su asignación cuando puedan, sin esperar a que el resto se conecte**. Se favorece una interfaz sencilla para móviles y adultos/niños, sin convertir la experiencia en aprendizaje, Misión ni evidencia educativa.
+
+La especificación es propietaria del comportamiento de Sorteos; no redefine la gestión general de usuarios, Roles, Persona Activa, email, navegación ni Firestore.
+
+## 📐 2. Alcance y estado
+
+**APROBADO FUNCIONALMENTE por el Product Owner:**
+- Dos experiencias separadas: `Administración → Gestionar Sorteos` y acceso de participantes `Mi Sorteo`.
+- Evento genérico: nombre, tipo, fecha, participantes, mensaje opcional, descripción opcional, email remitente configurable y opción de reinicio.
+- El administrador aporta **solo nombres**; **no necesita conocer ni introducir** emails de participantes.
+- Cada persona selecciona su nombre, escribe su email, verifica un código recibido y solicita su asignación en el momento que decida.
+- El resultado se **revela exclusivamente en pantalla**; el email **solo transporta códigos de verificación**. La cuenta remitente no recibe copias de parejas por mensajes enviados.
+- Academia no conserva **permanentemente** la relación `quién regala → a quién`. Se necesitan al menos dos estados por participante: `yaSorteo` y `yaFueElegido`.
+- Reutilizar la base de datos Cloud Firestore, Firebase Auth y la infraestructura de Administración existentes; **sin otra base de datos, otro módulo administrativo general, ni altas de usuarios personales de Academia por participante**.
+
+**NO IMPLEMENTADO:** No existe hoy la aplicación de sorteos, su colección o sus reglas específicas, un flujo de códigos personalizados por email ni el servicio seguro de asignación. Este documento no supone su aprobación técnica ni su publicación.
+
+## 🛡️ 3. Administración · Gestionar Sorteos
+
+### 3.1 Crear evento
+
+Solo un usuario con permisos `administracion` puede crear o gestionar el evento dentro del módulo existente.
+
+| Campo | Regla | Observación |
+|---|---|---|
+| Nombre del evento/sorteo | Obligatorio | Ej.: «Navidad en familia». |
+| Tipo/modalidad | Obligatorio | La estructura es genérica; primera modalidad: «Amigo Invisible» o intercambio secreto. Otros tipos son futuros, no implementados. |
+| Fecha del evento | Obligatoria | Fecha de celebración, distinta de vencimiento de participación si este se definiera. |
+| Descripción | Opcional | Contexto/reglas visibles para el participante. |
+| Mensaje del evento | Opcional | Texto de bienvenida o comunicación; distinto de la descripción. |
+| Lista de participantes | Obligatoria | Nombres reconocibles; resolver homónimos mediante nombre visible distinguible. Sin emails de terceros. |
+| Email remitente | Obligatorio | Elegido entre **cuentas/alias previamente autorizados** para enviar códigos; escribir un email arbitrario no habilita suplantación. |
+
+### 3.2 Gestionar evento
+
+La propuesta funcional contempla crear, editar antes de activar, activar/compartir enlace, consultar **estados globales e individuales sin parejas**, cerrar y **reiniciar con confirmación especial**. La interfaz administrativa no muestra asignaciones de otras personas.
+
+**Restricción de cambios:** cuando existen asignaciones, modificar participantes, cambiar tipo o reiniciar puede invalidar secretos ya revelados. La política exacta de edición/reinicio debe proteger esta situación y presentarse de forma inequívoca al administrador.
+
+### 3.3 Enlace directo
+
+Cada evento activo dispone de un enlace compartible que abre **directamente su pantalla de participación** (o, si hace falta, un acceso controlado con retorno al evento). El organizador no administra cuentas individuales de invitados.
+
+## 🎁 4. Participación · Mi Sorteo
+
+El acceso puede suceder en cualquier momento mientras el evento esté activo; no se exige que todos entren juntos ni que se registren antes.
+
+1. **Entrar al evento** mediante enlace: nombre, fecha, descripción/mensaje cuando existan e instrucciones breves.
+2. **Seleccionar el nombre** de la lista del organizador.
+3. **Indicar email personal**; Academia solicita el envío de un código temporal a esa dirección.
+4. **Introducir y validar el código** para confirmar el control del correo. La verificación no prueba por sí sola que la persona sea quien dice ser.
+5. **Solicitar «Asignar mi resultado»**. Solo si todavía no participó, el sistema selecciona en ese momento un destinatario válido. No se sortea toda la lista previamente.
+6. **Revelar el nombre solo en pantalla** (preferiblemente tras una indicación de privacidad). No se envía por correo, no se presenta en pantallas administrativas ni se conserva permanentemente el vínculo.
+7. Si regresa después de haber participado, **no puede obtener otra asignación**; la pareja anterior no es recuperable desde Academia si no fue retenida.
+
+**Redacción neutra:** «Mi Sorteo» y «Asignar mi resultado» son reutilizables; textos festivos de «Amigo Invisible» pertenecen a la modalidad, no al motor genérico.
+
+## 🔐 5. Datos, privacidad y minimización
+
+La persistencia prevista dentro del **Firestore actual** se limita a:
+- Evento: identificador, nombre, modalidad, fecha, textos opcionales, estado, referencia de remitente autorizado y referencias de participantes.
+- Participante: identificador/nombre y estados `yaSorteo` y `yaFueElegido`; email de contacto validado, restringido según reglas y retenido solo mientras sea necesario para gestionar el evento.
+- Estados temporales de verificación: caducidad, intentos y control de un solo uso, sin exponer códigos por lecturas públicas.
+- Los metadatos operativos estrictamente necesarios para proteger el proceso.
+
+**No persistir la pareja origen→destino como registro duradero**, ni incluirla en email, estadísticas administrativas, analítica, logs de aplicación, errores, historial, URL ni almacenamiento del navegador. La relación existe de forma transitoria durante su cálculo y entrega.
+
+**Límites honestos:** no guardar la pareja reduce la exposición, pero no garantiza secreto absoluto. El usuario puede copiar/fotografiar la pantalla; pueden existir inferencias (especialmente con pocos participantes) y riesgos de memoria, historial o sistemas externos. La implementación debe minimizar la exposición y no prometer anonimato criptográfico.
+
+Sin pareja persistida, **si se cierra la pantalla o se pierde el resultado no existe recuperación individual**. La UI debe advertir que se anote de forma privada antes de continuar. El envío del código por Gmail no contiene el nombre asignado.
+
+## 🎲 6. Reglas de asignación de la modalidad inicial
+
+Para `N >= 2` participantes elegibles:
+- Cada origen realiza **como máximo una** asignación.
+- Ningún origen se asigna a sí mismo.
+- Cada destinatario puede ser elegido **exactamente una vez** al completar el evento.
+- La selección del destinatario ocurre **cuando el participante verifica y solicita su asignación**, no antes para todos.
+- Un candidato aleatorio solo es admisible cuando **existe una asignación completa posible para todos los participantes que faltan**. No basta con elegir cualquier destinatario libre: el algoritmo debe verificar factibilidad del resto para evitar quedar bloqueado.
+- Dos solicitudes concurrentes no pueden elegir el mismo destinatario ni permitir doble participación. El cambio de estados del origen y del destinatario debe ser **atómico**, coordinado por un mecanismo de ejecución confiable.
+- Si no se puede finalizar la operación de manera segura, **no revelar resultado** ni consumir silenciosamente el turno.
+
+**Invariante de estados:** los dos indicadores describen qué orígenes consumieron turno y qué destinos fueron elegidos; son suficientes para modelar disponibilidad si la operación de selección y actualización es confiable y la factibilidad del resto se verifica. La forma exacta del algoritmo, el aislamiento de la transacción y su seguridad frente a clientes no confiables son decisiones técnicas pendientes.
+
+La modalidad genérica de «sorteos» podrá en el futuro tener otros criterios (premios, equipos, turnos); **no se aprueban ahora** reglas ni interfaces para esas modalidades.
+
+## 📩 7. Seguridad, identidad y envío de códigos
+
+- La configuración del evento identifica un remitente **efectivamente autorizado**. La cuenta técnica Gmail o un alias autorizado puede ser reutilizable; el mecanismo de autorización no se controla escribiendo una dirección en el formulario.
+- Los correos contienen **solo códigos temporales de verificación**; ningún mensaje saliente incluye la asignación.
+- Los códigos deben ser de caducidad limitada, uso único y sujetos a límites de solicitudes e intentos. El sistema no revela códigos ni emails de otros participantes.
+- **Verificar posesión de un email no valida la identidad correspondiente al nombre escogido**. En grupo de confianza puede aceptarse «primera vinculación verificada del nombre» solo si el Product Owner valida expresamente este riesgo; alternativas de invitación privada por participante quedan para decisión técnica/funcional posterior.
+- El acceso mediante un usuario genérico de consulta sugerido es una **posibilidad por evaluar**, no una autorización para leer datos privados, modificar el evento ni operar fuera del contexto del sorteo. Se prefiere acceso directo por enlace con permisos mínimos.
+- No se permite ejecutar la selección sensible ni el envío de Gmail desde un JavaScript público con credenciales, reglas fácilmente eludibles ni una cuenta genérica que pueda escribir estados arbitrarios.
+- La infraestructura actual utiliza GitHub Pages + Firebase Auth/Firestore y **no dispone de backend propio ni Cloud Functions**. El servicio seguro mínimo para código, verificación y asignación sigue pendiente de diseño; **no se autoriza otra base de datos ni una nueva administración**.
+- Alinear autenticación, permisos de aplicación y **Firestore Rules**. Verificar despliegue real de Rules antes de habilitar participantes.
+
+## 🔄 8. Estados, excepciones y reinicio
+
+**Evento:** borrador → activo → cerrado (reinicio explícito solo con advertencia de invalidación).
+
+**Participante:** disponible → email validado → ya sorteó; de forma independiente, puede tener `yaFueElegido` aunque todavía no haya entrado. Un participante solo puede ser destinatario una vez.
+
+**Errores y casos de prueba:** nombre duplicado, correo inválido o sin acceso, reenvío de código, código vencido/usado, varios navegadores, dos personas simultáneas, fallo en operación atómica, evento cerrado y pérdida del resultado.
+
+**Reinicio:** no puede borrar ni recuperar los nombres ya vistos por participantes. Debe informar que la edición anterior queda invalidada y que los participantes tienen que ignorar sus resultados previos. La estrategia de generación/versionado del evento y protección ante solicitudes antiguas es pendiente técnico.
+
+## 🏗️ 9. Arquitectura y no objetivos
+
+**Reutilizar:** Firestore actual, Firebase Authentication cuando corresponda, patrón administrativo de `administracion/usuarios/`, modelo central de navegación, estilo visual y convenciones `docs/`. Crear únicamente los documentos/colecciones estrictamente necesarios **dentro de Firestore existente** y un mecanismo de operación segura.
+
+**No crear:** otra base de datos, otro módulo general de gestión de usuarios, perfiles educativos por invitado, Misiones, evidencias académicas, bandeja interna de correos ni panel de revelación para el administrador.
+
+No se selecciona ni declara implementado en esta versión un proveedor, servicio de correo, App Script, Firebase Function o endpoint de verificación concreto: esa elección debe responder a una prueba de seguridad y viabilidad, manteniendo el coste/complejidad mínimo.
+
+## ✅ 10. Criterios de aceptación para DESA
+
+- Administración: crear y consultar evento con campos acordados; autorización `administracion` aplicada en UI, API y Rules; no visible a nivel `consulta`.
+- Participación: enlace al evento, móvil, selección, email, código verificado y pantalla de resultado sin envío por correo; instrucciones y errores claros.
+- Asignación: `N=2`, `N=3`, números mayores, orden de ingreso arbitrario, intentos repetidos y concurrencia real; invariantes siempre satisfechas, sin autoasignación ni duplicados, sin bloqueo del último participante.
+- Privacidad: un usuario no puede leer asignaciones ajenas ni la lista de emails; ningún administrador obtiene parejas desde la aplicación; no hay parejas duraderas en Firestore, email, logs ni URLs.
+- Seguridad: no se puede suplantar otro participante mediante consultas al cliente o reusar un OTP; límites de abuso, rutas y Rules probados en entorno representativo, incluidas solicitudes maliciosas.
+- Recuperación: ante error de envío del **código**, permitir nuevo intento limitado; ante pérdida del **resultado ya revelado**, no reasignar ni prometer recuperación.
+- Reinicio/cierre: advertencia antes de invalidar la edición, control de accesos y rechazo de solicitudes caducadas.
+- Regresión: sin afectar login, Gestión de Usuarios, Persona Activa, Misiones, evidencias ni demás datos de Academia; pruebas del flujo real y revisión móvil.
+- Tras aprobación del desarrollo: verificación de `main`, Pages, reglas desplegadas y prueba con participantes reales antes de declarar estabilidad.
+
+## ⏳ 11. Pendientes de diseño técnico (no decisiones aprobadas)
+
+1. Mecanismo seguro mínimo de envío de códigos desde cuenta Gmail/alias autorizado por evento, sin exponer credenciales ni permitir spam.
+2. Control de identidad cuando el nombre se escoge de una lista y el organizador no conoce emails. El riesgo de `primer email verificado` debe tener aceptación explícita o mitigación.
+3. Modo de acceso: enlace directo sin cuenta personal vs usuario genérico restringido; nunca conceder permisos ajenos a la aplicación.
+4. Algoritmo y ejecución atómica confiable, con comprobación de factibilidad de destinatarios restantes, independiente del cliente.
+5. Política exacta de retención de emails, prevención de registro doble, tiempos y límites de OTP, envío fallido, expiración y recuperación.
+6. Comportamiento del reinicio cuando ya existen resultados conocidos y estrategia de versiones.
+7. Factibilidad de infraestructura/coste y pruebas de seguridad. **La decisión funcional aprobada no equivale a aprobación de una arquitectura insegura.**
+
+## 📌 Decisiones adoptadas
+
+| ID | Decisión aprobada | Alcance |
+|---|---|---|
+| SOR-01 | Sorteos es **genérico**, con «Amigo Invisible» como primera modalidad. | Funcional |
+| SOR-02 | Dos experiencias: Administración y Participación, sin otro sistema administrativo. | Funcional |
+| SOR-03 | Organizador configura nombre, tipo, fecha, participantes, textos opcionales y email remitente autorizado. | Funcional |
+| SOR-04 | Cada participante entra **cuando quiera**, selecciona nombre e introduce su propio email, desconocido para el organizador. | Funcional |
+| SOR-05 | Email **solo para código**; resultado **solo en pantalla**. | Privacidad |
+| SOR-06 | Asignación **progresiva**, sin autoasignación ni duplicado y sin pareja guardada de forma permanente. | Funcional/datos |
+| SOR-07 | Dos estados de participación por persona; misma base Cloud Firestore y accesos existentes, con mínimo mecanismo técnico seguro. | Datos/arquitectura objetivo |
+| SOR-08 | El reinicio es administrativo y requiere advertencia sobre resultados ya revelados. | Funcional |
+
+## ✅ DECISIÓN
+
+| Campo | Valor |
+|---|---|
+| **Estado** | Diseño funcional aprobado; ejecución técnica pendiente |
+| **Versión activa o propuesta** | 1.0 |
+| **Fecha de aprobación funcional** | 17/12/2026 |
+| **Aprobado funcionalmente por** | Product Owner |
+| **Aprobación técnica / implementación** | Pendiente |
+| **Sustituye** | — |
+| **Sustituido por** | — |
+
+**Impacto:** la especificación consolida las decisiones funcionales y habilita su análisis técnico en DESA. **No se ha desarrollado, desplegado, probado ni publicado ninguna aplicación de Sorteos.** La vigencia del documento no equivale a aprobación de una implementación técnica insegura.
