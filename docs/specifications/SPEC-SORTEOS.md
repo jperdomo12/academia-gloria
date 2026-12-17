@@ -4,8 +4,8 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-SORTEOS.md` |
-| **Versión** | 1.0 |
-| **Estado** | Activo · contrato funcional aprobado; análisis técnico e implementación pendientes |
+| **Versión** | 1.1 |
+| **Estado** | Activo · contrato funcional aprobado; PoC local de códigos verificada; integración y seguridad pendientes |
 | **Fecha de origen** | 17/12/2026 |
 | **Última actualización** | 17/12/2026 |
 | **Propietario** | Experiencias transversales · Sorteos |
@@ -27,6 +27,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.1 | 17/12/2026 | Product Owner + AI Collaborator | Prueba de concepto externa de Gmail + Google Apps Script: seis comprobaciones con evidencias visuales del Product Owner; envío y recepción, código de seis dígitos, validación correcta, uso único, bloqueo tras tres errores y rechazo de caducidad simulada. Sin conexión al producto ni seguridad multiusuario validada. |
 | 1.0 | 17/12/2026 | Product Owner + AI Collaborator | Consolida decisiones funcionales aprobadas: dos experiencias, email solo para verificación, resultado privado en pantalla, estados sin pareja permanente, Firestore existente. Identifica riesgos y diseño técnico pendiente; ninguna aplicación implementada. |
 
 ## 🧭 Resumen de contenido
@@ -44,6 +45,7 @@
 | 9. Arquitectura y no objetivos | Reutilización y límites para el desarrollo. |
 | 10. Criterios de aceptación | Validación necesaria antes de publicar. |
 | 11. Pendientes técnicos | Decisiones de diseño no convertidas en requisitos funcionales aprobados. |
+| 12. PoC de códigos · 17/12/2026 | Resultado verificable y sus límites antes de transferir a DESA. |
 | Decisiones adoptadas | Contrato funcional consolidado por el Product Owner. |
 | DECISIÓN | Estado del documento y alcance de la aprobación. |
 
@@ -189,6 +191,34 @@ No se selecciona ni declara implementado en esta versión un proveedor, servicio
 5. Política exacta de retención de emails, prevención de registro doble, tiempos y límites de OTP, envío fallido, expiración y recuperación.
 6. Comportamiento del reinicio cuando ya existen resultados conocidos y estrategia de versiones.
 7. Factibilidad de infraestructura/coste y pruebas de seguridad. **La decisión funcional aprobada no equivale a aprobación de una arquitectura insegura.**
+
+## 🧪 12. Prueba de concepto del correo y código temporal · 17/12/2026
+
+**HECHO VERIFICADO EN PRUEBA MANUAL, NO IMPLEMENTACIÓN DEL PRODUCTO.** Con una cuenta Gmail técnica de Academia, el Product Owner creó y autorizó un proyecto propio de Google Apps Script llamado «ACADEMIA - Servicio de Notificaciones». Las funciones de prueba residen en ese proyecto externo, **no en GitHub ni en la web de Academia**. Se utilizó `MailApp.sendEmail()`; la autorización solicitó «Enviar correo electrónico en tu nombre». Se ejecutó desde el editor de Apps Script, **sin publicar una Web App ni exponer un endpoint**.
+
+| Comprobación | Evidencia comunicada / observada | Resultado |
+|---|---|---|
+| 1. Email automático desde cuenta técnica | Apps Script terminó y el destinatario recibió el mensaje en Gmail desde la cuenta técnica. | Superada |
+| 2. Generación y envío de un código de seis dígitos | Mensaje de código recibido por Gmail con la cuenta técnica como remitente. | Superada |
+| 3. Validación correcta | Registro de Apps Script: «Código verificado correctamente». | Superada |
+| 4. Uso único | Al volver a ejecutar: «No hay ningún código pendiente». | Superada |
+| 5. Límite de errores | Registro final del tercer intento: «Código incorrecto. Máximo de intentos alcanzado». | Superada en prueba manual |
+| 6. Caducidad | Se forzó `expira = Date.now() - 1000` y la función devolvió «Código caducado». | Superada **mediante simulación** |
+
+**Alcance del prototipo:** un solo estado temporal con clave `ACADEMIA_OTP_PRUEBA` en `PropertiesService.getScriptProperties()`, código de seis cifras producido con `Math.random()`, huella SHA-256 con sal, `expira = Date.now() + 5 minutos`, contador de tres intentos y eliminación tras acierto/caducidad/bloqueo. En la prueba, la validación se ejecutó manualmente desde el editor con un valor de código colocado momentáneamente en el código fuente. No se debe trasladar ese procedimiento a participantes.
+
+**Límites críticos antes de integrar:**
+
+1. `Math.random()` no es adecuado como generador de códigos de autenticación; emplear generación impredecible apta para seguridad. No asumir que almacenar un SHA-256 salado de un código de 6 dígitos equivale automáticamente a una protección robusta ante acceso al almacenamiento.
+2. Una clave global de `ScriptProperties` no permite varios participantes/eventos; diseñar aislamiento por evento, participante y solicitud, con caducidad y eliminación.
+3. No se han probado simultaneidad, operaciones atómicas, rate limiting, resistencia al abuso, entrega fallida, verificación externa, suplantación por nombre, sesión de invitado, integración Firestore, ni reglas reales desplegadas.
+4. **No exponer el Apps Script como endpoint público capaz de enviar correos arbitrarios**, ni poner secretos, contraseñas o códigos reales en archivos públicos, logs o URLs.
+5. La caducidad fue probada por **forzado de fecha**, no por transcurso natural de cinco minutos. Las seis pruebas manuales no constituyen una auditoría de seguridad ni certifican el servicio para producción.
+6. No incluir en el repositorio capturas con códigos, identificadores privados de cuenta, tokens de autorización ni código de prueba que incluya secretos.
+
+**Conclusión:** **factibilidad del envío y de la lógica básica de validación confirmada** en entorno de prueba. Se elimina el bloqueo técnico inicial por desconocimiento de capacidad de envío. **Siguiente paso para DESA:** diseño seguro de un flujo real de OTP y evaluación de la integración con la web y Firestore existentes, minimizando nuevos componentes y sin implementar todavía el sorteo completo hasta satisfacer su contrato de identidad y privacidad.
+
+---
 
 ## 📌 Decisiones adoptadas
 
