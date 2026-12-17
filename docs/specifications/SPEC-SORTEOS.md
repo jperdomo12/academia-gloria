@@ -330,7 +330,7 @@ Dependencias de QA fuera del producto: Playwright, `@google-cloud/firestore`, `@
 
 ### 14.1 Estado y archivos propietarios
 
-**Candidato en rama `feat/sorteos-backend-despliegue`, desde `main` `4cc161f352bb6442efcc55bceae0ac461242d5f4`. No integrado, desplegado ni operativo.** La arquitectura aprobada en #296 se conserva; no añade el sorteo completo, permisos de invitados definitivos ni otro modelo de datos.
+**Candidato en [PR #298](https://github.com/jperdomo12/academia-gloria/pull/298), rama `feat/sorteos-backend-despliegue`, desde `main` `4cc161f352bb6442efcc55bceae0ac461242d5f4`. No integrado, desplegado ni operativo.** La arquitectura aprobada en #296 se conserva; no añade el sorteo completo, permisos de invitados definitivos ni otro modelo de datos.
 
 - `servicios/notificaciones/firebase.mjs`: exporta `verificarEmailPrueba` con Functions v2 y SDK oficiales; inicialización diferida de Auth, App Check y Firestore del proyecto existente.
 - `runtime.mjs`: composición del núcleo, App Check y OAuth; falla cerrado si el servicio está deshabilitado, el proyecto no es `academia-gloria` o faltan secretos. `http.mjs` admite `Request.rawBody` ya consumido por Functions y mantiene límite 4 KiB/JSON estricto; no confía en `req.body` normalizado.
