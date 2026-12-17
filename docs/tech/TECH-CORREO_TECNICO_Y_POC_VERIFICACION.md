@@ -4,8 +4,8 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/tech/TECH-CORREO_TECNICO_Y_POC_VERIFICACION.md` |
-| **Versión** | 1.1-rc |
-| **Estado** | Inventario histórico y evaluación técnica de coste cero; candidata documental, **NO es un servicio operativo** |
+| **Versión** | 1.1 |
+| **Estado** | Cierre documental e inventario histórico; evaluación sin facturación CANCELADA, **NO es un servicio operativo** |
 | **Fecha de origen** | 17/12/2026 |
 | **Última actualización** | 17/12/2026 |
 | **Propietario** | Infraestructura y comunicaciones · conocimiento técnico reutilizable |
@@ -32,7 +32,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
-| 1.1-rc | 17/12/2026 | Product Owner + AI Collaborator | PO confirma presupuesto cero y autoriza únicamente evaluar alternativa sin facturación. Capturas muestran Spark, coste sin cargo y ninguna cuenta de facturación disponible; ruta Functions descartada por presupuesto. §13 evalúa Web App Apps Script + Firestore existente, diferencias de UX/seguridad y prueba mínima propuesta; sin código, despliegue, envío, IAM ni reactivación de Sorteos. |
+| 1.1 | 17/12/2026 | Product Owner + AI Collaborator | Cierre final solicitado por PO: conservar todo el conocimiento y cancelar por ahora también la evaluación sin facturación. Presupuesto cero; Spark/sin costo y ninguna cuenta de facturación disponible en las capturas. §13 conserva alternativa y bloqueadores como histórico, prueba mínima no ejecutada y dependencias humanas; #301 cierra solo documentación. Sin integración operativa, configuración ni continuidad autorizada. |
 | 1.0 | 17/12/2026 | Product Owner + AI Collaborator | Inventario exhaustivo proporcional de la cuenta técnica y la PoC, resultados observados, archivos integrados/no integrados, bloqueadores y aprendizajes reutilizables. Sorteos continúa cancelado. |
 
 ## 🧭 Resumen de contenido
@@ -177,7 +177,7 @@ Las capturas originales pertenecen a la conversación de trabajo; **no se copian
 
 **Resultados reportados en PR #296 y SPEC-SORTEOS §13:** 43 pruebas Node (15 nuevas + 28 de regresión), transacciones y denegaciones en Firestore Emulator, Chromium en 320/390/768/1024/1440 px, despliegue **estático** Pages correcto (run 50137466900). **Eso no equivale a producción ni a un backend funcional**.
 
-**Código fuera de `main`:** [PR #298](https://github.com/jperdomo12/academia-gloria/pull/298) preserva su historial con candidato de Firebase Functions, App Check, configuración pública y tests adicionales. No es implementación aprobada ni debe integrarse sin decisión completamente nueva. No copiar desde ahí por inercia.
+**Código fuera de `main`:** [PR #298](https://github.com/jperdomo12/academia-gloria/pull/298) preserva su historial con candidato de Firebase Functions, App Check, configuración pública y tests adicionales. No es implementación aprobada ni debe integrarse sin decisión completamente nueva. No copiar desde ahí por inercia. La PR #298 reporta 52 pruebas Node (43 previas + 9 del adaptador) y validación local/emulada; estas evidencias no se repitieron en el cierre, no pertenecen a una integración de producción y no prueban la alternativa sin Blaze.
 
 ## 8. Arquitectura estudiada y bloqueadores técnicos
 
@@ -239,20 +239,20 @@ La cuenta Gmail fue creada con la titularidad del Product Owner. Se recomendó a
 
 Si se plantease una nueva idea que utilice correo, se deberá empezar por su propio alcance y riesgos; esta referencia sirve para evitar repetir las pruebas manuales y reconocer sus límites, **no** para desplegar o reaprovechar automáticamente el laboratorio cancelado.
 
-## 13. Evaluación acotada sin facturación · 17/12/2026
+## 13. Evaluación sin facturación · CERRADA/CANCELADA · 17/12/2026
 
-### 13.1 Nueva autorización y hechos comprobados
+### 13.1 Alcance de la evaluación histórica y hechos comprobados
 
-El Product Owner autoriza **evaluar** una alternativa de correo con presupuesto **cero**, después de rechazar expresamente habilitar Blaze. Esto no revoca la cancelación funcional de Sorteos ni autoriza reabrir #298, desplegar Web Apps públicas o ampliar permisos. La investigación y esta candidata documental no son una implementación.
+El Product Owner autorizó evaluar una alternativa de correo con presupuesto **cero**, después de rechazar expresamente habilitar Blaze. Posteriormente solicitó **documentar y cancelar por ahora**, incluyendo esta evaluación. No hay análisis, implementación ni prueba operativa pendientes de ejecución. La autorización histórica no permite reabrir #298, desplegar Web Apps públicas o ampliar permisos.
 
 - Capturas aportadas por el PO en su sesión habitual: acceso a `academia-gloria`, plan **Spark**, coste «Sin costo» y asistente «No tienes una cuenta de Facturación de Cloud». No prueban el rol IAM exacto ni que no existan cuentas de facturación fuera de las visibles para ese acceso.
 - No se creó/vinculó facturación ni se confirmó un cambio de plan. La sesión habitual del PO no está disponible en el navegador de Desarrollo; no atribuir a Desarrollo acceso autenticado al proyecto.
 - **Email no exige Blaze por sí mismo:** las seis pruebas MailApp ya conservadas lo demuestran en su contexto. **Cloud Functions de Firebase sí exige Blaze**; esta ruta queda excluida del alcance con presupuesto cero, aunque incluya cuotas gratuitas.
 - No asumir que un mock, emulador o prueba previa certifica una arquitectura distinta. No se han ejecutado nuevas pruebas funcionales ni envíos reales durante esta evaluación.
 
-### 13.2 Candidata mínima a evaluar, NO solución certificada
+### 13.2 Alternativa estudiada y archivada, NO solución certificada
 
-**Academia enlaza a un formulario servido por el Apps Script existente → `google.script.run` → funciones privadas de validación/envío → Firestore existente para estado duradero.** MailApp envía desde la cuenta técnica. No hay Cloud Functions, Secret Manager de pago, proveedor musical/IA ni otra BD.
+**Academia enlaza a un formulario servido por el Apps Script existente → `google.script.run` → funciones privadas de validación/envío → Firestore existente para estado duradero.** MailApp envía desde la cuenta técnica. No hay Cloud Functions, Secret Manager de pago, otra base de datos ni proveedor de pago.
 
 La documentación oficial confirma que HtmlService puede alojar una Web App y que sus páginas pueden invocar funciones servidor mediante `google.script.run`. Ese mecanismo solo está disponible en páginas HtmlService: **no es un reemplazo directo de `fetch` desde GitHub Pages**. No usar `no-cors`, JSONP, CORS supuesto o un secreto en JavaScript como atajo. El enlace/formulario hospedado por Google sería un cambio concreto de experiencia frente al formulario íntegro en Pages; no declararlo aprobado por la arquitectura anterior.
 
@@ -268,29 +268,41 @@ La documentación oficial confirma que HtmlService puede alojar una Web App y qu
 
 **Conclusión:** existe una alternativa técnicamente plausible sin Blaze. No está demostrada aún la integración completa y segura con Firestore, invitados y códigos. No se ha eliminado el conjunto de bloqueadores ni se justifica reactivar Sorteos con esta revisión.
 
-### 13.3 Prueba mínima propuesta y criterio de parada
+### 13.3 Prueba mínima NO ejecutada · propuesta archivada
 
-Antes de desarrollar otro servicio o batería extensa de pruebas:
+La siguiente secuencia se conserva únicamente para una posible reevaluación futura; **no es siguiente paso, backlog ni autorización actual**:
 
 1. En el **mismo Apps Script existente**, preparar únicamente una pantalla HtmlService con un botón que invoque una función de envío **restringida al propietario** y a un único destino de ensayo fijo. Sin email, asunto o cuerpo arbitrarios; sin OTP, registros educativos ni estado duradero adicional en esta primera comprobación de canal. Es una prueba de transporte, **no** verificación de identidad.
 2. Verificar en navegador real **formulario → función servidor → correo recibido**, junto con rechazo de operación deshabilitada/destino alterado y ausencia de OAuth en cliente. Esta prueba aún necesita acceso a la cuenta técnica y la autorización del propietario; presupuesto cero no elimina esa dependencia humana.
 3. Solo si funciona, revisar el acceso mínimo real a Firestore, identidad/criptografía y protecciones, y decidir si compensa una prueba OTP de dos participantes. No ampliar directamente al motor de Sorteos, ni presentar la prueba de envío como solución de esos puntos.
 4. Parar si exige facturación, permisos amplios injustificados, otra BD, secretos públicos o un compromiso funcional no aprobado. Informar el impedimento concreto antes de escribir más implementación.
 
-No se ha añadido el código de esta propuesta ni modificado el proyecto externo. No es una tarea automática en segundo plano. La PR es **solo documental**; no requiere cambios de plan, IAM, Rules o datos. La posible nueva experiencia y cualquier reactivación funcional necesitarían una decisión expresa distinta.
+No se añadió el código de esta propuesta ni se modificó el proyecto externo. No hay tarea automática en segundo plano. La [PR #301](https://github.com/jperdomo12/academia-gloria/pull/301) se limita a este cierre documental y al HandOff/SPEC relacionados; no incorpora código de #298 ni requiere cambios de plan, IAM, Rules o datos. La nueva experiencia y cualquier reactivación funcional necesitarían una decisión expresa distinta.
 
 **Fuentes primarias consultadas 17/12/2026:** [precios Firebase / Spark–Functions](https://firebase.google.com/pricing), [Web Apps y contexto ejecutor](https://developers.google.com/apps-script/guides/web), [HtmlService y google.script.run](https://developers.google.com/apps-script/guides/html/communication), [cuotas Apps Script](https://developers.google.com/apps-script/guides/services/quotas), [API REST Firestore y autenticación](https://firebase.google.com/docs/firestore/use-rest-api), [IAM Firestore](https://firebase.google.com/docs/firestore/security/iam), [V8 y diferencias de runtime](https://developers.google.com/apps-script/guides/v8-runtime), [Utilities criptográficas](https://developers.google.com/apps-script/reference/utilities/utilities). Lectura documental y contraste de repositorio, **sin prueba real de la alternativa**.
+
+### 13.4 Estado final y condiciones de recuperación
+
+**CANCELADO POR AHORA, por decisión expresa del Product Owner de 17/12/2026.** La última instrucción es conservar el conocimiento y cerrar, no seguir investigando ni preparar la prueba de §13.3. Sorteos mantiene su cancelación por inviabilidad técnica en las condiciones actuales.
+
+- **Restricción económica:** presupuesto cero, sin Blaze, cuenta de facturación, servicios de pago ni compromiso de consumo futuro. La ruta Functions preparada en #298 no cumple esta restricción. Esto es un impedimento de esa arquitectura, no una prueba de imposibilidad universal de enviar email.
+- **Accesos:** el PO pudo entrar en Firebase desde su navegador habitual. Desarrollo no obtuvo una sesión autenticada reutilizable ni comprobó IAM. Los intentos de acceso no alcanzaron una verificación de móvil completada; no existe evidencia suficiente para atribuirlo a un bloqueo de automatización o a una causa técnica concreta de Google. No registrar contraseñas, códigos, cookies ni factores de recuperación.
+- **Qué no se ha hecho:** configurar backend, OAuth/API Executable, App Check, permisos reales de Firestore, TTL o limpieza; publicar Web App; recibir correo desde el nuevo formulario; verificar dos participantes reales, caducidad natural ni asignación. Tampoco se ha probado la alternativa gratuita. No certificarla por analogía con las pruebas anteriores.
+- **Qué se conserva:** cuenta técnica y script externo bajo control del PO, funciones manuales y sus seis evidencias, laboratorio deshabilitado de #296/#297, historial técnico de #298 cerrada sin merge, revisión documental de #301 y fuentes oficiales. No se eliminan cuentas, scripts ni ramas.
+- **Qué no queda activo:** desarrollo, evaluación adicional, prueba de envío, despliegue, solicitud de credenciales, automatización, backlog de continuación o compromiso de fecha.
+- **Reconsideración futura:** solo si se resuelven bloqueadores relevantes y el PO toma una nueva decisión explícita de alcance. Empezar por viabilidad de extremo a extremo, permisos y coste, no por reanudar automáticamente la implementación. Si se mantiene presupuesto cero, no proponer una cuota gratuita que exija facturación como equivalente.
+- **Lección de ejecución:** comunicar tempranamente el mínimo técnico completo, accesos externos, coste, dependencias humanas y evidencia faltante. La complejidad percibida o el volumen de pruebas locales no sustituyen una integración operativa ni justifican prolongar el desarrollo.
 
 ## ✅ DECISIÓN
 
 | Campo | Valor |
 |---|---|
 | **Estado del documento** | Referencia técnica histórica aprobada para conservación |
-| **Versión** | 1.1-rc |
+| **Versión** | 1.1 |
 | **Fecha** | 17/12/2026 |
 | **Responsables** | Product Owner + AI Collaborator |
 | **Iniciativa originaria** | Sorteos **CANCELADA POR INVIABILIDAD TÉCNICA ACTUAL** |
-| **Reactivación** | Nunca automática; requiere **nueva decisión expresa del Product Owner** |
+| **Reactivación** | Nunca automática; incluye evaluación y prueba gratuita; requiere **nueva decisión expresa del Product Owner** |
 | **Destino** | `docs/tech/` como inventario transversal; SPEC-SORTEOS permanece propietaria del producto cancelado |
 
 **Impacto:** conocimiento técnico preservado y localizable para evaluar ideas futuras sin confundir la prueba manual Gmail, el laboratorio de GitHub y un servicio de notificaciones operativo.

@@ -4,7 +4,7 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-SORTEOS.md` |
-| **Versión** | 1.4 |
+| **Versión** | 1.5 |
 | **Estado** | CANCELADO por inviabilidad técnica en las condiciones actuales · no reactivar sin decisión expresa |
 | **Fecha de origen** | 17/12/2026 |
 | **Última actualización** | 17/12/2026 |
@@ -28,6 +28,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.5 | 17/12/2026 | Product Owner + AI Collaborator | Ratifica cierre solicitado por PO tras comprobar Spark y rechazar facturación: presupuesto cero. También se cancela la evaluación de alternativa gratuita; conocimiento y prueba NO ejecutada se conservan en TECH-CORREO 1.1 §13, sin reactivar Sorteos. PR #301 solo documental; #298 permanece cerrada sin integrar. |
 | 1.4 | 17/12/2026 | Product Owner + AI Collaborator | Precisa inviabilidad técnica **en las condiciones actuales**, sin imposibilidad permanente; cualquier reconsideración solo si se resuelven bloqueadores y el PO lo decide de nuevo. Enlaza inventario transversal de Gmail/Apps Script/OTP y evidencia técnica en `docs/tech/TECH-CORREO_TECNICO_Y_POC_VERIFICACION.md`. Sin trabajo ni despliegue. |
 | 1.3 | 17/12/2026 | Product Owner + AI Collaborator | **Cancelación expresa del desarrollo por inviabilidad técnica**, según decisión del Product Owner. PR #298 cerrada **sin merge**; laboratorio estático ya integrado sigue deshabilitado, sin integración operativa ni servicio desplegado. No continuar ni presentar pendientes técnicos como próximos trabajos; cualquier recuperación exige nueva decisión del Product Owner. Principios de mejora del proceso registrados. |
 | 1.2 | 17/12/2026 | Product Owner + AI Collaborator | Product Owner aprueba arquitectura y PR #296; merge `9a20c27b89fb32ee868070fce33c6eb4502993b5`, Pages #896/run 50137466900 success. Nueve archivos públicos HTTP 200 idénticos al árbol aprobado; formulario y handler siguen deshabilitados, sin despliegue de backend ni correo real. 43 Node repetidas antes del merge; pruebas previas de emulador/navegador conservadas con sus límites. Configuración privada y prueba Gmail integradas siguen pendientes, no estable. |
@@ -63,6 +64,8 @@
 **DECISIÓN EXPRESA DEL PRODUCT OWNER: SORTEOS CANCELADO.** Esta decisión sustituye cualquier instrucción previa de «siguiente paso», «pendiente de integración», «activar», «probar correo real» o «continuar DESA» relativa a Sorteos presente en las secciones históricas de este documento. No mantenerlo como trabajo on going ni reabrirlo sin una nueva decisión explícita.
 
 **Motivo declarado y corregido por el Product Owner:** **inviabilidad técnica del desarrollo de Sorteos en las condiciones actuales**. Esta es la causa de la cancelación y sustituye expresamente cualquier interpretación anterior que atribuyera la cancelación únicamente a problemas de ejecución o comunicación. **No se afirma inviabilidad absoluta para siempre**: si algún día se resuelven los bloqueadores, el Product Owner podrá decidir si desea reconsiderar el proyecto. Ese supuesto futuro **no autoriza investigación, despliegue, planificación ni reapertura automática**.
+
+**Ratificación de cierre tras evaluación sin facturación · 17/12/2026:** el Product Owner solicita conservar todo el conocimiento y **cancelar por ahora**, incluyendo la revisión alternativa. Presupuesto **cero**; no habilitar Blaze, crear/vincular facturación ni comprometer servicios de pago. El requisito Blaze corresponde a la ruta Cloud Functions propuesta, no al envío de email en general. La alternativa Apps Script quedó en análisis documental, sin código ni prueba real. Sus diferencias de experiencia, seguridad, permisos, cuotas y prueba mínima NO ejecutada se conservan en [TECH-CORREO v1.1 §13](../tech/TECH-CORREO_TECNICO_Y_POC_VERIFICACION.md). **No queda investigación ni ensayo operativo pendiente/autorizado.** La [PR #301](https://github.com/jperdomo12/academia-gloria/pull/301) contiene exclusivamente el cierre documental; no integra los cambios técnicos de #298.
 
 **Estado real contrastado en GitHub:**
 - El laboratorio estático aprobado anteriormente por PR #296 pertenece a `main` y quedó **publicado deshabilitado**; no es una integración funcional de correo ni un sorteo operativo.
@@ -369,7 +372,7 @@ Dependencias de QA fuera del producto: Playwright, `@google-cloud/firestore`, `@
 | Campo | Valor |
 |---|---|
 | **Estado** | CANCELADO por decisión expresa del Product Owner el 17/12/2026 |
-| **Versión activa o propuesta** | 1.4 · cierre histórico |
+| **Versión activa o propuesta** | 1.5 · cierre histórico |
 | **Fecha de aprobación funcional** | 17/12/2026 |
 | **Aprobado funcionalmente por** | Product Owner |
 | **Aprobación técnica / implementación** | PR #296 integrada como laboratorio deshabilitado; PR #298 cerrada sin integrar; ninguna integración operativa |
