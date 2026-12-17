@@ -10,10 +10,10 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/README.md` |
-| **Versión** | 1.10 |
+| **Versión** | 1.11 |
 | **Estado** | Activo |
 | **Fecha** | 22/08/2026 |
-| **Última actualización** | 12/10/2026 |
+| **Última actualización** | 17/12/2026 |
 | **Propietario** | Arquitectura Documental |
 | **Responsables** | Product Owner + AI Collaborator |
 | **Ámbito** | Portal de entrada, navegación y orientación de la documentación oficial de la Academia Gloria Valentina |
@@ -38,11 +38,13 @@
 | `docs/specifications/SPEC-RINCON_DICTADOS.md` | **Define:** dictado en papel, autoevaluación, borradores e historial del Rincón del Dictado V1. |
 | `docs/specifications/SPEC-HORARIO_CLASES.md` | **Define:** organización semanal personal mediante Mi horario de clases V1. |
 | `docs/specifications/SPEC-MENU_COMEDOR.md` | **Define:** consulta cotidiana y mantenimiento mensual de Menú del Cole V1. |
+| `docs/tech/TECH-CORREO_TECNICO_Y_POC_VERIFICACION.md` | **Inventaría:** cuenta Gmail técnica, Apps Script, pruebas de OTP, código y bloqueadores; documentación histórica reutilizable. Sorteos sigue cancelado por inviabilidad técnica actual. |
 
 ## 🕘 Historial de versiones
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.11 | 17/12/2026 | Product Owner + AI Collaborator | Hace localizable el inventario técnico transversal del correo de Academia (Gmail técnico, Apps Script, pruebas OTP, laboratorio y bloqueadores), sin reactivar la iniciativa Sorteos, cancelada por inviabilidad técnica actual. |
 | 1.10 | 12/10/2026 | Product Owner + AI Collaborator | Incorpora la especificación propietaria de Rincón del Dictado V1 candidata. |
 | 1.9 | 18/09/2026 | Product Owner + AI Collaborator | Adopta el **Resumen de contenido** obligatorio definido por `DOCUMENTATION_STANDARD.md` v1.3 y sincroniza la referencia al estándar documental vigente. |
 | 1.8 | 15/09/2026 | Product Owner + AI Collaborator | Incorpora `STD-CRECIENDO_POR_DENTRO_SEMILLAS.md` como fuente propietaria del proceso de nuevas Semillas y añade su ruta de lectura oficial, consolidando el modelo de mínima intervención validado con las Semillas 008/009. |
@@ -490,8 +492,8 @@ No requiere actualización por cada cambio interno de un documento.
 | Campo | Valor |
 |---|---|
 | **Estado** | Activo |
-| **Versión activa** | 1.10 |
-| **Última sincronización** | 12/10/2026 |
+| **Versión activa** | 1.11 |
+| **Última sincronización** | 17/12/2026 |
 | **Portal documental** | `docs/README.md` |
 | **Ruta canónica para IA** | `docs/ai/` |
 | **Prompt oficial de nuevo chat** | `ai/AI_CHAT_BOOTSTRAP.md` → `📋 PROMPT RÁPIDO · NUEVO CHAT` |
