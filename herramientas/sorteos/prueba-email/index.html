@@ -6,7 +6,7 @@
   <title>Prueba de verificación de correo · Academia Gloria Valentina</title>
   <link rel="stylesheet" href="../../../compartido/css/academia-base.css">
   <link rel="stylesheet" href="../../../compartido/css/navegacion-global.css?v=7">
-  <link rel="stylesheet" href="./prueba.css">
+  <link rel="stylesheet" href="./prueba.css?v=2">
 </head>
 <body data-nav-preview="true" data-page-title="Verificación de correo · prueba" data-page-icon="✉️" data-nav-back="../../../">
 <main class="contenedor-academia">
@@ -30,10 +30,19 @@
       <button class="boton-academia" type="submit">Verificar mi correo</button>
       <button id="reenviar" type="button">Solicitar otro código</button>
     </form>
+    <details id="adminPrueba" hidden>
+      <summary>Preparar un acceso de prueba · Administración</summary>
+      <p class="ayuda">Cada acceso sirve para una persona durante 30 minutos. No crea una cuenta ni permite participar en un sorteo.</p>
+      <button id="crearAcceso" type="button">Crear acceso privado</button>
+      <label for="accesoGenerado">Acceso temporal generado</label>
+      <input id="accesoGenerado" type="password" readonly autocomplete="off">
+      <button id="copiarAcceso" type="button" hidden>Copiar acceso</button>
+      <p id="estadoAdmin" role="status" aria-live="polite"></p>
+    </details>
     <p class="ayuda">No compartas códigos ni accesos. No se crean cuentas personales ni se guardan resultados educativos.</p>
   </section>
 </main>
 <script type="module" src="../../../compartido/componentes/navegacion-global.js?v=7"></script>
-<script type="module" src="./prueba.js"></script>
+<script type="module" src="./prueba.js?v=2"></script>
 </body>
 </html>

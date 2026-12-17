@@ -16,7 +16,7 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),
   }catch{res.statusCode=404;res.end();}
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
- handler=crearHandler({habilitado:true,servicio:f.servicio,origenes:[base],verificarAdmin:async()=>{throw Error('No autorizado en fixture pública');},verificarAppCheck:async t=>t==='qa-app-check'});
+ handler=crearHandler({habilitado:true,servicio:f.servicio,origenes:[base],verificarAdmin:async token=>{if(token!=='admin-qa')throw Error('No autorizado en fixture pública');return 'admin-qa';},verificarAppCheck:async t=>t==='qa-app-check'});
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox']});
  try{
   const context=await browser.newContext(),page=await context.newPage();const errores=[];
@@ -26,12 +26,19 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),
   if(process.env.QA_FONT_DIR){const css=fs.readFileSync(path.join(process.env.QA_FONT_DIR,'outfit.css'),'utf8');const urls=[...new Set([...css.matchAll(/url\(([^)]+)\)/g)].map(m=>m[1]))];for(let i=0;i<urls.length;i++)await context.route(urls[i],r=>r.fulfill({contentType:'font/ttf',body:fs.readFileSync(path.join(process.env.QA_FONT_DIR,`outfit-${i}.ttf`))}));}
   await page.goto(base+ruta);
   assert.equal(await page.locator('#solicitud').isVisible(),false);assert.match(await page.locator('#estado').innerText(),/no está habilitada/);
-  await context.route('**/conexion.js',r=>r.fulfill({contentType:'text/javascript',body:`export const conexion={endpoint:'${base}/api',obtenerAppCheck:async()=>'qa-app-check'};`}));
+  await context.route('**/conexion.js*',r=>r.fulfill({contentType:'text/javascript',body:`export const conexion={endpoint:'${base}/api',obtenerAppCheck:async()=>'qa-app-check',obtenerTokenAdmin:async()=>window.qaAdminPermitido===false?null:'admin-qa'};`}));
   for(const width of [320,390,768,1024,1440]){
    await page.setViewportSize({width,height:900});await page.reload();await page.locator('#solicitud:visible').waitFor();
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+width);
   }
-  const ticket=(await f.servicio.crearPrueba('admin-qa')).ticket;
+  await page.locator('#adminPrueba').waitFor({state:'visible'});
+  await page.locator('#adminPrueba summary').click();
+  await page.locator('#crearAcceso').click();
+  await page.getByRole('status').filter({hasText:'Acceso creado'}).waitFor();
+  const ticket=await page.locator('#accesoGenerado').inputValue();assert.match(ticket,/^[a-f0-9]{64}$/);
+  assert.equal(await page.locator('#accesoGenerado').getAttribute('type'),'password');
+  await page.locator('#copiarAcceso').click();
+  await page.getByRole('status').filter({hasText:/Acceso copiado|no permitió copiar/}).waitFor();
   await page.locator('#acceso').fill(ticket);await page.locator('#email').fill('uno@example.invalid');await page.getByRole('button',{name:'Enviar código',exact:true}).click();
   await page.locator('#validacion:visible').waitFor();assert.equal(f.correo.length,1);assert.equal(await page.locator(':focus').getAttribute('id'),'codigo');
   const m=f.correo[0],malo=m.codigo==='000000'?'999999':'000000';

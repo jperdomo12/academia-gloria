@@ -23,11 +23,18 @@ export function crearHandler({ habilitado = false, origenes = [], servicio, veri
     if (req.method !== 'POST') return responder(405,{error:'METODO_NO_PERMITIDO'});
     try {
       if (!await verificarAppCheck(texto(req.headers['x-firebase-appcheck']))) throw new ErrorVerificacion('NO_AUTORIZADO');
-      if (!String(req.headers['content-type']||'').startsWith('application/json')) throw new ErrorVerificacion('SOLICITUD_INVALIDA');
+      if (String(req.headers['content-type']||'').split(';')[0].trim().toLowerCase()!=='application/json') throw new ErrorVerificacion('SOLICITUD_INVALIDA');
       let contenido = '';
-      for await (const parte of req) {
-        contenido += parte.toString('utf8');
-        if (Buffer.byteLength(contenido)>4096) throw new ErrorVerificacion('SOLICITUD_INVALIDA');
+      // Cloud Functions ya consume el stream y conserva los bytes en rawBody.
+      // No confiar en body normalizado: se controla tamaño y se analiza el JSON original.
+      if (Buffer.isBuffer(req.rawBody)) {
+        if (req.rawBody.length>4096) throw new ErrorVerificacion('SOLICITUD_INVALIDA');
+        contenido=req.rawBody.toString('utf8');
+      } else {
+        for await (const parte of req) {
+          contenido += parte.toString('utf8');
+          if (Buffer.byteLength(contenido)>4096) throw new ErrorVerificacion('SOLICITUD_INVALIDA');
+        }
       }
       let datos; try {datos=JSON.parse(contenido);} catch {throw new ErrorVerificacion('SOLICITUD_INVALIDA');}
       if (!datos || Array.isArray(datos) || typeof datos !== 'object') throw new ErrorVerificacion('SOLICITUD_INVALIDA');

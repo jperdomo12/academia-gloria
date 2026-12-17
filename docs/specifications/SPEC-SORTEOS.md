@@ -4,8 +4,8 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-SORTEOS.md` |
-| **Versión** | 1.2 |
-| **Estado** | Contrato funcional y arquitectura aprobados; laboratorio integrado y formulario publicado deshabilitado; correo real pendiente |
+| **Versión** | 1.3-rc |
+| **Estado** | Contrato funcional y arquitectura aprobados; adaptador Cloud Functions candidato, sin integrar/desplegar; laboratorio publicado deshabilitado; Gmail real pendiente |
 | **Fecha de origen** | 17/12/2026 |
 | **Última actualización** | 17/12/2026 |
 | **Propietario** | Experiencias transversales · Sorteos |
@@ -27,6 +27,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.3-rc | 17/12/2026 | Product Owner + AI Collaborator | Continuación técnica aprobada: adaptador Functions v2/Node 22, SDK oficiales fijados, Secret Manager, App Check de uso limitado y ayuda administrativa de accesos. 52 Node, Firestore emulado y Chromium 320–1440; servicio cerrado. Consola Firebase requiere inicio de sesión; sin configuración externa, merge, despliegue ni correo integrado real. §14 conserva límites y secuencia privada. |
 | 1.2 | 17/12/2026 | Product Owner + AI Collaborator | Product Owner aprueba arquitectura y PR #296; merge `9a20c27b89fb32ee868070fce33c6eb4502993b5`, Pages #896/run 50137466900 success. Nueve archivos públicos HTTP 200 idénticos al árbol aprobado; formulario y handler siguen deshabilitados, sin despliegue de backend ni correo real. 43 Node repetidas antes del merge; pruebas previas de emulador/navegador conservadas con sus límites. Configuración privada y prueba Gmail integradas siguen pendientes, no estable. |
 | 1.2-rc | 17/12/2026 | Product Owner + AI Collaborator | Fase A: evaluación Pages/Auth/Firestore/Rules/Admin y propuesta backend mínimo + Apps Script API OAuth privado. Candidata Fase B local con OTP CSPRNG, aislamiento y límites transaccionales, adaptador Firestore y formulario cerrado por defecto. 43 Node, Firestore emulado con Rules y concurrencia, navegador 320–1440. Sin envío Gmail integrado real, infraestructura/coste aprobado, despliegue, merge ni publicación. |
 | 1.1 | 17/12/2026 | Product Owner + AI Collaborator | Prueba de concepto externa de Gmail + Google Apps Script: seis comprobaciones con evidencias visuales del Product Owner; envío y recepción, código de seis dígitos, validación correcta, uso único, bloqueo tras tres errores y rechazo de caducidad simulada. Sin conexión al producto ni seguridad multiusuario validada. |
@@ -304,7 +305,7 @@ QA_NODE_MODULES=/ruta/node_modules FIRESTORE_EMULATOR_JAR=/ruta/emulador.jar nod
 NODE_PATH=/ruta/node_modules CHROMIUM_EXECUTABLE=/ruta/chromium node tests/sorteos-verificacion-browser.cjs
 ```
 
-Dependencias de QA fuera del producto: Playwright, `@google-cloud/firestore`, `@firebase/rules-unit-testing`, Firebase Web SDK y Google Auth Library. La integración final deberá fijar/versionar Admin SDK, Functions y OAuth2Client al construir el adaptador de despliegue aprobado; no se introducen paquetes productivos sin runtime todavía elegido.
+Dependencias de QA fuera del producto: Playwright, `@google-cloud/firestore`, `@firebase/rules-unit-testing` y Firebase Web SDK. Esta fue la situación de #296; §14 incorpora los SDK productivos fijados para el adaptador candidato.
 
 ### 13.6 Riesgos que no quedan certificados
 
@@ -317,11 +318,65 @@ Dependencias de QA fuera del producto: Playwright, `@google-cloud/firestore`, `@
 ### 13.7 Secuencia segura de cierre
 
 1. **Completado:** Product Owner aprueba la arquitectura presentada y PR #296; merge y verificación de Pages/archivos completados. No se interpreta esta aprobación como configuración ya realizada ni como certificación de producción. No pedir de nuevo la misma decisión funcional/arquitectónica.
-2. Tras decidir infraestructura, construir/fijar el adaptador de despliegue y SDKs (incluida la lectura de `rawBody`/`body` ya procesado por Functions, sin asumir el stream Node local intacto), cuenta de ejecución de mínimo privilegio, secretos y App Check reales; volver a revisar límites/IAM/TTL y abuso. Mantener el servicio cerrado durante la configuración. No interpretar aprobar esta PR como certificación automática de producción.
+2. Adaptador candidato construido en §14, pendiente revisión/integración. Antes de desplegar, configurar infraestructura privada y SDKs (incluida la lectura de `rawBody`/`body` ya procesado por Functions, sin asumir el stream Node local intacto), cuenta de ejecución de mínimo privilegio, secretos y App Check reales; volver a revisar límites/IAM/TTL y abuso. Mantener el servicio cerrado durante la configuración. No interpretar aprobar esta PR como certificación automática de producción.
 3. Preparar OAuth y API Executable restringido con la cuenta técnica, sin revelar secretos. Habilitar exclusivamente direcciones de prueba autorizadas y repetir envío real, dos participantes simultáneos, acierto/bloqueo/reutilización/caducidad natural/fallo, sin afectar datos educativos.
 4. Verificar despliegue y cierre del acceso de prueba, limpieza de datos y ausencia de filtraciones; registrar resultados reales aquí. Solo después evaluar la incorporación al flujo completo de Sorteos y resolver su contrato de identidad pendiente.
 
 **Referencias primarias consultadas 17/12/2026:** [Apps Script API y requisitos](https://developers.google.com/apps-script/api/how-tos/execute), [scripts.run / deploymentId](https://developers.google.com/apps-script/api/reference/rest/v1/scripts/run), [cuotas de Apps Script](https://developers.google.com/apps-script/guides/services/quotas), [OAuth y caducidad](https://developers.google.com/identity/protocols/oauth2#expiration), [Cloud Functions / Blaze](https://firebase.google.com/docs/functions), [control de instancias](https://firebase.google.com/docs/functions/manage-functions), [alertas/costes Firebase](https://firebase.google.com/support/faq), [Firestore REST, IAM y Rules](https://firebase.google.com/docs/firestore/use-rest-api), [transacciones](https://firebase.google.com/docs/firestore/manage-data/transactions), [ID token](https://firebase.google.com/docs/auth/admin/verify-id-tokens), [App Check](https://firebase.google.com/docs/app-check/custom-resource-backend), [Node crypto](https://nodejs.org/api/crypto.html).
+
+---
+
+## 14. Adaptador de despliegue candidato · 17/12/2026
+
+### 14.1 Estado y archivos propietarios
+
+**Candidato en rama `feat/sorteos-backend-despliegue`, desde `main` `4cc161f352bb6442efcc55bceae0ac461242d5f4`. No integrado, desplegado ni operativo.** La arquitectura aprobada en #296 se conserva; no añade el sorteo completo, permisos de invitados definitivos ni otro modelo de datos.
+
+- `servicios/notificaciones/firebase.mjs`: exporta `verificarEmailPrueba` con Functions v2 y SDK oficiales; inicialización diferida de Auth, App Check y Firestore del proyecto existente.
+- `runtime.mjs`: composición del núcleo, App Check y OAuth; falla cerrado si el servicio está deshabilitado, el proyecto no es `academia-gloria` o faltan secretos. `http.mjs` admite `Request.rawBody` ya consumido por Functions y mantiene límite 4 KiB/JSON estricto; no confía en `req.body` normalizado.
+- `package.json` + `package-lock.json`: Node **22**, `firebase-admin` **14.7.0**, `firebase-functions` **7.4.1**, `google-auth-library` **11.4.1**. `.firebaserc`, `firebase.json` y `verificar-proyecto.mjs` aíslan codebase `notificaciones` y rechazan proyecto incorrecto antes de desplegar. No modifica la configuración de los otros recursos de Academia.
+- Formulario existente: `configuracion-publica.js` contiene únicamente endpoint/siteKey **nulos**; `conexion-config.js` valida HTTPS y función/proyecto exactos; `conexion.js` carga perezosamente el SDK Web **12.16.0** ya vigente en Academia. Módulos públicos `.js` y referencias `?v=2` evitan el MIME incorrecto detectado en navegador para `.mjs` y caché antigua.
+- Ayuda de acceso temporal dentro del mismo laboratorio, oculta salvo actor administrativo autenticado. `ContextoUsuario.obtenerRoles()` decide presentación; el backend verifica UID/token revocado y `usuarioRoles`/`roles` canónicos. No usa Persona Activa como privilegio. Crea y copia explícitamente el ticket de 30 min, en campo enmascarado; nunca en URL ni almacenamiento del navegador. No es otro módulo administrativo general.
+
+### 14.2 Configuración privada necesaria, todavía NO realizada
+
+| Elemento | Contrato candidato |
+|---|---|
+| Proyecto / región | `academia-gloria` / `europe-west1`. Confirmar ubicación real de Firestore antes de desplegar; no se ha consultado la consola autenticada. |
+| Función | `verificarEmailPrueba`, 256 MiB/1 CPU, min 0/max 1 instancia, concurrencia 4, timeout 60 s. HTTPS público para invitados; autorización y atestación en aplicación, sin cookies. Estos límites no son un techo absoluto de coste ni protección DoS completa. |
+| Cuenta de ejecución | `academia-notificaciones@academia-gloria.iam.gserviceaccount.com`, dedicada, aún no creada/verificada; sin archivo de clave descargado ni cuenta Compute predeterminada con Editor. |
+| Interruptor | Parámetro `NOTIFICACIONES_PRUEBA_HABILITADA`, **false** por defecto. Desplegar inicialmente apagado. |
+| Secret Manager | JSON `ACADEMIA_NOTIFICACIONES_PRUEBA`, enlazado solo a esta función; `hmacBase64` (32 bytes CSPRNG), `emailsPermitidos` (1–5), `clientId`, `clientSecret`, `refreshToken`, `deploymentId`. No incluir valores reales en Git, chat, logs o web. |
+| Apps Script | Mismo proyecto externo de notificaciones, función fija `enviarCodigoPruebaAcademia`, API Executable restringido a la cuenta técnica; nunca Web App anónima. `deploymentId` real y lista privada de emails idéntica a la del backend. |
+| OAuth | Cuenta técnica autoriza el cliente privado. Apps Script y cliente OAuth comparten proyecto Cloud estándar; no exige dar a Gmail técnico Editor/Owner sobre datos educativos. El runtime puede estar en otro proyecto. Revisar scopes del manifiesto y vigencia del consentimiento (en Testing, refresh token puede caducar a los 7 días). |
+| App Check | Registrar aplicación web canónica `1:975244787235:web:ada8bf0c1f0d53b4b77b96` y proveedor reCAPTCHA v3. `getLimitedUseToken()` nuevo por petición; backend `verifyToken(token, {consume:true})`, exige `appId` exacto y `alreadyConsumed === false`. App Check no demuestra identidad personal ni sustituye ticket/límites. No activar enforcement global de Firestore y romper Academia. |
+| UI pública | Endpoint exacto `https://europe-west1-academia-gloria.cloudfunctions.net/verificarEmailPrueba` solo después de comprobar URL real; siteKey público (no secreto). No acepta query/hash, URL arbitraria ni overrides desde localStorage. |
+
+**IAM a verificar antes del despliegue:** Secret Accessor solo sobre ese secreto; `roles/firebaseappcheck.tokenVerifier` para consumo; permiso `firebaseauth.users.get` para comprobación de revocación; permisos mínimos Firestore `datastore.databases.get`, `datastore.entities.get/create/update` para transacciones. El deployer necesita actuar como cuenta dedicada. Verificar los permisos reales del SDK y no sustituir por Owner/Editor si falta uno. Admin SDK usa IAM y **no** queda acotado por Rules a la colección: una credencial comprometida tendría alcance de base de datos según sus permisos. No crear otra BD; mantener la denegación de acceso cliente a `sorteosVerificacionPrueba`.
+
+### 14.3 Secuencia operativa pendiente
+
+1. Revisar e integrar la PR técnica solo con aprobación expresa. El 17/12 la navegación a la consola del proyecto terminó en **inicio de sesión de Google**, sin sesión disponible; no pudo comprobarse plan, IAM, ubicación Firestore ni servicios existentes. Continuar mediante autorización segura; nunca pedir credenciales en chat.
+2. Verificar plan efectivo y acceso, coste/Blaze, región, cuenta dedicada/IAM, Secret Manager, APIs y App Check. Confirmar configuración del Apps Script externo y OAuth privado sin sobrescribir el prototipo ni ampliar acceso a datos educativos. No se ha modificado facturación ni permisos.
+3. Con Node 22 y dependencias del lock instaladas, comprobar sintaxis y pruebas; desde `servicios/notificaciones/`, desplegar únicamente codebase `notificaciones`, inicialmente deshabilitada. Comando previsto: `npx --yes firebase-tools@16.0.0 deploy --project academia-gloria --only functions:notificaciones`. No se ha ejecutado. La herramienta verificará proyecto y configuración; no desplegar Rules, Hosting ni otros recursos.
+4. Verificar cierre inicial y rechazo sin App Check/admin/ticket; solo entonces habilitar prueba privada para 1–5 emails autorizados, con endpoint/siteKey revisados en PR. Validar dos participantes y correo recibido, reenvíos, tres fallos, uso único, caducidad **natural**, revocación administrativa y token App Check reutilizado. Ningún test local sustituye esta comprobación.
+5. Cerrar servicio y retirar la configuración pública al terminar. Confirmar retención/limpieza: `borrarDespues` no activa por sí mismo TTL. No borrar datos reales ni habilitar TTL sin revisar alcance. Registrar evidencia aquí antes de declarar integración operativa; Sorteos completo sigue fuera de alcance.
+
+### 14.4 Evidencia ejecutada en la candidata
+
+- **52/52 tests Node 22.24.0:** las 43 pruebas previas más nueve del adaptador/configuración. SDK Functions real importa/exporta metadatos y responde 503 apagado; App Check controlado rechaza firma inválida, otra app o token consumido; `rawBody` funciona sin stream disponible, JSONP/JSON inválido y cuerpo grande rechazados; configuración privada diferida, proyecto erróneo y admin no autorizado cerrados. No verifica firmas ni servicios reales de Google.
+- **Firestore Emulator 1.19.8** repetido con SDK y Rules canónicas: 12 solicitudes concurrentes/2 envíos, 10 verificaciones/uso único, tercer error atómico y seis denegaciones de acceso cliente. Proyecto demo exclusivamente; sin conexión ni escrituras a producción.
+- **Chromium 131 local** con formulario/API/núcleo: configuración inicial apagada, ayuda administrativa crear/copiar ticket, dos participantes, código erróneo/correcto, rechazo de uso repetido y límites. 320/390/768/1024/1440 sin overflow; capturas de confirmación móvil y escritorio. SDK OAuth/App Check/identidad y correo controlados en QA, no autenticación real. Sin credenciales en localStorage/sessionStorage. Confirmación móvil inspeccionada visualmente.
+- `npm audit --omit=dev`: **0 vulnerabilidades conocidas** al comprobar el lock el 17/12/2026. Esto no es una auditoría de seguridad de producción. Sintaxis y `git diff --check` correctos.
+
+```bash
+node --experimental-vm-modules --test tests/sorteos-verificacion.test.mjs tests/sorteos-http.test.mjs tests/misiones-repaso-ui.test.mjs tests/mates-preparacion-sesiones.test.mjs tests/sociales-formativo.test.mjs servicios/notificaciones/test/*.test.mjs
+npm --prefix servicios/notificaciones run check
+```
+
+**Pendientes reales:** login de consola, estado de plan/ubicación/IAM, OAuth de cuenta técnica, App Check real, despliegue, recepción Gmail integrada, TTL/limpieza y prueba de abuso/coste. No hay credenciales en el repositorio, endpoint activo, correo integrado verificado ni certificación de estabilidad. Se mantienen los límites de §13.6 y las únicas pruebas Gmail reales de §12.
+
+**Referencias oficiales del adaptador:** [Request.rawBody](https://firebase.google.com/docs/reference/functions/2nd-gen/node/firebase-functions.https.request), [parámetros y secretos](https://firebase.google.com/docs/functions/config-env), [App Check y replay](https://firebase.google.com/docs/app-check/custom-resource-backend), [tokens limitados web](https://firebase.google.com/docs/reference/js/app-check), [IAM de Firestore](https://cloud.google.com/firestore/native/docs/security/iam), [proyecto estándar Apps Script](https://developers.google.com/apps-script/guides/cloud-platform-projects).
 
 ---
 
