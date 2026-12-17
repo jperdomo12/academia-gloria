@@ -4,8 +4,8 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-SORTEOS.md` |
-| **Versión** | 1.3 |
-| **Estado** | CANCELADO por el Product Owner el 17/12/2026 · no continuar sin nueva decisión expresa |
+| **Versión** | 1.4 |
+| **Estado** | CANCELADO por inviabilidad técnica en las condiciones actuales · no reactivar sin decisión expresa |
 | **Fecha de origen** | 17/12/2026 |
 | **Última actualización** | 17/12/2026 |
 | **Propietario** | Experiencias transversales · Sorteos |
@@ -21,13 +21,15 @@
 | `docs/standards/STD-USUARIOS_ROLES_Y_ACCESOS.md` | Gobierna identidades, nivel `administracion`, acceso y seguridad. |
 | `docs/models/MODELO_NAVEGACION.md` y `compartido/modelos/navegacion.js` | Definen navegación existente y requisitos de acceso. |
 | `compartido/firebase/FireStore Rules.txt` | Reglas canónicas actuales: cualquier regla nueva requiere revisión y despliegue real independiente. |
-| `docs/project/ACADEMIA_GLORIA_HANDOFF_PLANTILLA.md` | Continuidad del análisis hacia el chat de desarrollo. |
+| `docs/project/ACADEMIA_GLORIA_HANDOFF_PLANTILLA.md` | Continuidad histórica y cancelación operativa. |
+| `docs/tech/TECH-CORREO_TECNICO_Y_POC_VERIFICACION.md` | Inventario técnico de la cuenta Gmail, Apps Script, pruebas de OTP, código y bloqueadores, utilizable para evaluar ideas futuras sin reactivar Sorteos. |
 
 ## 🕘 Historial de versiones
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
-| 1.3 | 17/12/2026 | Product Owner + AI Collaborator | **Cancelación expresa del desarrollo por inviabilidad técnica**, según decisión del Product Owner; PR #298 cerrada sin merge y no existe integración operativa. PR #298 cerrada **sin merge**; laboratorio estático ya integrado sigue deshabilitado, sin integración operativa ni servicio desplegado. No continuar ni presentar pendientes técnicos como próximos trabajos; cualquier recuperación exige nueva decisión del Product Owner. Principios de mejora del proceso registrados. |
+| 1.4 | 17/12/2026 | Product Owner + AI Collaborator | Precisa inviabilidad técnica **en las condiciones actuales**, sin imposibilidad permanente; cualquier reconsideración solo si se resuelven bloqueadores y el PO lo decide de nuevo. Enlaza inventario transversal de Gmail/Apps Script/OTP y evidencia técnica en `docs/tech/TECH-CORREO_TECNICO_Y_POC_VERIFICACION.md`. Sin trabajo ni despliegue. |
+| 1.3 | 17/12/2026 | Product Owner + AI Collaborator | **Cancelación expresa del desarrollo por inviabilidad técnica**, según decisión del Product Owner. PR #298 cerrada **sin merge**; laboratorio estático ya integrado sigue deshabilitado, sin integración operativa ni servicio desplegado. No continuar ni presentar pendientes técnicos como próximos trabajos; cualquier recuperación exige nueva decisión del Product Owner. Principios de mejora del proceso registrados. |
 | 1.2 | 17/12/2026 | Product Owner + AI Collaborator | Product Owner aprueba arquitectura y PR #296; merge `9a20c27b89fb32ee868070fce33c6eb4502993b5`, Pages #896/run 50137466900 success. Nueve archivos públicos HTTP 200 idénticos al árbol aprobado; formulario y handler siguen deshabilitados, sin despliegue de backend ni correo real. 43 Node repetidas antes del merge; pruebas previas de emulador/navegador conservadas con sus límites. Configuración privada y prueba Gmail integradas siguen pendientes, no estable. |
 | 1.2-rc | 17/12/2026 | Product Owner + AI Collaborator | Fase A: evaluación Pages/Auth/Firestore/Rules/Admin y propuesta backend mínimo + Apps Script API OAuth privado. Candidata Fase B local con OTP CSPRNG, aislamiento y límites transaccionales, adaptador Firestore y formulario cerrado por defecto. 43 Node, Firestore emulado con Rules y concurrencia, navegador 320–1440. Sin envío Gmail integrado real, infraestructura/coste aprobado, despliegue, merge ni publicación. |
 | 1.1 | 17/12/2026 | Product Owner + AI Collaborator | Prueba de concepto externa de Gmail + Google Apps Script: seis comprobaciones con evidencias visuales del Product Owner; envío y recepción, código de seis dígitos, validación correcta, uso único, bloqueo tras tres errores y rechazo de caducidad simulada. Sin conexión al producto ni seguridad multiusuario validada. |
@@ -60,7 +62,7 @@
 
 **DECISIÓN EXPRESA DEL PRODUCT OWNER: SORTEOS CANCELADO.** Esta decisión sustituye cualquier instrucción previa de «siguiente paso», «pendiente de integración», «activar», «probar correo real» o «continuar DESA» relativa a Sorteos presente en las secciones históricas de este documento. No mantenerlo como trabajo on going ni reabrirlo sin una nueva decisión explícita.
 
-**Motivo declarado y corregido por el Product Owner:** **inviabilidad técnica del desarrollo de Sorteos**. Esta es la causa de la cancelación y sustituye expresamente cualquier interpretación anterior que atribuyera la cancelación únicamente a problemas de ejecución o comunicación. El cierre no autoriza nuevas soluciones alternativas ni trabajo de investigación sin una nueva decisión explícita.
+**Motivo declarado y corregido por el Product Owner:** **inviabilidad técnica del desarrollo de Sorteos en las condiciones actuales**. Esta es la causa de la cancelación y sustituye expresamente cualquier interpretación anterior que atribuyera la cancelación únicamente a problemas de ejecución o comunicación. **No se afirma inviabilidad absoluta para siempre**: si algún día se resuelven los bloqueadores, el Product Owner podrá decidir si desea reconsiderar el proyecto. Ese supuesto futuro **no autoriza investigación, despliegue, planificación ni reapertura automática**.
 
 **Estado real contrastado en GitHub:**
 - El laboratorio estático aprobado anteriormente por PR #296 pertenece a `main` y quedó **publicado deshabilitado**; no es una integración funcional de correo ni un sorteo operativo.
@@ -74,7 +76,7 @@
 3. Separar explícitamente **diseñado**, **desarrollado**, **probado localmente**, **integrado**, **desplegado** y **operativo**; no llamar «funciona» al conjunto cuando solo se probó una parte.
 4. Si el trabajo no avanza, explicar de forma concreta **qué lo impide, qué esfuerzo falta y qué alternativas existen**, antes de prolongar la ejecución.
 
-Las decisiones funcionales y evidencias anteriores se conservan **solo como histórico**, sin convertirse en backlog, requisito activo ni autorización de continuidad.
+Las decisiones funcionales y evidencias anteriores se conservan **solo como histórico**, sin convertirse en backlog, requisito activo ni autorización de continuidad. El inventario transversal de recursos y bloqueos figura en [`docs/tech/TECH-CORREO_TECNICO_Y_POC_VERIFICACION.md`](../tech/TECH-CORREO_TECNICO_Y_POC_VERIFICACION.md), incluida la cuenta técnica Gmail y los resultados de Apps Script.
 
 ---
 
@@ -367,11 +369,11 @@ Dependencias de QA fuera del producto: Playwright, `@google-cloud/firestore`, `@
 | Campo | Valor |
 |---|---|
 | **Estado** | CANCELADO por decisión expresa del Product Owner el 17/12/2026 |
-| **Versión activa o propuesta** | 1.3 · cierre histórico |
+| **Versión activa o propuesta** | 1.4 · cierre histórico |
 | **Fecha de aprobación funcional** | 17/12/2026 |
 | **Aprobado funcionalmente por** | Product Owner |
 | **Aprobación técnica / implementación** | PR #296 integrada como laboratorio deshabilitado; PR #298 cerrada sin integrar; ninguna integración operativa |
 | **Sustituye** | — |
 | **Sustituido por** | — |
 
-**Impacto:** se conserva esta especificación únicamente para trazabilidad histórica de lo acordado, explorado y probado. **Sorteos está CANCELADO; no es un trabajo pendiente ni autorizado.** Solo una nueva decisión expresa del Product Owner podría reactivarlo. El laboratorio ya integrado permanece deshabilitado; el desarrollo propuesto en PR #298 no se integró.
+**Impacto:** esta especificación queda como trazabilidad histórica; el inventario técnico reutilizable pertenece a `docs/tech/TECH-CORREO_TECNICO_Y_POC_VERIFICACION.md`. **Sorteos sigue CANCELADO por inviabilidad técnica actual y no es trabajo pendiente ni autorizado.** La resolución futura de bloqueadores permitiría **considerar**, no ejecutar, una nueva decisión del Product Owner. El laboratorio permanece deshabilitado; la PR #298 no se integró.
