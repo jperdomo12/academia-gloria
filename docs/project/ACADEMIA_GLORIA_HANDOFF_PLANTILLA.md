@@ -4,7 +4,7 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/project/ACADEMIA_GLORIA_HANDOFF_PLANTILLA.md` |
-| **Versión** | 3.105 |
+| **Versión** | 3.106 |
 | **Estado** | Activo · Fase de uso prioritario 2026–2027 |
 | **Fecha de origen** | 03/09/2026 |
 | **Última actualización** | 17/12/2026 |
@@ -24,7 +24,7 @@
 - `docs/standards/STD-CONTENIDOS_ACADEMICOS_Y_MATERIAL_ESCOLAR.md` · incorporación curricular de 6.º.
 - `docs/standards/STD-CRECIENDO_POR_DENTRO_SEMILLAS.md` · proceso oficial de creación de nuevas Semillas.
 - `docs/standards/STD-USUARIOS_ROLES_Y_ACCESOS.md` · identidad, roles y accesos.
-- `docs/specifications/SPEC-SORTEOS.md` · contrato funcional de Sorteos aprobado; análisis técnico e implementación pendientes.
+- `docs/specifications/SPEC-SORTEOS.md` · contrato funcional de Sorteos aprobado; PoC externa de correo/OTP verificada; integración segura pendiente.
 - `docs/models/MODELO_NAVEGACION.md` · navegación contextual y prevención de ciclos de `Volver`.
 - `docs/specifications/SPEC-MENU_COMEDOR.md` · menú mensual del comedor y flujo de actualización.
 
@@ -32,6 +32,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 3.106 | 17/12/2026 | Product Owner + AI Collaborator | Sorteos: Google Apps Script ejecutado por el Product Owner con Gmail técnico. Seis comprobaciones de PoC: email recibido, código enviado, acierto, reutilización rechazada, tercer error bloqueado y caducidad forzada rechazada. SPEC-SORTEOS 1.1 recoge evidencias y límites. No hay web app, integración Firestore, endpoint público ni pruebas multiusuario/seguridad. Próximo paso DESA: analizar e implementar el OTP seguro e integración mínima, sin tocar todavía Sorteos completos. |
 | 3.105 | 17/12/2026 | Product Owner + AI Collaborator | Nuevo frente «Sorteos», solo documental. Diseño funcional aprobado para dos experiencias (Administración y participantes), email exclusivamente para verificación, asignación progresiva privada en pantalla y sin parejas persistentes. Se consolida SPEC-SORTEOS 1.0 para uso de DESA, sin código, datos ni aplicación publicada; DESA debe verificar identidad, envío protegido de códigos, algoritmo factible y operación confiable con Firestore actual. Aprobación del Product Owner de consolidación documental recibida el 17/12/2026. |
 | 3.104 | 14/12/2026 | Product Owner + AI Collaborator | Cierra #290 / PR #292 aprobada e integrada en `f7ccc952034fb2953de0428614feab7b16aca198`. Pages run #49381673217 `success`, «Mi ruta matemática» publicada y verificada en `/cursos/6to/plan-semanal/matematicas-2026-12-10/`. Tres paradas y un reto visible por vez, cinco ejercicios originales, voz compartida con control de parada, pistas y progreso manual temporal; sin cambios de Misiones/sesiones/Firestore ni PDF publicado. Evidencias previas de DESA: 34 Node + tres suites DOM y Chromium 320–1440 con revisión visual/accesibilidad. SPEC Plan Semanal 2.1. Uso familiar, voz y cuenta real pendientes; no estable. |
 | 3.103 | 14/12/2026 | Product Owner + AI Collaborator | Retoma y revisa PR #292 / Issue #290 en la rama existente: CTA/retorno/foco, contraste, enteros, pistas voluntarias accesibles y cancelación de voz. 34 Node + tres suites DOM de regresión + Chromium real local/Pages y revisión visual 320/390/768/1024/1440; axe sin infracciones en main de las tres paradas. SPEC Plan Semanal 2.1-rc2. Candidata sin integrar/publicar; aprobación expresa, voz física, cuenta real y uso de Gloria pendientes. |
@@ -532,7 +533,9 @@ Desde `main` `c57f180` (#241), rama `feat/mates-potencias`. Tema permanente `cur
 
 ## ▶️ 13. Siguiente paso exacto
 
-**Frente nuevo para DESA · Sorteos · 17/12/2026:** se ha aprobado funcionalmente un sistema genérico de Sorteos, con primera modalidad «Amigo Invisible»; la fuente propietaria es `docs/specifications/SPEC-SORTEOS.md` 1.0, diseño funcional aprobado y análisis técnico pendiente. Administración prepara eventos (nombre, tipo, fecha, participantes, descripción/mensaje opcionales y remitente autorizado); los participantes entran cuando puedan por enlace, eligen su nombre, registran email, validan código y solicitan **asignación progresiva**. El resultado se muestra **solo en pantalla**; el email se usa **únicamente para código**; no conservar pareja origen→destino de forma permanente, sí estados de participación/elegido. Reutilizar Firestore y permisos existentes; sin otra BD ni administración.
+**Frente nuevo para DESA · Sorteos · 17/12/2026:** se ha aprobado funcionalmente un sistema genérico de Sorteos, con primera modalidad «Amigo Invisible»; la fuente propietaria es `docs/specifications/SPEC-SORTEOS.md` 1.1, diseño funcional aprobado y PoC de códigos validada localmente, con integración técnica pendiente. Administración prepara eventos (nombre, tipo, fecha, participantes, descripción/mensaje opcionales y remitente autorizado); los participantes entran cuando puedan por enlace, eligen su nombre, registran email, validan código y solicitan **asignación progresiva**. El resultado se muestra **solo en pantalla**; el email se usa **únicamente para código**; no conservar pareja origen→destino de forma permanente, sí estados de participación/elegido. Reutilizar Firestore y permisos existentes; sin otra BD ni administración.
+
+**PoC 17/12/2026:** se confirmó en Google Apps Script con Gmail técnico el envío y recepción de emails y códigos de 6 dígitos, validación correcta y uso único; tres errores bloquean, y expiración forzada se rechaza. Evidencia: capturas de la ejecución y mensajes aportadas por Product Owner. PoC externo, solo una clave de almacenamiento, `Math.random()` demostrativo y validación manual; **no** endpoint público, conexión Firestore, seguridad multiusuario ni despliegue. Contrato y detalles en SPEC-SORTEOS 1.1.
 
 **Siguiente paso:** en DESA analizar la viabilidad y protección real de cuenta de correo/OTP, suplantación por nombre, concurrencia, asignación sin bloqueo y despliegue de Rules. **No comenzar a implementar ni publicar Sorteos como si estuvieran ya desarrollados**; mantener decisiones técnicas abiertas en la propia SPEC y no crear otros documentos fuente de verdad.
 
