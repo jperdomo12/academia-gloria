@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+  <title>Prueba de verificación de correo · Academia Gloria Valentina</title>
+  <link rel="stylesheet" href="../../../compartido/css/academia-base.css">
+  <link rel="stylesheet" href="../../../compartido/css/navegacion-global.css?v=7">
+  <link rel="stylesheet" href="./prueba.css">
+</head>
+<body data-nav-preview="true" data-page-title="Verificación de correo · prueba" data-page-icon="✉️" data-nav-back="../../../">
+<main class="contenedor-academia">
+  <section class="tarjeta-academia prueba" aria-labelledby="titulo">
+    <p class="etiqueta-academia">✉️ Prueba controlada</p>
+    <h1 id="titulo">Verifico mi correo</h1>
+    <p>Recibe un código y escríbelo aquí. Esta prueba no realiza ningún sorteo.</p>
+    <p id="estado" role="status" aria-live="polite">La conexión de prueba todavía no está habilitada.</p>
+    <form id="solicitud" hidden>
+      <label for="acceso">Acceso privado de la prueba</label>
+      <input id="acceso" type="password" autocomplete="off" required maxlength="64" aria-describedby="avisoAcceso">
+      <p class="ayuda" id="avisoAcceso">Usa el acceso temporal que te facilite el administrador. No es tu contraseña de Academia.</p>
+      <label for="email">Mi correo electrónico</label>
+      <input id="email" type="email" autocomplete="email" required maxlength="254">
+      <button class="boton-academia" type="submit">Enviar código</button>
+    </form>
+    <form id="validacion" hidden>
+      <label for="codigo">Código de seis cifras</label>
+      <input id="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required aria-describedby="avisoCodigo">
+      <p class="ayuda" id="avisoCodigo">Caduca en cinco minutos. Dispones de tres intentos.</p>
+      <button class="boton-academia" type="submit">Verificar mi correo</button>
+      <button id="reenviar" type="button">Solicitar otro código</button>
+    </form>
+    <p class="ayuda">No compartas códigos ni accesos. No se crean cuentas personales ni se guardan resultados educativos.</p>
+  </section>
+</main>
+<script type="module" src="../../../compartido/componentes/navegacion-global.js?v=7"></script>
+<script type="module" src="./prueba.js"></script>
+</body>
+</html>
