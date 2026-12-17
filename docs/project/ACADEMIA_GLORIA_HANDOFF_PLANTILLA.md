@@ -4,7 +4,7 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/project/ACADEMIA_GLORIA_HANDOFF_PLANTILLA.md` |
-| **Versión** | 3.109 |
+| **Versión** | 3.110 |
 | **Estado** | Activo · Fase de uso prioritario 2026–2027 |
 | **Fecha de origen** | 03/09/2026 |
 | **Última actualización** | 17/12/2026 |
@@ -24,7 +24,8 @@
 - `docs/standards/STD-CONTENIDOS_ACADEMICOS_Y_MATERIAL_ESCOLAR.md` · incorporación curricular de 6.º.
 - `docs/standards/STD-CRECIENDO_POR_DENTRO_SEMILLAS.md` · proceso oficial de creación de nuevas Semillas.
 - `docs/standards/STD-USUARIOS_ROLES_Y_ACCESOS.md` · identidad, roles y accesos.
-- `docs/specifications/SPEC-SORTEOS.md` · Sorteos CANCELADO por inviabilidad técnica declarada por el Product Owner; conservar solo como histórico.
+- `docs/specifications/SPEC-SORTEOS.md` · Sorteos CANCELADO por inviabilidad técnica actual, sin reactivación automática; conservar el contrato como histórico.
+- `docs/tech/TECH-CORREO_TECNICO_Y_POC_VERIFICACION.md` · inventario técnico transversal de la cuenta Gmail, Apps Script, pruebas OTP, laboratorio y bloqueadores; referencia para ideas futuras.
 - `docs/models/MODELO_NAVEGACION.md` · navegación contextual y prevención de ciclos de `Volver`.
 - `docs/specifications/SPEC-MENU_COMEDOR.md` · menú mensual del comedor y flujo de actualización.
 
@@ -32,6 +33,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 3.110 | 17/12/2026 | Product Owner + AI Collaborator | Se conserva el inventario técnico de la PoC de correo en `docs/tech/TECH-CORREO_TECNICO_Y_POC_VERIFICACION.md` v1.0: cuenta `academia.gloria.notificaciones@gmail.com`, proyecto Apps Script, funciones, seis pruebas, código integrado/no integrado, PR y bloqueadores. SPEC-SORTEOS 1.4 aclara que la cancelación es por inviabilidad técnica **actual**, no una imposibilidad perpetua; solo se consideraría su recuperación tras resolver bloqueadores y **nueva decisión expresa del Product Owner**. Sin desarrollo ni continuidad de Sorteos. |
 | 3.109 | 17/12/2026 | Product Owner + AI Collaborator | **Sorteos CANCELADO por inviabilidad técnica**, motivo corregido y confirmado por el Product Owner. PR #298 cerrada **sin merge**, laboratorio estático publicado por #296 sigue deshabilitado y no hay integración operativa. SPEC-SORTEOS 1.3 solo como histórico. No continuar ni incluir en backlog sin nueva decisión expresa. Para futuros desarrollos: mínimo técnico viable, dependencias/bloqueos claros, estado real, alternativas y esfuerzo restante comunicados oportunamente. |
 | 3.108 | 17/12/2026 | Product Owner + AI Collaborator | Aprobación de arquitectura/resultado #296 recibida; PR integrada en `9a20c27b89fb32ee868070fce33c6eb4502993b5`. Pages #896/run 50137466900 success y nueve archivos HTTP 200 idénticos al árbol aprobado; formulario/handler deshabilitados, sin backend ni envío Gmail real. 43 Node repetidas antes del merge. SPEC Sorteos 1.2; no pedir otra aprobación funcional/arquitectónica, sí mantener configuración privada/despliegue/validación real pendientes. |
 | 3.107 | 17/12/2026 | Product Owner + AI Collaborator | Sorteos · PR #296 en borrador: Fase A con propuesta de backend mínimo + Firestore existente + API privada Apps Script OAuth; coste/Blaze y configuración externa pendientes. Candidata de verificación local cerrada por defecto, OTP CSPRNG, 43 Node, Firestore Emulator/Rules/concurrencia y Chromium 320–1440. No hay correo real integrado ni servicio desplegado; no modifica asignaciones ni datos educativos. SPEC-SORTEOS 1.2-rc §13, pendiente aprobación expresa de PR e infraestructura. |
@@ -536,7 +538,7 @@ Desde `main` `c57f180` (#241), rama `feat/mates-potencias`. Tema permanente `cur
 
 ## ▶️ 13. Siguiente paso exacto
 
-**DECISIÓN SUPERIOR VIGENTE · 17/12/2026:** Sorteos está **CANCELADO por inviabilidad técnica**, no en pausa ni pendiente. La PR #298 fue cerrada sin integrar; la parte previamente publicada sigue deshabilitada y no hay integración operativa. Cualquier pasaje histórico más abajo que indique configurar, desplegar o continuar Sorteos queda sustituido por esta instrucción. No reabrir sin nueva decisión expresa del Product Owner.
+**DECISIÓN SUPERIOR VIGENTE · 17/12/2026:** Sorteos está **CANCELADO por inviabilidad técnica en las condiciones actuales**, no en pausa ni pendiente. La PR #298 fue cerrada sin integrar; la parte previamente publicada sigue deshabilitada y no hay integración operativa. La cuenta Gmail técnica y el prototipo Apps Script se conservan como **activos documentados**, no como servicio conectado. Inventario: `docs/tech/TECH-CORREO_TECNICO_Y_POC_VERIFICACION.md` v1.0; fuente de cierre: `docs/specifications/SPEC-SORTEOS.md` v1.4. Cualquier pasaje histórico más abajo que indique configurar, desplegar o continuar Sorteos queda sustituido. **Si algún día se resuelven los bloqueadores técnicos, la recuperación solo podrá considerarse mediante una nueva decisión explícita del Product Owner; no se reactiva automáticamente.**
 
 **Integrado · Sorteos / verificación de correo · [PR #296 aprobada](https://github.com/jperdomo12/academia-gloria/pull/296) · 17/12/2026:** arquitectura presentada y laboratorio aprobados por el Product Owner, merge `9a20c27b89fb32ee868070fce33c6eb4502993b5`, head `7ab2c0601417f550f3defb2474ab4ea1b1e699d8`, árbol `93200b4bbe0b312420c67af9402eb2052fc6c61f`. [Pages #896/run 50137466900](https://github.com/jperdomo12/academia-gloria/actions/runs/50137466900) success. Nueve archivos públicos de formulario/servicio fuente HTTP 200 e idénticos; `conexion.js` conserva endpoint nulo y handler deshabilitado. **Esto es publicación estática del laboratorio, no despliegue del backend ni correo integrado real.** Fuente propietaria SPEC-SORTEOS **1.2 §13**.
 
