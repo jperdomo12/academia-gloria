@@ -439,6 +439,11 @@ function renderQuestion(step) {
       <div class="eyebrow">Paso ${Number(step.orden || stepIndex + 1)} de ${semilla.pasos.length}</div>
       <h2>${escapeHtml(step.titulo)}</h2>
       <p class="question__help">${escapeHtml(step.ayuda || "")}</p>
+      ${Array.isArray(step.ejemploDialogo) && step.ejemploDialogo.length ? `
+        <details class="question-example">
+          <summary>💬 Ver un ejemplo de diálogo</summary>
+          ${step.ejemploDialogo.map(linea => `<p>${escapeHtml(linea)}</p>`).join("")}
+        </details>` : ""}
       <div class="options">
         ${(step.opciones || []).map(option => `
           <button type="button" class="option ${selected.includes(option.id) ? "selected" : ""}" data-answer="${escapeHtml(option.id)}" aria-pressed="${selected.includes(option.id)}">
@@ -595,7 +600,7 @@ function renderComposer() {
       <div class="eyebrow">Juntamos tus ideas</div>
       <h2>${pasoFrase ? "Estas son tus ideas" : "Esta es tu frase"}</h2>
       ${pasoFrase ? resumenEleccionesHtml(pasoFrase) : ""}
-      ${pasoFrase ? `<h3 class="composer-phrase-title">${escapeHtml(pasoFrase.titulo || "Mi frase para probar")}</h3>` : ""}
+      ${pasoFrase ? `<h3 class="composer-phrase-title">Mi frase para probar</h3>` : ""}
       <div class="composer" id="composedResponse">${escapeHtml(response)}</div>
       <p class="question__help">Puedes escucharla, volver atrás o practicarla con tus propias palabras.</p>
       <div class="actions">

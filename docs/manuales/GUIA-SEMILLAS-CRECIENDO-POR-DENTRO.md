@@ -4,10 +4,10 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/manuales/GUIA-SEMILLAS-CRECIENDO-POR-DENTRO.md` |
-| **Versión** | 1.6 |
+| **Versión** | 1.7-rc |
 | **Estado** | Activo |
 | **Fecha de origen** | 15/09/2026 |
-| **Última actualización** | 02/11/2026 |
+| **Última actualización** | 25/12/2026 |
 | **Propietario** | Creciendo por Dentro |
 | **Responsables** | Product Owner + AI Collaborator |
 | **Ámbito** | Explicación comprensible de las Semillas activas para familias y profesionales que acompañan al alumno |
@@ -25,6 +25,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.7-rc | 25/12/2026 | Product Owner + AI Collaborator | Incorpora 013 según SPEC 1.2 y sincroniza la presentación web; candidata pendiente de aprobación/publicación y prueba familiar. |
 | 1.6 | 02/11/2026 | Product Owner + AI Collaborator | Guía y web publicadas con #238/Pages #847: cinco Semillas ampliadas más 003, doce Semillas totales. Uso familiar ampliado pendiente; ninguna obligación de completar todas ni estabilidad declarada. |
 | 1.5 | 02/11/2026 | Product Owner + AI Collaborator | Incluye las situaciones aprobadas de 001/004/007/010/011, manteniendo 003 y el resto del catálogo; explicación transversal sin obligación ni máximo. Ampliación candidata, pendiente de publicación y prueba familiar. |
 | 1.4 | 02/11/2026 | Product Owner + AI Collaborator | Sincroniza Yo sí puedo con sus tres escenarios curados: una misma habilidad, elección inicial y repetición voluntaria; no cambia las otras once Semillas. Validación familiar pendiente. |
@@ -36,7 +37,7 @@
 
 ## 🧭 Resumen de contenido
 
-Propósito, acompañamiento y límites no clínicos; detalle de las doce Semillas activas. Algunas Semillas ofrecen distintas situaciones para practicar una misma habilidad.
+Propósito, acompañamiento y límites no clínicos; detalle de las trece Semillas del catálogo candidato. Algunas Semillas ofrecen distintas situaciones para practicar una misma habilidad.
 
 ---
 
@@ -119,6 +120,45 @@ El objetivo no es que el alumno responda “perfectamente”, sino que disponga 
 ## 🌱 6. Detalle de las Semillas activas
 
 Las Semillas se presentan de la más nueva a la más antigua para facilitar la lectura de la evolución reciente del módulo.
+
+### 013 · Sé pedir la ayuda que necesito
+
+**Familia:** Comunicación · **Duración orientativa:** 5–8 min por situación
+
+**Situación que aborda**
+Querer avanzar en una actividad y necesitar ayuda para empezar, continuar o comprender una explicación. La habilidad consiste en tomar la iniciativa, no solo aceptar ayuda ofrecida (011).
+
+**Situaciones disponibles**
+- **No sé cómo empezar:** todavía no entiendo qué tengo que hacer.
+- **Me quedé a mitad:** hay una parte que no sé continuar.
+- **Necesito otra explicación:** ya he escuchado una explicación y todavía no lo entiendo.
+
+Una sola habilidad; se elige libremente una situación, sin obligación de practicar las tres.
+
+**Objetivo principal**
+Reconocer qué me cuesta, pedir la ayuda que necesito y aprovecharla para continuar. Pedir ayuda directamente es una opción válida, incluso cuando aún no sé concretar la dificultad.
+
+**Cómo se practica**
+1. Reconocer qué cuesta.
+2. Elegir qué hacer, incluida la petición directa de ayuda.
+3. Identificar qué tipo de ayuda podría servir.
+4. Practicar una petición concreta con modelos de diálogo opcionales o palabras propias.
+5. Pensar cómo continuar, incluso volver a preguntar.
+
+El Motor reúne las cuatro elecciones y separa «Mi frase para probar», que es el único objetivo de escucha y práctica oral opcional. Se admite la incertidumbre, sin aciertos/errores ni obligación de producir una frase perfecta.
+
+**Qué puede ser útil observar**
+- Si reconoce el bloqueo o puede expresar que no sabe qué parte le cuesta.
+- Si toma la iniciativa y pide una pista, ejemplo, explicación o más tiempo.
+- Si se siente autorizada a decir que aún no entiende y a pedir otra explicación.
+- Si identifica cómo seguir después del apoyo y reconoce dónde podría utilizar la petición en la vida real.
+
+Si la persona no puede ayudar en ese momento, puede preguntar cuándo será posible o acudir a otro adulto de confianza. Si le preocupa recibir apoyo fuera del aula, puede preguntar qué hará allí, cuándo volverá o si pueden ayudarla en su sitio. Los adultos deben cuidar su pertenencia y ofrecer apoyos accesibles. Observar la práctica y la transferencia real por separado, sin medir la autonomía por dejar de pedir ayuda ni interpretar respuestas como diagnóstico.
+
+**Mensaje clave**
+> Puedo pedir ayuda y seguir siendo capaz.
+
+---
 
 ### 012 · Puedo empezar una conversación
 
@@ -536,8 +576,8 @@ El alumno puede apoyarse en opciones o utilizar sus propias palabras.
 | Campo | Valor |
 |---|---|
 | **Estado** | Activo |
-| **Versión** | 1.6 |
-| **Catálogo explicado** | 12 Semillas activas · 012 → 001; seis multi-escenario publicadas mediante #238/Pages #847, pendientes de prueba familiar ampliada |
+| **Versión** | 1.7-rc |
+| **Catálogo explicado** | 13 Semillas · 013 → 001 en candidata; siete multi-escenario (seis ya publicadas, 013 pendiente de aprobación/publicación). Prueba familiar pendiente |
 | **Público principal** | Familias y profesionales que acompañan al alumno |
 | **Uso** | Comprender propósito, ejecución y aspectos observables de cada Semilla |
 | **No es** | Evaluación psicológica, diagnóstico ni instrumento clínico |

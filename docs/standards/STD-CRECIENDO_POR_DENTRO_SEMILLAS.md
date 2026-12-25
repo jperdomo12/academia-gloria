@@ -4,10 +4,10 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/standards/STD-CRECIENDO_POR_DENTRO_SEMILLAS.md` |
-| **Versión** | 1.6 |
+| **Versión** | 1.7-rc |
 | **Estado** | Activo |
 | **Fecha de origen** | 15/09/2026 |
-| **Última actualización** | 02/11/2026 |
+| **Última actualización** | 25/12/2026 |
 | **Propietario** | Creciendo por Dentro |
 | **Responsables** | Product Owner + AI Collaborator |
 | **Ámbito** | Diseño, imagen, incorporación, validación, documentación de acompañamiento y cierre de nuevas Semillas del módulo `Creciendo por Dentro` |
@@ -32,6 +32,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.7-rc | 25/12/2026 | Product Owner + AI Collaborator | Candidata 013: documenta el modelo de diálogo editorial opcional y el título compartido de la frase de transferencia. No altera el recorrido ni el modelo de sesión. Pendiente aprobación de implementación. |
 | 1.6 | 02/11/2026 | Product Owner + AI Collaborator | Amplía el piloto aprobado a seis Semillas y norma el badge informativo derivado de escenarios. Conserva compatibilidad, una habilidad y prueba familiar ampliada como gate; candidata pendiente de resolver composición 004. |
 | 1.5 | 02/11/2026 | Product Owner + AI Collaborator | Alinea la norma de Misiones con la excepción V1 aprobada: escenario opcional para una Semilla/cantidad 1; no altera contenido ni habilita requisitos de múltiples situaciones. |
 | 1.4 | 02/11/2026 | Product Owner + AI Collaborator | Formaliza el contrato curado opcional aprobado: una habilidad, varios escenarios, IDs estables, compatibilidad histórica y guía sincronizada. Piloto Yo sí puedo; uso familiar pendiente. |
@@ -416,7 +417,9 @@ No se añade una propiedad nueva al contrato únicamente para una Semilla si el 
 
 Si una necesidad demuestra valor transversal, puede evolucionarse el contrato compartido mediante el cambio mínimo necesario.
 
-Cuando `plantillaRespuesta` referencia **únicamente un paso** (`{idPaso}`) y la Semilla contiene varios pasos, el compositor puede separar dos propósitos: resumir las elecciones restantes y mostrar la frase de ese paso con su título. El resumen se deriva de `pasos` y `respuestas`, reutilizando el lector del histórico; no se añade otro campo guardado. `respuestaConstruida`, el lector de voz y la práctica oral continúan trabajando con la frase referenciada. Las plantillas compuestas conservan su comportamiento. Esta presentación reutilizable nace de la validación familiar de Semilla 012; no establece un comportamiento por ID ni una nueva estructura de permisos/datos. Implementada mediante PR #178 aprobada e integrada; detalle funcional propietario en `SPEC-SEMILLA_012_PUEDO_EMPEZAR_UNA_CONVERSACION.md` 1.2. La integración no declara la Semilla estable.
+Cuando `plantillaRespuesta` referencia **únicamente un paso** (`{idPaso}`) y la Semilla contiene varios pasos, el compositor puede separar dos propósitos: resumir las elecciones restantes y mostrar la frase de ese paso bajo «Mi frase para probar». El resumen se deriva de `pasos` y `respuestas`, reutilizando el lector del histórico; no se añade otro campo guardado. `respuestaConstruida`, el lector de voz y la práctica oral continúan trabajando con la frase referenciada. Las plantillas compuestas conservan su comportamiento. Esta presentación reutilizable nace de la validación familiar de Semilla 012; no establece un comportamiento por ID ni una nueva estructura de permisos/datos. Implementada mediante PR #178 aprobada e integrada; detalle funcional propietario en `SPEC-SEMILLA_012_PUEDO_EMPEZAR_UNA_CONVERSACION.md` 1.2. La integración no declara la Semilla estable.
+
+Cuando un paso necesite ofrecer un modelo de diálogo breve, puede declarar `ejemploDialogo` (lista de líneas editoriales en texto plano). El Motor lo presenta en un desplegable opcional dentro del paso, sin nueva pantalla, sin obligación de abrirlo y sin guardarlo como respuesta. Las Semillas sin este campo conservan su presentación habitual. Se incorpora por primera vez en la candidata 013, conforme a su SPEC; no constituye una conversación simulada ni generativa.
 
 ### 8.1 Documentación de acompañamiento
 
