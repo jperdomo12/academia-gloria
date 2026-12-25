@@ -1,0 +1,220 @@
+# 🌱 SPEC · Semilla 013 · Sé pedir la ayuda que necesito
+## Creciendo por Dentro · Academia Gloria Valentina
+
+| Campo | Valor |
+|---|---|
+| **Ruta oficial** | `docs/specifications/SPEC-SEMILLA_013_SE_PEDIR_LA_AYUDA_QUE_NECESITO.md` |
+| **Versión** | 1.0 |
+| **Estado** | Candidato para aprobación documental |
+| **Fecha** | 25/12/2026 |
+| **Última actualización** | 25/12/2026 |
+| **Propietario** | Creciendo por Dentro |
+| **Responsables** | Product Owner + AI Collaborator |
+| **Ámbito** | Diseño pedagógico aprobado; experiencia multi-escenario y preparación de validación del prototipo. No autoriza todavía desarrollo ni publicación. |
+
+## 🔗 Documentos relacionados
+
+| Documento | Relación |
+|---|---|
+| `docs/standards/STD-CRECIENDO_POR_DENTRO_SEMILLAS.md` | Gobierna creación, imagen, integración y validación de Semillas. |
+| `docs/standards/STD-LIA.md` | Gobierna tono, ayuda gradual y límites de Lía. |
+| `docs/specifications/SPEC-CRECIENDO_POR_DENTRO_MULTI_ESCENARIO.md` | Gobierna selección, proyección, sesiones y escenarios curados. |
+| `docs/product/DESIGN-SEMILLAS_MULTI_ESCENARIO_AMPLIACION_001_004_007_010_011.md` | Complementa: habilidad y escenarios de 011 existentes. |
+| `docs/specifications/SPEC-SEMILLA_012_PUEDO_EMPEZAR_UNA_CONVERSACION.md` | Complementa: modelos comunicativos, composición y práctica oral. |
+| `docs/product/PRODUCT_IDENTIDAD_VISUAL_Y_PERSONAJES.md` | Gobierna identidad e ilustraciones. |
+| `docs/manuales/GUIA-SEMILLAS-CRECIENDO-POR-DENTRO.md` | Guía propietaria de acompañamiento; incorporar esta Semilla cuando se active. |
+| `mi-universo/creciendo-por-dentro/semillas.json` | Catálogo activo 1.12 al cotejo; 12 Semillas. La 013 aún no está incorporada. |
+
+## 🕘 Historial de versiones
+
+| Versión | Fecha | Responsables | Cambios |
+|---|---:|---|---|
+| 1.0 | 25/12/2026 | Product Owner + AI Collaborator | Consolida el diseño pedagógico aprobado expresamente en ANALISIS: tres situaciones, cinco pasos, respuestas propias, Lía, composición, cierre y validación. Solo documentación; prototipo visual/funcional y autorización de implementación pendientes. |
+
+## 🧭 Resumen de contenido
+
+| Sección | Contenido |
+|---|---|
+| 1 | Necesidad, habilidad y fronteras respecto de 011/012. |
+| 2 | Bienvenida, datos funcionales y elección de situación. |
+| 3 | Cinco pasos comunes, opciones curadas y ejemplos de diálogo de las tres situaciones. |
+| 4 | Lía, apoyos lingüísticos, composición y cierre. |
+| 5 | Autonomía, pertenencia, transferencia a ESO y alcance. |
+| 6 | Reutilización, intención visual y documentación asociada. |
+| 7 | Criterios de aceptación, validación familiar y límites de la evidencia. |
+| 8 | Mantenimiento y decisión de producto. |
+
+## 1. Necesidad y habilidad
+
+A partir de una necesidad educativa real comunicada por la familia, se identifica dificultad para reconocer un bloqueo, iniciar una petición de ayuda concreta y comunicar que la explicación recibida todavía no permite avanzar. La dificultad no debe interpretarse automáticamente como resistencia conductual: comprensión, inseguridad, temor a equivocarse, pertenencia, contexto y forma de ofrecer el apoyo pueden influir. Se trata de un diseño generalizable de aprendizaje, no de una intervención clínica ni de una ficha personal.
+
+**Habilidad principal:** reconocer cuándo necesito ayuda, tomar la iniciativa para solicitarla, expresar qué necesito y utilizar ese apoyo para continuar.
+
+| Semilla existente/propuesta | Habilidad |
+|---|---|
+| 011 · Puedo aceptar apoyo y seguir siendo capaz | Elegir y aceptar ayuda ofrecida sin perder autonomía ni mérito. |
+| 012 · Puedo empezar una conversación | Iniciar una interacción con otra persona. |
+| 013 · Sé pedir la ayuda que necesito | Solicitar activamente la ayuda necesaria, incluso si todavía no sé cómo empezar o si una explicación previa no ha sido suficiente. |
+
+Una sola habilidad; situaciones diferentes para practicarla. De la referencia DESC contemplada en el estándar se aprovechan la descripción de la dificultad, la expresión de necesidad y la petición concreta, sin imponer toda su secuencia.
+
+## 2. Alcance y bienvenida comunes
+
+- **Título:** Sé pedir la ayuda que necesito.
+- **Subtítulo:** Puedo decir qué me cuesta y pedir ayuda para seguir avanzando.
+- **Familia:** Comunicación.
+- **Tipo:** colegio.
+- **Duración orientativa:** 5–8 minutos por situación, no un tiempo límite.
+- **Mensaje central:** Pedir ayuda también es una forma de ser autónoma.
+- **Propuesta de nivel de apoyo:** 2, coherente con 011 y 012; validar en prototipo.
+- **Bienvenida — título:** A veces necesito un poco de ayuda.
+- **Mensaje:** Hay momentos en los que sabemos hacer algo y otros en los que necesitamos que alguien nos ayude. Podemos pedir una explicación, una pista, un ejemplo o un poco más de tiempo.
+- **Lía:** No necesitas saberlo todo. Vamos a practicar diferentes maneras de pedir ayuda.
+
+Selector libre conforme al patrón vigente: «¿Qué situación quieres practicar hoy?». Tres situaciones independientes, sin obligación de completarlas ni orden exigido.
+
+| Situación | Descripción |
+|---|---|
+| No sé cómo empezar | Tengo una actividad, pero no entiendo qué tengo que hacer. |
+| Me quedé a mitad | He empezado una actividad, pero hay una parte que no sé continuar. |
+| Necesito otra explicación | Alguien me ha explicado algo, pero todavía no lo entiendo. |
+
+## 3. Contenido de las situaciones
+
+Una consigna principal por pantalla. Los cinco pasos comunes son reconocer dificultad, elegir una estrategia, identificar ayuda, practicar la petición y planificar cómo continuar. Presentar las opciones como modelos y rutas posibles, no como una prueba con aciertos/errores. En todos los pasos se permite respuesta propia conforme al Motor vigente; ofrecer «No estoy segura» cuando sea pertinente (especialmente al reconocer la dificultad o el tipo de ayuda). Si aún no logra concretar su necesidad, una petición general («¿Me puedes ayudar? No sé qué parte no entiendo») también es válida. No se exige intentar todas las estrategias antes de pedir ayuda.
+
+### 3.1 No sé cómo empezar
+
+**Situación:** La profesora ha explicado una actividad. Tus compañeros empiezan a trabajar, pero tú todavía no tienes claro qué debes hacer.
+
+| Paso | Pregunta | Opciones |
+|---|---|---|
+| 1 | ¿Qué me está costando? | No entiendo la instrucción. / No sé qué hacer primero. / No entiendo algunas palabras. |
+| 2 | ¿Qué puedo hacer? | Leer otra vez la instrucción. / Mirar el ejemplo. / Pedir ayuda directamente. |
+| 3 | ¿Qué ayuda necesito? | Que me expliquen qué debo hacer. / Que me enseñen un ejemplo. / Que me expliquen el primer paso. |
+| 4 | ¿Cómo puedo pedirla? | ¿Me puedes explicar qué tengo que hacer? / ¿Me enseñas cómo empezar? / ¿Me puedes mostrar un ejemplo? |
+| 5 | ¿Cómo puedo continuar? | Intento el primer paso. / Explico lo que he entendido. / Pregunto otra vez si lo necesito. |
+
+**Diálogo modelo:**
+
+- Alumna: Profesora, no sé cómo empezar. ¿Me puedes explicar el primer paso?
+- Profesora: Claro. Primero vamos a leer lo que nos pide la actividad.
+- Alumna: Vale, ahora voy a intentarlo.
+
+Aprendizaje: puedo pedir ayuda aunque todavía no haya conseguido empezar.
+
+### 3.2 Me quedé a mitad
+
+**Situación:** Estás haciendo una actividad de matemáticas. Has conseguido resolver una parte, pero llegas a un paso que no sabes hacer.
+
+| Paso | Pregunta | Opciones |
+|---|---|---|
+| 1 | ¿Qué me está costando? | No sé cuál es el siguiente paso. / No entiendo una parte del ejercicio. / No sé si lo que hice está bien. |
+| 2 | ¿Qué puedo hacer? | Revisar lo que ya hice. / Mirar un ejemplo parecido. / Pedir una pista. |
+| 3 | ¿Qué ayuda necesito? | Una pista. / Revisar este paso. / Una explicación de esta parte. |
+| 4 | ¿Cómo puedo pedirla? | He llegado hasta aquí. ¿Me ayudas a continuar? / ¿Me das una pista? / ¿Me ayudas con esta parte? |
+| 5 | ¿Cómo puedo continuar? | Intento el siguiente paso. / Utilizo la pista. / Compruebo si necesito más ayuda. |
+
+**Diálogo modelo:**
+
+- Alumna: He llegado hasta aquí, pero no sé cómo seguir. ¿Me das una pista?
+- Profesora: Mira los datos que tienes. ¿Cuál necesitas utilizar ahora?
+- Alumna: Voy a probar con este.
+
+Aprendizaje: puedo necesitar ayuda en una parte y hacer el resto por mí misma.
+
+### 3.3 Necesito otra explicación
+
+**Situación:** Una profesora te ha explicado una actividad. Has escuchado su explicación, pero todavía hay algo que no entiendes.
+
+| Paso | Pregunta | Opciones |
+|---|---|---|
+| 1 | ¿Qué me está costando? | Todavía no lo entiendo. / Entiendo una parte, pero otra no. / La explicación ha sido demasiado rápida. |
+| 2 | ¿Qué puedo hacer? | Decir que todavía tengo una duda. / Pedir que me lo expliquen de otra manera. / Pedir un ejemplo. |
+| 3 | ¿Qué ayuda necesito? | Una explicación más despacio. / Un ejemplo diferente. / Una explicación paso a paso. |
+| 4 | ¿Cómo puedo pedirla? | Todavía no lo entiendo. ¿Me lo explicas de otra manera? / ¿Puedes ir un poco más despacio? / ¿Me puedes poner un ejemplo? |
+| 5 | ¿Cómo puedo continuar? | Intento hacerlo. / Explico lo que ahora entiendo. / Vuelvo a preguntar si todavía tengo dudas. |
+
+**Diálogo modelo:**
+
+- Profesora: ¿Lo has entendido?
+- Alumna: Todavía no del todo. ¿Me lo puedes explicar con un ejemplo?
+- Profesora: Claro, vamos a ver un ejemplo diferente.
+
+Aprendizaje: puedo decir que todavía no entiendo, incluso después de haber recibido ayuda.
+
+Los diálogos son ejemplos pedagógicos de apoyo, no respuestas garantizadas ni una simulación conversacional nueva. Su ubicación final se comprobará en el prototipo: no requieren un chat ni nuevas pantallas obligatorias. Si la persona no puede ayudar en ese momento, se puede preguntar cuándo estará disponible o acudir a otro adulto de confianza.
+
+## 4. Acompañamiento, composición y cierre
+
+| Momento | Mensaje de Lía |
+|---|---|
+| Bienvenida | No necesitas saberlo todo. |
+| Reconocer dificultad | Puedes empezar diciendo qué parte no entiendes. |
+| Elegir ayuda | Hay diferentes maneras de pedir ayuda. Elige la que te sirva. |
+| Practicar la frase | No necesitas decirlo perfectamente. Lo importante es explicar qué necesitas. |
+| Continuar | Si todavía tienes dudas, puedes volver a preguntar. |
+| Cierre | Pedir ayuda también es una manera de aprender. |
+
+Intervenciones breves, proporcionadas y contextuales; no exigir presencia constante ni inferir emociones. Mensajes editoriales con los mecanismos actuales de bienvenida, ayuda y cierre, no chat generativo.
+
+**Apoyos lingüísticos compatibles con TDL y beneficiosos para cualquier alumno:** frases cortas, claras, concretas y literales; una consigna; modelos antes de producción propia; pocas opciones; lectura/voz y repetición opcionales según el Motor; incertidumbre aceptada; tiempo para pensar sin presión; no exigir una formulación perfecta, respuesta larga ni pronunciación exacta. Puede señalar la parte de la tarea, escribirla o decirla.
+
+**Composición:** reutilizar el patrón 012 v1.2. «Juntamos tus ideas» presenta las elecciones de los pasos 1, 2, 3 y 5 en orden, sin juzgarlas. La frase elegida o propia del paso 4 aparece en bloque separado «Mi frase para probar» y es el único objetivo de escucha y práctica oral/grabación opcionales. Se propone una plantilla de referencia a un solo paso común; su ID estable se comprobará en el contrato de implementación. Volver y cambiar una respuesta reconstruye la presentación desde respuestas actuales; sin persistencia paralela. La oración practicada no es una obligación de repetirla luego.
+
+**Cierre común:**
+- Título: ¡Hoy has practicado cómo pedir ayuda!
+- Mensaje: Has descubierto diferentes maneras de explicar qué necesitas para poder continuar.
+- Lía: Pedir ayuda también es una manera de aprender.
+- Frase: Puedo pedir ayuda y seguir siendo capaz.
+
+No afirmar que se ha adquirido la habilidad real por completar la sesión.
+
+## 5. Autonomía, pertenencia y transferencia
+
+- Intentar estrategias propias cuando sirven, pero pedir ayuda antes de frustrarse o directamente cuando la tarea no se entiende.
+- Reconocer que una ayuda insuficiente puede requerir otra forma de explicación; no culpabilizar al alumno.
+- La iniciativa, elección de ayuda y reanudación del trabajo importan más que obtener la solución.
+- Poder pedir una pista, un ejemplo, una explicación más lenta, una aclaración de instrucciones o más tiempo; también poder volver a preguntar.
+- La ayuda no obliga a aceptar cualquier propuesta. Si preocupa el lugar donde se ofrece, es válido preguntar «¿Me puedes ayudar aquí?», «¿Qué vamos a hacer fuera del aula?» o «¿Cuándo volveré con mis compañeros?». Recibir apoyo temporal en otro espacio no implica por sí mismo quedar excluido; el centro y los adultos son responsables de ofrecer apoyos accesibles y cuidar la pertenencia. No asumir que esa preocupación es conductual ni forzar la separación.
+- Preparación ESO: mismas frases adaptables a distintas materias/docentes, consignas nuevas, actividades individuales y recursos de apoyo.
+- Progresión familiar/educativa, no niveles automáticos: reconocer modelos con acompañamiento → elegir una frase → adaptarla con palabras propias → utilizarla en una ocasión real cuando proceda → comentar qué ayuda sirvió y qué haría después. No retirar adaptaciones útiles ni medir progreso por dejar de pedir ayuda.
+- Fuera de la V1: entrenar específicamente la pertenencia durante salidas del aula como habilidad independiente, escenarios dinámicos, simulación conversacional, clasificación conductual/emocional, evaluación clínica o nuevas métricas automáticas.
+
+## 6. Reutilización e intención visual
+
+En la siguiente etapa de prototipo, conservar catálogo, selector multi-escenario, cinco pasos, composición, voz opcional, histórico, evidencia, Misiones, Jardín y Persona Activa del contrato actual. No existen cambios de producto en esta PR y no se autoriza todavía desarrollo.
+
+- Una ilustración común: alumna en aula con actitud activa, indicando una parte de su tarea mientras una profesora se dispone a escuchar/acompañar; no resolverla por ella. Tono cálido, sin dramatización, manteniendo identidad visual oficial. Las referencias previas son únicamente orientativas.
+- Ruta propuesta de recurso futuro: `assets/imagenes/creciendo-por-dentro/semillas/semilla-013-se-pedir-la-ayuda-que-necesito.jpg`. Todavía no existe; pendiente generación y aprobación visual.
+- Reutilizar imagen general donde encaje; no exigir una imagen diferente por escenario.
+- Cuando se autorice e implemente, añadir contenido curado al catálogo siguiendo el contrato multi-escenario y IDs estables, sin tocar las doce Semillas. Actualizar guía familiar propietaria y presentación web a la activación.
+- No se prevén nuevo Motor, nueva colección/Rules/migración Firebase, IA generativa, servicios externos ni coste adicional. La compatibilidad técnica tendrá que verificarse en DESA una vez autorizado.
+
+## 7. Aceptación y validación
+
+**Prototipo funcional/visual:** tres situaciones seleccionables y autónomas; cinco pasos con opciones y respuesta propia; incertidumbre cuando corresponda; una consigna por pantalla; composición de cuatro elecciones y frase separada; retorno/cambio sin falsear respuestas; mensajes proporcionados; ninguna puntuación, cronómetro exigente o requisito de practicar las tres.
+
+**Validación familiar posterior a una eventual implementación/publicación:**
+
+| Competencia | Qué observar |
+|---|---|
+| Reconocimiento | Identifica cuándo necesita ayuda o expresa que todavía no sabe qué le cuesta. |
+| Iniciativa | Comprende que puede solicitarla directamente. |
+| Comunicación | Puede expresar qué necesita, incluso con una frase muy sencilla o señalando. |
+| Autonomía | Comprende que recibir ayuda no elimina su mérito y puede intentar continuar. |
+| Asertividad | Puede decir que todavía no ha entendido y pedir otra forma de explicación. |
+| Transferencia | Reconoce una situación real donde podría utilizar lo aprendido. |
+| Reflexión posterior | Puede comentar qué ayuda le permitió avanzar o qué apoyo aún necesita. |
+
+Registrar observaciones descriptivas de la práctica y de situaciones reales por separado, sin penalizar la cantidad de ayuda, sin inferir estados internos ni generalizar una sesión. Si se observa una dificultad de comprensión, seguridad o pertenencia, considerar contexto y apoyos con los adultos/profesionales correspondientes. Uso real y validación técnica todavía no realizados.
+
+**Quality Gate futuro:** verificar todos los escenarios con Motor existente, composición y palabras propias, voz opcional, sesiones y evidencia contextual, Misiones, histórico, guía, roles, navegación, accesibilidad y responsive; probar dispositivo/cuenta habitual y uso familiar antes de declarar estabilidad.
+
+## 8. Mantenimiento y DECISIÓN
+
+La especificación conserva diseño de la habilidad, no duplicará catálogo ni guía como implementación. Revisar ante ajustes del prototipo, decisión del Product Owner o evidencia de uso real. No modificar 011/012 por esta iniciativa.
+
+**25/12/2026 · Product Owner:** aprobado el diseño funcional/pedagógico de «Sé pedir la ayuda que necesito» (candidata Semilla 013), incluida la estructura de tres escenarios y cinco pasos. Próximo paso: consolidar y revisar prototipo visual y funcional; después, decisión de transferencia a ACADEMIA-DESA. Esta decisión no autoriza desarrollo, publicación ni nueva infraestructura.
+
+**Estado real:** solo diseño aprobado; esta especificación es candidata documental pendiente de integración. No existe Semilla 013 activa en el catálogo, imagen oficial ni implementación; prueba familiar pendiente. Los detalles editoriales derivados para incertidumbre, transferencia y validación no introducen funcionalidades nuevas.
