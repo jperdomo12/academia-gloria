@@ -4,13 +4,13 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-SEMILLA_013_SE_PEDIR_LA_AYUDA_QUE_NECESITO.md` |
-| **Versión** | 1.2 |
+| **Versión** | 1.3-rc |
 | **Estado** | Activo |
 | **Fecha** | 25/12/2026 |
 | **Última actualización** | 25/12/2026 |
 | **Propietario** | Creciendo por Dentro |
 | **Responsables** | Product Owner + AI Collaborator |
-| **Ámbito** | Diseño pedagógico y funcional aprobado; prototipo de navegación y contenido aprobado por el Product Owner; ilustración aprobada e incorporada como recurso sin activación de la Semilla. Transferencia e implementación V1 autorizadas expresamente en ACADEMIA-DESA. Publicación/merge sujetos al workflow y aprobación de la PR de implementación. |
+| **Ámbito** | Diseño pedagógico y funcional aprobado; prototipo de navegación y contenido aprobado por el Product Owner; ilustración aprobada e incorporada como recurso sin activación de la Semilla. Transferencia V1 autorizada e implementación candidata en rama DESA; publicación/merge sujetos al workflow y aprobación de la PR de implementación. |
 
 ## 🔗 Documentos relacionados
 
@@ -23,12 +23,13 @@
 | `docs/specifications/SPEC-SEMILLA_012_PUEDO_EMPEZAR_UNA_CONVERSACION.md` | Complementa: modelos comunicativos, composición y práctica oral. |
 | `docs/product/PRODUCT_IDENTIDAD_VISUAL_Y_PERSONAJES.md` | Gobierna identidad e ilustraciones. |
 | `docs/manuales/GUIA-SEMILLAS-CRECIENDO-POR-DENTRO.md` | Guía propietaria de acompañamiento; incorporar esta Semilla cuando se active. |
-| `mi-universo/creciendo-por-dentro/semillas.json` | Catálogo activo 1.12 al cotejo; 12 Semillas. La 013 aún no está incorporada. |
+| `mi-universo/creciendo-por-dentro/semillas.json` | Catálogo 1.12 publicado al baseline; candidata 1.13 incorpora 013 sin modificar las doce anteriores. |
 
 ## 🕘 Historial de versiones
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.3-rc | 25/12/2026 | Product Owner + AI Collaborator | Candidata de implementación V1: catálogo 1.13, tres situaciones y cinco pasos, imagen aprobada, composición y voz del Motor, guía propietaria/web. Sin merge ni publicación. |
 | 1.2 | 25/12/2026 | Product Owner + AI Collaborator | Product Owner aprueba transferencia formal a ACADEMIA-DESA para implementar V1 sobre Motor actual; se delimitan alcance, control de cambios y validación. Estado real: no iniciada la implementación; sin autorización adicional de infraestructura ni publicación automática. |
 | 1.1 | 25/12/2026 | Product Owner + AI Collaborator | Aprobación de la ilustración por el Product Owner; archivo JPG incorporado sin activación de la Semilla. Pendiente transferencia a DESA y comprobación en pantallas reales. |
 | 1.0 | 25/12/2026 | Product Owner + AI Collaborator | Consolida el diseño pedagógico aprobado expresamente en ANALISIS: tres situaciones, cinco pasos, respuestas propias, Lía, composición, cierre y validación. Prototipo funcional de navegación y contenido aprobado; ilustración candidata generada, pendiente de aprobación visual y autorización de implementación. Primera versión activa de diseño; solo documentación. |
@@ -45,6 +46,7 @@
 | 6 | Reutilización, intención visual y documentación asociada. |
 | 7 | Criterios de aceptación, validación familiar y límites de la evidencia. |
 | 8 | Mantenimiento y decisión de producto. |
+| 9 | Implementación candidata, validaciones y límites. |
 
 ## 1. Necesidad y habilidad
 
@@ -209,7 +211,7 @@ El prototipo de navegación y contenido revisado por el Product Owner representa
 | Transferencia | Reconoce una situación real donde podría utilizar lo aprendido. |
 | Reflexión posterior | Puede comentar qué ayuda le permitió avanzar o qué apoyo aún necesita. |
 
-Registrar observaciones descriptivas de la práctica y de situaciones reales por separado, sin penalizar la cantidad de ayuda, sin inferir estados internos ni generalizar una sesión. Si se observa una dificultad de comprensión, seguridad o pertenencia, considerar contexto y apoyos con los adultos/profesionales correspondientes. Uso real y validación técnica todavía no realizados.
+Registrar observaciones descriptivas de la práctica y de situaciones reales por separado, sin penalizar la cantidad de ayuda, sin inferir estados internos ni generalizar una sesión. Si se observa una dificultad de comprensión, seguridad o pertenencia, considerar contexto y apoyos con los adultos/profesionales correspondientes. Uso real pendiente; las comprobaciones técnicas se registran en §9.
 
 **Quality Gate futuro:** verificar todos los escenarios con Motor existente, composición y palabras propias, voz opcional, sesiones y evidencia contextual, Misiones, histórico, guía, roles, navegación, accesibilidad y responsive; probar dispositivo/cuenta habitual y uso familiar antes de declarar estabilidad.
 
@@ -219,6 +221,27 @@ La especificación conserva diseño de la habilidad, no duplicará catálogo ni 
 
 **25/12/2026 · Product Owner:** aprobado el diseño funcional/pedagógico de «Sé pedir la ayuda que necesito» (candidata Semilla 013), incluida la estructura de tres escenarios y cinco pasos. En el mismo día se aprobó el prototipo funcional interactivo presentado en ANALISIS, limitado a navegación y contenido. En el mismo día se aprobó también la ilustración y se incorporó el archivo JPG como recurso de diseño. El Product Owner aprueba expresamente la transferencia e inicio de implementación de la V1 en ACADEMIA-DESA, sin rediseñar el Motor. La autorización se limita al alcance de esta SPEC y el workflow vigente: rama desde `main`, revisión técnica, validación proporcional y PR de resultado para aprobación del Product Owner; no implica merge/publicación automática ni autorización de infraestructura/costes nuevos.
 
-**Estado real:** diseño, prototipo funcional e ilustración aprobados por el Product Owner; recurso gráfico incorporado en el repositorio. No existe Semilla 013 activa en el catálogo ni implementación; la V1 está autorizada para desarrollo, no iniciada. Prueba visual en contexto y prueba familiar pendientes. Los detalles editoriales derivados para incertidumbre, transferencia y validación no introducen funcionalidades nuevas.
+**Estado real:** diseño, prototipo funcional e ilustración aprobados por el Product Owner. V1 implementada en la rama candidata `feat/semilla-013`; pendiente aprobación e integración. La prueba familiar en dispositivo y cuenta habituales sigue pendiente. Los detalles editoriales derivados para incertidumbre, transferencia y validación no introducen funcionalidades nuevas.
 
 **Encargo DESA (alcance V1):** verificar `main` y los contratos vigentes; integrar los tres escenarios y cinco pasos mediante el catálogo/motor multi-escenario, con IDs estables, composición separada y frase oral opcional; reutilizar el JPG aprobado y Lía; actualizar la guía familiar y presentación web propietarias; revisar regresión de las 12 Semillas existentes y los contratos de sesiones, evidencia, histórico, Misiones, Jardín y Persona Activa. Ejecutar el Quality Gate de §7, incluyendo vista real de la ilustración, y presentar la PR de implementación. No crear nueva infraestructura, colecciones, reglas, IA generativa, métricas o escenarios independientes. No declarar estable hasta recibir validación familiar real. Mi ruta matemática permanece como frente independiente, pendiente de primera prueba familiar.
+
+
+## 9. Implementación candidata · 25/12/2026
+
+Base `main` `591444994ba8e11bf218a9f9cff40f4a23d5c543`. Catálogo 1.13, ID estable `se-pedir-la-ayuda-que-necesito`, escenario predeterminado `no-se-como-empezar` y escenarios `me-quede-a-mitad` / `necesito-otra-explicacion`. Cinco IDs comunes: `dificultad`, `estrategia`, `tipoAyuda`, `fraseAyuda` y `continuar`. Se mantienen las preguntas, opciones y diálogos de §3; se añaden las salidas de incertidumbre de pasos 1 y 3 y la petición general de §3 en paso 4. Todas permiten respuesta propia. Nivel de apoyo 2, duración orientativa 8 min en el catálogo (5–8 min en la guía), sin límite de tiempo.
+
+La plantilla `{fraseAyuda}` reutiliza el contrato de 012: resume pasos 1, 2, 3 y 5 y presenta «Mi frase para probar» con el paso 4. Los tres diálogos aprobados se muestran como ayuda editorial opcional dentro de ese paso mediante `ejemploDialogo`, documentado en el estándar, sin nueva pantalla, dato persistente ni evaluación. Los mensajes de Lía, imagen común aprobada y guía para familias/profesionales quedan incorporados. El motor y CSS solo reciben el ajuste genérico del diálogo y el título de la frase; se renueva la caché de ambos. Sin cambios de API, reglas, colecciones, permisos, costes ni infraestructura.
+
+**Validación técnica superada en Chromium 131 local (25/12/2026):**
+
+| Suite reproducible | Resultado |
+|---|---|
+| `tests/semilla-013-browser.cjs` | Tres recorridos completos; cotejo de las 45 opciones base, tres diálogos y textos de la SPEC; salidas de incertidumbre, respuestas propias, retorno y reconstrucción del resumen, voz solo de la petición, guardado sin grabación, estado Practicada, Jardín, guía y 320/390/768/1024/1440 sin desbordamiento. Doce objetos previos y familias idénticos al baseline. |
+| `tests/semillas-composicion-browser.cjs` | 012, once Semillas previas, plantilla genérica, respuesta propia, medios/transcripción controlados y ausencia de duplicación. |
+| `tests/misiones-semillas-escenarios-browser.cjs` con `QA_SEMILLA_ID=se-pedir-la-ayuda-que-necesito` | Gestión, creación/edición, título, escenario libre/fijado, Mi Camino, evidencia correcta/incorrecta y no doble contabilización, múltiples, legacy, ver Trabajo realizado, consulta, Persona Activa y responsive. |
+| `tests/semillas-escenarios-browser.cjs` | Regresión 003: tres escenarios, sesiones legacy/nuevas/desconocidas, cambio y retorno, permisos, voz/grabación/transcripción controladas, teclado/foco/reduced motion y responsive. |
+| `tests/semillas-ampliacion-browser.cjs` | Quince recorridos de 001/004/007/010/011, contenido original/curado, composición 004, histórico, guía, contador dinámico y siete distintivos de tres situaciones. |
+
+Inspección visual real de las capturas de tarjeta, selector, bienvenida, situación, diálogo, composición y guía en 390/1440 px, con tipografía Outfit local; comprobaciones de desbordamiento en los cinco anchos. JPG aprobado 1536 × 1024, cargado en los tres contextos sin alterar el recurso. Las cinco suites finalizaron con código 0 y sin excepciones JS. Se conserva el aviso HTTP 404 preexistente de `assets/identidad/guacamayas/guacamaya-roja-posada-01.png` de la celebración compartida, ya documentado en la SPEC multi-escenario §18.2; no es la imagen de 013.
+
+El código de Motor, API, contexto y lectores es real; las pruebas interceptan identidad/SDK y voz o medios según la suite. No acreditan permisos de producción, voz/micrófono físicos ni uso familiar. Las escrituras de prueba permanecen en el entorno simulado; no se ha conectado ni modificado Firestore real. Pendientes: aprobación de la PR, merge, Pages/verificación pública y prueba con Gloria en cuenta/dispositivo habituales. No estable.

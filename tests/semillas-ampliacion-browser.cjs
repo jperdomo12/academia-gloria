@@ -71,14 +71,14 @@ async function fonts(p) {
   );
 }
 (async () => {
-  assert.equal(catalog.semillas.length, 12);
-  assert.equal(catalog.version, "1.12");
+  assert.equal(catalog.semillas.length, 13);
+  assert.equal(catalog.version, "1.13");
   assert.deepEqual(
     catalog.semillas
       .filter((s) => s.escenarios)
       .map((s) => s.id)
       .sort(),
-    [...ids, "yo-si-puedo"].sort(),
+    [...ids, "yo-si-puedo", "se-pedir-la-ayuda-que-necesito"].sort(),
   );
   for (const old of before.semillas) {
     const seed = catalog.semillas.find((s) => s.id === old.id);
@@ -196,11 +196,11 @@ async function fonts(p) {
   });
   await p.goto(base + dir);
   await p.waitForSelector("[data-start-seed]");
-  assert.equal(await p.locator(".seed-card").count(), 12);
-  assert.equal(await p.locator(".seed-scenarios").count(), 6);
+  assert.equal(await p.locator(".seed-card").count(), 13);
+  assert.equal(await p.locator(".seed-scenarios").count(), 7);
   assert.deepEqual(
     await p.locator(".seed-scenarios").allTextContents(),
-    Array(6).fill("🌱 3 situaciones"),
+    Array(7).fill("🌱 3 situaciones"),
   );
   await shot(p, "catalogo", "#catalogPanel");
   // Lectura legacy sin escenario no migra ni modifica el registro, catálogo o respuestas.
@@ -376,7 +376,7 @@ async function fonts(p) {
     await p.locator(".seed-card").filter({ hasText: "✅ Practicada" }).count(),
     5,
   );
-  assert.equal(await p.locator(".seed-scenarios").count(), 6);
+  assert.equal(await p.locator(".seed-scenarios").count(), 7);
   // Contador futuro: cuatro y una situación sin cambiar código de UI.
   const future = structuredClone(catalog);
   future.semillas[0].escenarios.push({
@@ -387,7 +387,7 @@ async function fonts(p) {
   await p.route("**/semillas.json", (r) => r.fulfill({ json: future }));
   await p.reload();
   await p.waitForSelector(".seed-scenarios");
-  assert.equal(await p.locator(".seed-scenarios").count(), 5);
+  assert.equal(await p.locator(".seed-scenarios").count(), 6);
   assert.equal(
     await p
       .locator(".seed-scenarios")
@@ -486,7 +486,7 @@ async function fonts(p) {
   await e.c.close();
   await b.close();
   console.log(
-    "OK ampliación: 15 recorridos, propias/opciones/voz/guardado/Jardín, legacy intacto, seis badges y contador 4/1, teclado/foco/reduced-motion, cinco anchos y guía. Composición 004 exacta en las tres situaciones, sin duplicación; publicación y prueba familiar pendientes.",
+    "OK ampliación: 15 recorridos, propias/opciones/voz/guardado/Jardín, legacy intacto, siete badges y contador 4/1, teclado/foco/reduced-motion, cinco anchos y guía. Composición 004 exacta en las tres situaciones, sin duplicación; publicación y prueba familiar pendientes.",
   );
 })().catch((e) => {
   console.error(e);
