@@ -4,13 +4,13 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-SEMILLA_013_SE_PEDIR_LA_AYUDA_QUE_NECESITO.md` |
-| **Versión** | 1.0 |
+| **Versión** | 1.1 |
 | **Estado** | Activo |
 | **Fecha** | 25/12/2026 |
 | **Última actualización** | 25/12/2026 |
 | **Propietario** | Creciendo por Dentro |
 | **Responsables** | Product Owner + AI Collaborator |
-| **Ámbito** | Diseño pedagógico y funcional aprobado; prototipo de navegación y contenido aprobado por el Product Owner; imagen candidata pendiente de aprobación. No autoriza todavía desarrollo ni publicación. |
+| **Ámbito** | Diseño pedagógico y funcional aprobado; prototipo de navegación y contenido aprobado por el Product Owner; ilustración aprobada e incorporada como recurso sin activación de la Semilla. No autoriza todavía desarrollo ni publicación. |
 
 ## 🔗 Documentos relacionados
 
@@ -29,6 +29,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.1 | 25/12/2026 | Product Owner + AI Collaborator | Aprobación de la ilustración por el Product Owner; archivo JPG incorporado sin activación de la Semilla. Pendiente transferencia a DESA y comprobación en pantallas reales. |
 | 1.0 | 25/12/2026 | Product Owner + AI Collaborator | Consolida el diseño pedagógico aprobado expresamente en ANALISIS: tres situaciones, cinco pasos, respuestas propias, Lía, composición, cierre y validación. Prototipo funcional de navegación y contenido aprobado; ilustración candidata generada, pendiente de aprobación visual y autorización de implementación. Primera versión activa de diseño; solo documentación. |
 
 ## 🧭 Resumen de contenido
@@ -185,8 +186,8 @@ No afirmar que se ha adquirido la habilidad real por completar la sesión.
 
 El prototipo de navegación y contenido revisado por el Product Owner representa selector multi-escenario, cinco pasos, respuestas propias, ayuda contextual, composición y cierre. No está publicado ni incorpora voz, grabación, persistencia, histórico, evidencia, Misiones, Jardín o Persona Activa. En una eventual implementación se conservarán esos mecanismos del contrato actual. No existen cambios de producto y no se autoriza todavía desarrollo.
 
-- Una ilustración común: alumna en aula con actitud activa, indicando una parte de su tarea mientras una profesora se dispone a escuchar/acompañar; no resolverla por ella. Tono cálido, sin dramatización, manteniendo identidad visual oficial. La imagen candidata de 25/12/2026 se generó tomando como referencias las ilustraciones oficiales 012 (principal, identidad del personaje) y 011 (complementaria, acompañamiento adulto). Mantiene el cintillo lila, cabello oscuro, tono de piel y estética 3D cálida del personaje. La alumna señala el cuaderno y sostiene su lápiz; la profesora escucha sin resolver; otros alumnos trabajan en el aula. La imagen requiere aprobación del Product Owner y comprobación posterior en contexto de tarjeta y pantalla.
-- Ruta propuesta de recurso futuro: `assets/imagenes/creciendo-por-dentro/semillas/semilla-013-se-pedir-la-ayuda-que-necesito.jpg`. El archivo todavía no existe en el repositorio; la ilustración candidata se presentó para revisión visual.
+- Una ilustración común: alumna en aula con actitud activa, indicando una parte de su tarea mientras una profesora se dispone a escuchar/acompañar; no resolverla por ella. Tono cálido, sin dramatización, manteniendo identidad visual oficial. La imagen candidata de 25/12/2026 se generó tomando como referencias las ilustraciones oficiales 012 (principal, identidad del personaje) y 011 (complementaria, acompañamiento adulto). Mantiene el cintillo lila, cabello oscuro, tono de piel y estética 3D cálida del personaje. La alumna señala el cuaderno y sostiene su lápiz; la profesora escucha sin resolver; otros alumnos trabajan en el aula. La imagen fue aprobada por el Product Owner el 25/12/2026; queda pendiente la comprobación en contexto real de tarjeta y pantalla cuando se implemente la Semilla.
+- Ruta propuesta de recurso futuro: `assets/imagenes/creciendo-por-dentro/semillas/semilla-013-se-pedir-la-ayuda-que-necesito.jpg`. Archivo JPG aprobado de 1536 × 1024 px incorporado al repositorio, sin referencia desde el catálogo activo.
 - Reutilizar imagen general donde encaje; no exigir una imagen diferente por escenario.
 - Cuando se autorice e implemente, añadir contenido curado al catálogo siguiendo el contrato multi-escenario y IDs estables, sin tocar las doce Semillas. Actualizar guía familiar propietaria y presentación web a la activación.
 - No se prevén nuevo Motor, nueva colección/Rules/migración Firebase, IA generativa, servicios externos ni coste adicional. La compatibilidad técnica tendrá que verificarse en DESA una vez autorizado.
@@ -215,6 +216,6 @@ Registrar observaciones descriptivas de la práctica y de situaciones reales por
 
 La especificación conserva diseño de la habilidad, no duplicará catálogo ni guía como implementación. Revisar ante ajustes del prototipo, decisión del Product Owner o evidencia de uso real. No modificar 011/012 por esta iniciativa.
 
-**25/12/2026 · Product Owner:** aprobado el diseño funcional/pedagógico de «Sé pedir la ayuda que necesito» (candidata Semilla 013), incluida la estructura de tres escenarios y cinco pasos. En el mismo día se aprobó el prototipo funcional interactivo presentado en ANALISIS, limitado a navegación y contenido. Próximo paso: aprobar la ilustración candidata y decidir explícitamente la transferencia a ACADEMIA-DESA. Estas decisiones no autorizan desarrollo, publicación ni nueva infraestructura.
+**25/12/2026 · Product Owner:** aprobado el diseño funcional/pedagógico de «Sé pedir la ayuda que necesito» (candidata Semilla 013), incluida la estructura de tres escenarios y cinco pasos. En el mismo día se aprobó el prototipo funcional interactivo presentado en ANALISIS, limitado a navegación y contenido. En el mismo día se aprobó también la ilustración y se incorporó el archivo JPG como recurso de diseño. Próximo paso: decidir explícitamente la transferencia a ACADEMIA-DESA. Estas decisiones no autorizan desarrollo, publicación ni nueva infraestructura.
 
-**Estado real:** diseño y prototipo funcional aprobados por el Product Owner; ilustración candidata generada, pendiente de aprobación. No existe Semilla 013 activa en el catálogo, imagen oficial en repositorio ni implementación; prueba familiar pendiente. Los detalles editoriales derivados para incertidumbre, transferencia y validación no introducen funcionalidades nuevas.
+**Estado real:** diseño, prototipo funcional e ilustración aprobados por el Product Owner; recurso gráfico incorporado en el repositorio. No existe Semilla 013 activa en el catálogo ni implementación; prueba visual en contexto y prueba familiar pendientes. Los detalles editoriales derivados para incertidumbre, transferencia y validación no introducen funcionalidades nuevas.
