@@ -4,9 +4,9 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-CRECIENDO_POR_DENTRO_MULTI_ESCENARIO.md` |
-| **Versión** | 1.10-rc |
+| **Versión** | 1.10 |
 | **Estado** | Ampliación publicada para validación familiar ampliada · no declarada estable |
-| **Última actualización** | 25/12/2026 |
+| **Última actualización** | 27/12/2026 |
 | **Propietario** | Producto · Creciendo por Dentro / Motor de Semillas |
 | **Responsables** | Product Owner + AI Collaborator |
 | **Ámbito** | Separar la habilidad estable de una Semilla de sus situaciones concretas de práctica y permitir nuevas Semillas con escenarios curados reutilizando el patrón publicado |
@@ -26,6 +26,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.10 | 27/12/2026 | Product Owner + AI Collaborator | 013 publicada como séptima Semilla multi-escenario, catálogo 1.13 y contrato vigente conservado. PR #307 integrada y verificada; validación familiar pendiente. |
 | 1.10-rc | 25/12/2026 | Product Owner + AI Collaborator | Incorpora 013 como séptima Semilla multi-escenario en catálogo candidato 1.13, conservando el contrato publicado. Pendiente aprobación/publicación y validación familiar. |
 | 1.9 | 02/11/2026 | Product Owner + AI Collaborator | Ampliación #238 publicada/verificada mediante Pages #847: diez comprobaciones públicas idénticas al árbol probado. Plantilla 004 aprobada, sin trabajo técnico pendiente; prueba familiar ampliada pendiente antes de estabilidad. |
 | 1.8 | 02/11/2026 | Product Owner + AI Collaborator | Aprueba y aplica el encuadre de composición 004 sin cambiar escenarios, pasos/opciones, flujo del Motor ni histórico. Ampliación desbloqueada para validación final y publicación; prueba familiar pendiente. |
@@ -667,6 +668,6 @@ Pruebas y límites: ver §12–13 del diseño de ampliación. La prueba familiar
 Tras aprobar el encuadre de 004, superadas las suites de ampliación/quince situaciones, composición/012, piloto 003 y Misiones 004, manteniendo las validaciones anteriores de Misiones para las cinco ampliadas. Frase completa de 004 sin duplicación ni punto redundante tras preguntas; revisión visual real 320/390/768/1024/1440. Fuentes de realización y límites canónicas: diseño de ampliación 1.0 §12–13. No hay desarrollo/integración/publicación técnica pendiente; no se migran sesiones ni se modifican opciones/pasos originales, contratos o Rules. Identidad, SDK y medios controlados no equivalen a uso autenticado ni dispositivos reales. **Prueba familiar ampliada con Anaís y Gloria pendiente**, usando varias de las seis Semillas; es el Quality Gate para certificar/ajustar/revisar y no se declara estable el patrón.
 
 
-### 18.8 Nueva Semilla 013 · candidata
+### 18.8 Nueva Semilla 013 · publicada para validación familiar
 
-La SPEC propietaria `docs/specifications/SPEC-SEMILLA_013_SE_PEDIR_LA_AYUDA_QUE_NECESITO.md` gobierna el contenido. El catálogo candidato 1.13 contiene trece Semillas, siete con escenarios (001/003/004/007/010/011/013). La 013 nace con tres escenarios curados, sin registros históricos propios que migrar; los doce objetos anteriores permanecen idénticos al baseline. El selector, proyección efectiva, distintivo de catálogo, sesión, evidencia, Misiones, Jardín y Trabajo realizado mantienen el contrato existente. La composición aprovecha la plantilla de un único paso ya utilizada por 012. La ayuda de diálogo opcional se documenta en el estándar de nuevas Semillas. No implica certificación del patrón multi-escenario; la PR de implementación, publicación y prueba familiar real quedan pendientes de sus respectivos gates.
+La SPEC propietaria `docs/specifications/SPEC-SEMILLA_013_SE_PEDIR_LA_AYUDA_QUE_NECESITO.md` gobierna el contenido. El catálogo publicado 1.13 contiene trece Semillas, siete con escenarios (001/003/004/007/010/011/013). La 013 nace con tres escenarios curados, sin registros históricos propios que migrar; los doce objetos anteriores permanecen idénticos al baseline. El selector, proyección efectiva, distintivo de catálogo, sesión, evidencia, Misiones, Jardín y Trabajo realizado mantienen el contrato existente. La composición aprovecha la plantilla de un único paso ya utilizada por 012. La ayuda de diálogo opcional se documenta en el estándar de nuevas Semillas. No implica certificación del patrón multi-escenario; la PR #307 está aprobada, integrada y publicada (Pages #906 verificada); la prueba familiar real sigue pendiente. Véase SPEC de 013 §9.
