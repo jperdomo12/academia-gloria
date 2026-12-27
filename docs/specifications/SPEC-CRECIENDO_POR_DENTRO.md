@@ -5,7 +5,7 @@
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-CRECIENDO_POR_DENTRO.md` |
 | **Código** | SPEC-CRECIENDO_POR_DENTRO |
-| **Versión** | 1.7-rc |
+| **Versión** | 1.7 |
 | **Estado** | Activo |
 | **Fecha de origen** | Agosto 2026 |
 | **Última actualización** | 27/12/2026 |
@@ -35,6 +35,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.7 | 27/12/2026 | Product Owner + AI Collaborator | Cierre técnico de acceso alumno y nuevo nombre: #311 aprobada e integrada, Pages #910 exitosa y seis archivos públicos verificados. Consulta voluntaria; sin ampliación de permisos. |
 | 1.7-rc | 27/12/2026 | Product Owner + AI Collaborator | PO aprueba acceso voluntario a la guía también para alumnos y nuevo nombre «Guía del módulo Creciendo por Dentro». Candidata; conserva autenticación, permisos y contenido común. |
 | 1.6 | 27/12/2026 | Product Owner + AI Collaborator | Cierre técnico de la ampliación de la guía adulta: #309 aprobada e integrada, Pages #908 success y cinco archivos públicos verificados. Uso familiar/profesional pendiente. |
 | 1.6-rc | 27/12/2026 | Product Owner + AI Collaborator | Evolución adulta aprobada: orientación práctica, fichas individuales y recorridos de habilidades complementarias; guía existente, sin cambios del Motor ni permisos. Candidata a revisión. |
@@ -218,7 +219,9 @@ Regla vigente aprobada por el PO (27/12/2026):
 
 Se conserva la URL existente para enlaces y navegación; no hay una segunda guía ni una práctica obligatoria.
 
-**Validación de la candidata de acceso (27/12/2026):** `tests/guia-semillas-browser.cjs` y `tests/semilla-013-browser.cjs` superadas en Chromium real con identidades/SDK/medios controlados: entrada desde catálogo por gestión, consulta y alumno, URL directa y anclas de fichas, 13 fichas y cinco recorridos, retorno de usuario inactivo y anónimo, cero escrituras educativas; cinco anchos (320/390/768/1024/1440), teclado/foco y revisión visual del título y acceso en móvil/escritorio. Regresión de 013 completa; aviso decorativo 404 preexistente. Pendiente aprobación del resultado, publicación y validación de uso con cuentas reales.
+**Validación del acceso (27/12/2026):** `tests/guia-semillas-browser.cjs` y `tests/semilla-013-browser.cjs` superadas en Chromium real con identidades/SDK/medios controlados: entrada desde catálogo por gestión, consulta y alumno, URL directa y anclas de fichas, 13 fichas y cinco recorridos, retorno de usuario inactivo y anónimo, cero escrituras educativas; cinco anchos (320/390/768/1024/1440), teclado/foco y revisión visual del título y acceso en móvil/escritorio. Regresión de 013 completa; aviso decorativo 404 preexistente. Pendiente validación de uso con cuentas reales.
+
+**Cierre de acceso alumno (27/12/2026):** [PR #311](https://github.com/jperdomo12/academia-gloria/pull/311) aprobada expresamente por el PO e integrada en `main` (`794f5f8ddfc74c139f87a2ed8769b5a73597278e`), con el árbol de archivos probado. [Pages #910](https://github.com/jperdomo12/academia-gloria/actions/runs/52103841143) completada con éxito para ese commit. Verificación pública HTTP 200: página del módulo, script de acceso, HTML/JS/CSS de guía y catálogo JSON: seis hashes Git idénticos al producto revisado. Sin cambios de catálogo, Motor, Misiones, datos o costes. Publicada para validación de uso; no declarada estable.
 
 La fuente documental de acompañamiento es:
 
@@ -699,7 +702,7 @@ No actualizarla por:
 | Campo | Valor |
 |---|---|
 | **Estado** | ✅ Activo |
-| **Versión activa** | 1.7-rc |
+| **Versión activa** | 1.7 |
 | **Capacidad base** | Implementada |
 | **Fuente funcional** | Esta SPEC |
 | **Diseño complementario** | `docs/product/DESIGN-MOTOR_SEMILLAS-v1.0.md` |

@@ -4,7 +4,7 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/standards/STD-CRECIENDO_POR_DENTRO_SEMILLAS.md` |
-| **Versión** | 1.9-rc |
+| **Versión** | 1.9 |
 | **Estado** | Activo |
 | **Fecha de origen** | 15/09/2026 |
 | **Última actualización** | 27/12/2026 |
@@ -32,6 +32,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.9 | 27/12/2026 | Product Owner + AI Collaborator | Formaliza guía única con acceso de alumnos autenticados, publicada mediante #311; sin cambios de Motor o catálogo. |
 | 1.9-rc | 27/12/2026 | Product Owner + AI Collaborator | La guía única del módulo se abre a alumnos autenticados y conserva acceso adulto, contenido, orientación y permisos vigentes. Candidata. |
 | 1.8 | 27/12/2026 | Product Owner + AI Collaborator | Publicación de la ampliación adulta en #309; formaliza documentación de transferencia y relaciones complementarias. Sin cambios del Motor ni catálogo. |
 | 1.8-rc | 27/12/2026 | Product Owner + AI Collaborator | Amplía documentación adulta con transferencia y revisión de recorridos complementarios; sin cambios de Motor o catálogo. Candidata. |
