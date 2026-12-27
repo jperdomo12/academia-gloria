@@ -5,7 +5,7 @@
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-CRECIENDO_POR_DENTRO.md` |
 | **Código** | SPEC-CRECIENDO_POR_DENTRO |
-| **Versión** | 1.8-rc |
+| **Versión** | 1.8 |
 | **Estado** | Activo |
 | **Fecha de origen** | Agosto 2026 |
 | **Última actualización** | 27/12/2026 |
@@ -35,6 +35,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.8 | 27/12/2026 | Product Owner + AI Collaborator | Cierre técnico: #313 aprobada, integrada y publicada; Pages #912 success, HTML y JS públicos idénticos al commit aprobado. Uso familiar pendiente. |
 | 1.8-rc | 27/12/2026 | Product Owner + AI Collaborator | PO aprueba «Elegir una Semilla»: navegación explícita al catálogo existente, con elección por tarjeta y conservación del contexto de Misión. Candidata validada en navegador local; integración pendiente. |
 | 1.7 | 27/12/2026 | Product Owner + AI Collaborator | Cierre técnico de acceso alumno y nuevo nombre: #311 aprobada e integrada, Pages #910 exitosa y seis archivos públicos verificados. Consulta voluntaria; sin ampliación de permisos. |
 | 1.7-rc | 27/12/2026 | Product Owner + AI Collaborator | PO aprueba acceso voluntario a la guía también para alumnos y nuevo nombre «Guía del módulo Creciendo por Dentro». Candidata; conserva autenticación, permisos y contenido común. |
@@ -274,7 +275,7 @@ criterioCumplimiento.filtros.semillasIds
 
 El módulo no debe mostrar temporalmente Semillas ajenas a la Misión mientras resuelve ese contexto. «Elegir una Semilla» conserva el filtro de Semillas permitidas. Se mantiene la entrada directa cuando la Misión asigna una única Semilla y el escenario fijado, si existe. Elegir o volver al catálogo no registra sesiones ni evidencias.
 
-**Validación de la candidata (27/12/2026):** `tests/semillas-catalogo-browser.cjs` y `tests/misiones-semillas-escenarios-browser.cjs` superadas en Chromium local con identidad/SDK controlados. Catálogo, filtros, teclado/foco, regreso desde Jardín/experiencia, Misiones, evidencias e histórico; cinco anchos (320/390/768/1024/1440), revisión visual a 390/1440. La copia local no contiene una ilustración de guacamaya utilizada por otras vistas de Misiones (404 preexistente en el entorno); no se modifica ese recurso. Prueba familiar y verificación pública pendientes.
+**Validación de la candidata (27/12/2026):** `tests/semillas-catalogo-browser.cjs` y `tests/misiones-semillas-escenarios-browser.cjs` superadas en Chromium local con identidad/SDK controlados. Catálogo, filtros, teclado/foco, regreso desde Jardín/experiencia, Misiones, evidencias e histórico; cinco anchos (320/390/768/1024/1440), revisión visual a 390/1440. La copia local no contiene una ilustración de guacamaya utilizada por otras vistas de Misiones (404 preexistente en el entorno); no se modifica ese recurso. PR #313 aprobada e integrada en `614f0a3186ee09c915a5c3e1334e0912f23ae259`; Pages #912 `success`, HTML y JS públicos HTTP 200 e idénticos al commit integrado (SHA de blob). Prueba familiar pendiente.
 
 La Misión debe corresponder a:
 
@@ -707,7 +708,7 @@ No actualizarla por:
 | Campo | Valor |
 |---|---|
 | **Estado** | ✅ Activo |
-| **Versión activa** | 1.8-rc |
+| **Versión activa** | 1.8 |
 | **Capacidad base** | Implementada |
 | **Fuente funcional** | Esta SPEC |
 | **Diseño complementario** | `docs/product/DESIGN-MOTOR_SEMILLAS-v1.0.md` |
