@@ -5,10 +5,10 @@
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-CRECIENDO_POR_DENTRO.md` |
 | **Código** | SPEC-CRECIENDO_POR_DENTRO |
-| **Versión** | 1.5 |
+| **Versión** | 1.6-rc |
 | **Estado** | Activo |
 | **Fecha de origen** | Agosto 2026 |
-| **Última actualización** | 02/11/2026 |
+| **Última actualización** | 27/12/2026 |
 | **Propietario** | Producto · Creciendo por Dentro |
 | **Responsables** | Product Owner + AI Collaborator |
 | **Ámbito** | Comportamiento funcional del módulo Creciendo por Dentro y su Motor de Semillas |
@@ -35,6 +35,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.6-rc | 27/12/2026 | Product Owner + AI Collaborator | Evolución adulta aprobada: orientación práctica, fichas individuales y recorridos de habilidades complementarias; guía existente, sin cambios del Motor ni permisos. Candidata a revisión. |
 | 1.5 | 02/11/2026 | Product Owner + AI Collaborator | Sincroniza el contrato general con escenario opcional de Misión para una sola Semilla; fuente de detalle en SPEC Misiones y SPEC multi-escenario. No cambia el contenido ni la compatibilidad histórica. |
 | 1.4 | 02/11/2026 | Product Owner + AI Collaborator | Incorpora Fase A multi-escenario como evolución aditiva del Motor: piloto único, selector, sesión e histórico compatibles y Misiones por semillaId. Prueba familiar pendiente. |
 | 1.3 | 15/09/2026 | Product Owner + AI Collaborator | Incorpora la guía para familias y profesionales como capacidad real del módulo: acceso desde Creciendo por Dentro para USER adultos autorizados, separación respecto de la experiencia infantil, uso del Rol autenticado para decidir visibilidad y documentación de acompañamiento sincronizada con el catálogo. |
@@ -228,6 +229,12 @@ docs/manuales/GUIA-SEMILLAS-CRECIENDO-POR-DENTRO.md
 ```
 
 La presentación web debe mantenerse coherente con esa guía oficial y con el catálogo activo.
+
+**Evolución aprobada por el Product Owner (27/12/2026):** ampliar esta guía existente, conservando el acceso adulto, en tres ámbitos: conocer el módulo (propósito, uso, acompañamiento, Misiones, límites), conocer cada Semilla (objetivo, situaciones, práctica, observación y transferencia) y Semillas que se complementan (mapa y ejemplos de recorridos). El lenguaje será adulto, riguroso, claro y proporcionado; lectura progresiva y apoyos visuales cuando representan relaciones. El contenido pedagógico propietario permanece en la guía oficial y la web lo presenta de forma equivalente.
+
+Los recorridos sugieren relaciones y secuencias cuando aportan valor, sin imponer prerrequisitos, obligación, diagnóstico o medición de dominio. Una Semilla puede participar en varias agrupaciones. Los enlaces abren las fichas explicativas existentes; el catálogo permite iniciar la práctica con sus contratos vigentes. No se modifica la clasificación del catálogo, el Motor, las Misiones, los permisos, las sesiones, ni se añaden datos o costes. Validación: navegación/foco y anclas, correspondencia de los 13 títulos, accesos adulto/alumno, cero escrituras educativas, responsive y revisión de contenido/visual. Estado: candidata para revisión del resultado por el PO; pendiente integración y uso real.
+
+**Validación técnica (27/12/2026):** `tests/guia-semillas-browser.cjs` y `tests/semilla-013-browser.cjs` superadas en Chromium con identidad, SDK y voz/medios controlados. La guía verifica 13 fichas y sugerencias de transferencia, cinco recorridos con referencias a todas las Semillas, títulos coincidentes con catálogo, acceso gestión/consulta, redirección de alumno, apertura/foco por teclado y enlace directo, abrir/cerrar todas, cero escrituras educativas y anchos 320/390/768/1024/1440 sin desbordamiento. Revisión visual real de accesos, recorrido y Misiones en 390/1440 con Outfit. Regresión 013: tres escenarios, 12 Semillas anteriores intactas, composición, voz, guardado e histórico en entorno simulado; permanece el aviso 404 decorativo preexistente de guacamaya, ajeno a la guía. No acredita uso con cuenta real ni validación pedagógica familiar/profesional.
 
 ---
 
@@ -692,7 +699,7 @@ No actualizarla por:
 | Campo | Valor |
 |---|---|
 | **Estado** | ✅ Activo |
-| **Versión activa** | 1.3 |
+| **Versión activa** | 1.6-rc |
 | **Capacidad base** | Implementada |
 | **Fuente funcional** | Esta SPEC |
 | **Diseño complementario** | `docs/product/DESIGN-MOTOR_SEMILLAS-v1.0.md` |

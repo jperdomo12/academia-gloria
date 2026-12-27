@@ -26,7 +26,24 @@ async function initializeGuide() {
   }
 
   main?.classList.remove("hidden");
+  revealSeedLink();
 }
+
+// Los recorridos enlazan a las fichas ya existentes. No inicia una práctica.
+function revealSeedLink() {
+  const match = /^#(semilla-\d{3})$/.exec(window.location.hash);
+  if (!match || main?.classList.contains("hidden")) return;
+  const detail = document.getElementById(match[1]);
+  if (!detail?.matches(".guide-seed")) return;
+  detail.open = true;
+  detail.querySelector("summary")?.focus({preventScroll:true});
+  detail.scrollIntoView({block:"start"});
+}
+window.addEventListener("hashchange", revealSeedLink);
+main?.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#semilla-"]');
+  if (link && link.hash === window.location.hash) revealSeedLink();
+});
 
 function updateToggleLabel() {
   if (!toggleAll) return;

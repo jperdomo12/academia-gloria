@@ -4,7 +4,7 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/standards/STD-CRECIENDO_POR_DENTRO_SEMILLAS.md` |
-| **Versión** | 1.7 |
+| **Versión** | 1.8-rc |
 | **Estado** | Activo |
 | **Fecha de origen** | 15/09/2026 |
 | **Última actualización** | 27/12/2026 |
@@ -32,6 +32,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.8-rc | 27/12/2026 | Product Owner + AI Collaborator | Amplía documentación adulta con transferencia y revisión de recorridos complementarios; sin cambios de Motor o catálogo. Candidata. |
 | 1.7 | 27/12/2026 | Product Owner + AI Collaborator | Formaliza el ajuste genérico de diálogo editorial y frase de transferencia publicado en #307. Sin cambio de contrato de sesión. |
 | 1.7-rc | 25/12/2026 | Product Owner + AI Collaborator | Candidata 013: documenta el modelo de diálogo editorial opcional y el título compartido de la frase de transferencia. No altera el recorrido ni el modelo de sesión. Pendiente aprobación de implementación. |
 | 1.6 | 02/11/2026 | Product Owner + AI Collaborator | Amplía el piloto aprobado a seis Semillas y norma el badge informativo derivado de escenarios. Conserva compatibilidad, una habilidad y prueba familiar ampliada como gate; candidata pendiente de resolver composición 004. |
@@ -436,11 +437,14 @@ La guía debe conservar el orden **de la Semilla más nueva a la más antigua** 
 - objetivo principal;
 - cómo se practica;
 - qué puede ser útil observar;
+- cuándo utilizarla y cómo acompañar su transferencia a situaciones reales;
 - mensaje clave.
 
 Esta guía es la fuente documental de acompañamiento. Las presentaciones derivadas vigentes —actualmente la guía web dentro de Academia y, cuando se genere para compartir, el PDF— deben mantenerse coherentes con ella.
 
 La guía no convierte respuestas del alumno en evaluación clínica ni diagnóstico.
+
+La evolución adulta organiza la consulta en orientación del módulo y Misiones, fichas individuales y recorridos de habilidades complementarias. Al añadir o modificar una Semilla, revisar si aporta valor a un recorrido existente o si una relación debe ajustarse; documentar solo relaciones pedagógicamente justificadas. Los recorridos no implican obligación, prerrequisitos, clasificación del catálogo, progreso ni inferencias. Priorizar lenguaje adulto, claro, lectura progresiva y extensión suficiente para orientar la práctica.
 
 ---
 
