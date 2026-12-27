@@ -5,7 +5,7 @@
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-CRECIENDO_POR_DENTRO.md` |
 | **Código** | SPEC-CRECIENDO_POR_DENTRO |
-| **Versión** | 1.6-rc |
+| **Versión** | 1.6 |
 | **Estado** | Activo |
 | **Fecha de origen** | Agosto 2026 |
 | **Última actualización** | 27/12/2026 |
@@ -35,6 +35,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.6 | 27/12/2026 | Product Owner + AI Collaborator | Cierre técnico de la ampliación de la guía adulta: #309 aprobada e integrada, Pages #908 success y cinco archivos públicos verificados. Uso familiar/profesional pendiente. |
 | 1.6-rc | 27/12/2026 | Product Owner + AI Collaborator | Evolución adulta aprobada: orientación práctica, fichas individuales y recorridos de habilidades complementarias; guía existente, sin cambios del Motor ni permisos. Candidata a revisión. |
 | 1.5 | 02/11/2026 | Product Owner + AI Collaborator | Sincroniza el contrato general con escenario opcional de Misión para una sola Semilla; fuente de detalle en SPEC Misiones y SPEC multi-escenario. No cambia el contenido ni la compatibilidad histórica. |
 | 1.4 | 02/11/2026 | Product Owner + AI Collaborator | Incorpora Fase A multi-escenario como evolución aditiva del Motor: piloto único, selector, sesión e histórico compatibles y Misiones por semillaId. Prueba familiar pendiente. |
@@ -232,9 +233,11 @@ La presentación web debe mantenerse coherente con esa guía oficial y con el ca
 
 **Evolución aprobada por el Product Owner (27/12/2026):** ampliar esta guía existente, conservando el acceso adulto, en tres ámbitos: conocer el módulo (propósito, uso, acompañamiento, Misiones, límites), conocer cada Semilla (objetivo, situaciones, práctica, observación y transferencia) y Semillas que se complementan (mapa y ejemplos de recorridos). El lenguaje será adulto, riguroso, claro y proporcionado; lectura progresiva y apoyos visuales cuando representan relaciones. El contenido pedagógico propietario permanece en la guía oficial y la web lo presenta de forma equivalente.
 
-Los recorridos sugieren relaciones y secuencias cuando aportan valor, sin imponer prerrequisitos, obligación, diagnóstico o medición de dominio. Una Semilla puede participar en varias agrupaciones. Los enlaces abren las fichas explicativas existentes; el catálogo permite iniciar la práctica con sus contratos vigentes. No se modifica la clasificación del catálogo, el Motor, las Misiones, los permisos, las sesiones, ni se añaden datos o costes. Validación: navegación/foco y anclas, correspondencia de los 13 títulos, accesos adulto/alumno, cero escrituras educativas, responsive y revisión de contenido/visual. Estado: candidata para revisión del resultado por el PO; pendiente integración y uso real.
+Los recorridos sugieren relaciones y secuencias cuando aportan valor, sin imponer prerrequisitos, obligación, diagnóstico o medición de dominio. Una Semilla puede participar en varias agrupaciones. Los enlaces abren las fichas explicativas existentes; el catálogo permite iniciar la práctica con sus contratos vigentes. No se modifica la clasificación del catálogo, el Motor, las Misiones, los permisos, las sesiones, ni se añaden datos o costes. Validación: navegación/foco y anclas, correspondencia de los 13 títulos, accesos adulto/alumno, cero escrituras educativas, responsive y revisión de contenido/visual. Estado: ampliación aprobada, integrada y publicada para validación de uso familiar/profesional.
 
 **Validación técnica (27/12/2026):** `tests/guia-semillas-browser.cjs` y `tests/semilla-013-browser.cjs` superadas en Chromium con identidad, SDK y voz/medios controlados. La guía verifica 13 fichas y sugerencias de transferencia, cinco recorridos con referencias a todas las Semillas, títulos coincidentes con catálogo, acceso gestión/consulta, redirección de alumno, apertura/foco por teclado y enlace directo, abrir/cerrar todas, cero escrituras educativas y anchos 320/390/768/1024/1440 sin desbordamiento. Revisión visual real de accesos, recorrido y Misiones en 390/1440 con Outfit. Regresión 013: tres escenarios, 12 Semillas anteriores intactas, composición, voz, guardado e histórico en entorno simulado; permanece el aviso 404 decorativo preexistente de guacamaya, ajeno a la guía. No acredita uso con cuenta real ni validación pedagógica familiar/profesional.
+
+**Cierre técnico (27/12/2026):** [PR #309](https://github.com/jperdomo12/academia-gloria/pull/309) aprobada expresamente por el Product Owner e integrada en `main` (`f996b12971c315e7808fbd79728fc9e4d2123ee3`), con el árbol de archivos probado. [Pages #908](https://github.com/jperdomo12/academia-gloria/actions/runs/52100131750) completada con éxito para ese commit. Verificación pública HTTP 200: HTML, CSS y JS de guía, catálogo JSON y página principal del módulo; cinco hashes Git idénticos al producto revisado. Catálogo 1.13 y Motor sin cambios. No quedan integración ni publicación de producto pendientes; falta uso real con familias y profesionales antes de considerar estable la evolución.
 
 ---
 
@@ -699,7 +702,7 @@ No actualizarla por:
 | Campo | Valor |
 |---|---|
 | **Estado** | ✅ Activo |
-| **Versión activa** | 1.6-rc |
+| **Versión activa** | 1.6 |
 | **Capacidad base** | Implementada |
 | **Fuente funcional** | Esta SPEC |
 | **Diseño complementario** | `docs/product/DESIGN-MOTOR_SEMILLAS-v1.0.md` |

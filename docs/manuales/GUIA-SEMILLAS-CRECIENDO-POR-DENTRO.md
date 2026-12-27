@@ -4,8 +4,8 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/manuales/GUIA-SEMILLAS-CRECIENDO-POR-DENTRO.md` |
-| **Versión** | 1.8-rc |
-| **Estado** | Activo |
+| **Versión** | 1.8 |
+| **Estado** | Activo · Ampliación publicada para validación de uso |
 | **Fecha de origen** | 15/09/2026 |
 | **Última actualización** | 27/12/2026 |
 | **Propietario** | Creciendo por Dentro |
@@ -25,6 +25,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.8 | 27/12/2026 | Product Owner + AI Collaborator | Guía adulta ampliada publicada y verificada mediante #309/Pages #908; tres ámbitos, 13 fichas y cinco recorridos. Uso real pendiente. |
 | 1.8-rc | 27/12/2026 | Product Owner + AI Collaborator | Evolución aprobada de la guía adulta: tres accesos, orientación de Misiones, transferencia por Semilla y cinco recorridos flexibles. Candidata a revisión, sin cambios de Motor o permisos. |
 | 1.7 | 27/12/2026 | Product Owner + AI Collaborator | 013 incorporada y guía web verificada en Pages; trece Semillas activas, siete con escenarios. Pendiente prueba familiar. |
 | 1.7-rc | 25/12/2026 | Product Owner + AI Collaborator | Incorpora 013 según SPEC 1.2 y sincroniza la presentación web; candidata pendiente de aprobación/publicación y prueba familiar. |
@@ -675,8 +676,8 @@ Las cinco agrupaciones son ejemplos pedagógicos de uso. No representan progreso
 
 | Campo | Valor |
 |---|---|
-| **Estado** | Activo |
-| **Versión** | 1.8-rc |
+| **Estado** | Activo · Ampliación publicada para validación de uso |
+| **Versión** | 1.8 |
 | **Catálogo explicado** | 13 Semillas activas · 013 → 001; siete multi-escenario. 013 publicada para validación familiar; prueba familiar pendiente |
 | **Público principal** | Familias y profesionales que acompañan al alumno |
 | **Uso** | Comprender, acompañar, orientar práctica y transferencia; relaciones y secuencias flexibles |

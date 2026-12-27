@@ -4,7 +4,7 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/standards/STD-CRECIENDO_POR_DENTRO_SEMILLAS.md` |
-| **Versión** | 1.8-rc |
+| **Versión** | 1.8 |
 | **Estado** | Activo |
 | **Fecha de origen** | 15/09/2026 |
 | **Última actualización** | 27/12/2026 |
@@ -32,6 +32,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.8 | 27/12/2026 | Product Owner + AI Collaborator | Publicación de la ampliación adulta en #309; formaliza documentación de transferencia y relaciones complementarias. Sin cambios del Motor ni catálogo. |
 | 1.8-rc | 27/12/2026 | Product Owner + AI Collaborator | Amplía documentación adulta con transferencia y revisión de recorridos complementarios; sin cambios de Motor o catálogo. Candidata. |
 | 1.7 | 27/12/2026 | Product Owner + AI Collaborator | Formaliza el ajuste genérico de diálogo editorial y frase de transferencia publicado en #307. Sin cambio de contrato de sesión. |
 | 1.7-rc | 25/12/2026 | Product Owner + AI Collaborator | Candidata 013: documenta el modelo de diálogo editorial opcional y el título compartido de la frase de transferencia. No altera el recorrido ni el modelo de sesión. Pendiente aprobación de implementación. |
