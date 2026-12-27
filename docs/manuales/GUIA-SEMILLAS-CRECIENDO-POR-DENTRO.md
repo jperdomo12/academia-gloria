@@ -4,7 +4,7 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/manuales/GUIA-SEMILLAS-CRECIENDO-POR-DENTRO.md` |
-| **Versión** | 1.7 |
+| **Versión** | 1.8-rc |
 | **Estado** | Activo |
 | **Fecha de origen** | 15/09/2026 |
 | **Última actualización** | 27/12/2026 |
@@ -25,6 +25,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.8-rc | 27/12/2026 | Product Owner + AI Collaborator | Evolución aprobada de la guía adulta: tres accesos, orientación de Misiones, transferencia por Semilla y cinco recorridos flexibles. Candidata a revisión, sin cambios de Motor o permisos. |
 | 1.7 | 27/12/2026 | Product Owner + AI Collaborator | 013 incorporada y guía web verificada en Pages; trece Semillas activas, siete con escenarios. Pendiente prueba familiar. |
 | 1.7-rc | 25/12/2026 | Product Owner + AI Collaborator | Incorpora 013 según SPEC 1.2 y sincroniza la presentación web; candidata pendiente de aprobación/publicación y prueba familiar. |
 | 1.6 | 02/11/2026 | Product Owner + AI Collaborator | Guía y web publicadas con #238/Pages #847: cinco Semillas ampliadas más 003, doce Semillas totales. Uso familiar ampliado pendiente; ninguna obligación de completar todas ni estabilidad declarada. |
@@ -38,7 +39,7 @@
 
 ## 🧭 Resumen de contenido
 
-Propósito, acompañamiento y límites no clínicos; detalle de las trece Semillas del catálogo activo. Algunas Semillas ofrecen distintas situaciones para practicar una misma habilidad.
+Tres ámbitos: conocer el módulo (propósito, acompañamiento, Misiones, límites no clínicos), conocer las trece Semillas del catálogo activo y comprender sus relaciones mediante recorridos sugeridos. Algunas Semillas ofrecen distintas situaciones para practicar una misma habilidad.
 
 ---
 
@@ -108,7 +109,23 @@ La Academia no interpreta por sí sola las respuestas como diagnóstico, indicad
 
 ---
 
-## ✅ 5. Idea común detrás de todas las Semillas
+## 🧭 5. Orientación práctica y Misiones
+
+**Del ejercicio a la vida cotidiana**
+
+- Elegir una necesidad real y acercarse a una Semilla relacionada. Una práctica breve y significativa puede ser suficiente; no se establece una frecuencia obligatoria.
+- Antes: acordar qué se quiere practicar. Durante: dejar tiempo, dar espacio a palabras propias y no imponer respuestas. Después: conversar sobre qué podría probar en una situación real.
+- Profesionales: emplear la guía para coordinar apoyos y compartir observaciones concretas dentro de los permisos existentes. Si una situación requiere valoración clínica, corresponde a los profesionales adecuados.
+
+**Cómo asociar Semillas a Misiones**
+
+1. **Elegir con intención:** Partir de una necesidad concreta. En Gestión de Misiones, quien disponga de permiso de gestión selecciona «Misión de Mi Aventura» y el módulo «Creciendo por Dentro».
+2. **Elegir Semilla y situación:** Indicar la cantidad de Semillas y, si conviene, la Semilla concreta. Al asignar una sola Semilla con escenarios, se puede conservar «Cualquier situación · Gloria elige» o fijar una situación.
+3. **Acompañar y revisar:** Desde Mi Camino el alumno practica la Misión. Al completarla, revisar el trabajo con el mecanismo vigente. La evidencia muestra lo realizado; no mide dominio emocional ni certifica que la habilidad se transfiera a la vida real.
+
+La consulta de esta guía no concede acceso a Gestión de Misiones ni a datos del alumno. Se mantienen los permisos vigentes.
+
+## ✅ Idea común detrás de todas las Semillas
 
 Aunque cada Semilla trabaja una situación diferente, comparten una misma filosofía:
 
@@ -156,6 +173,9 @@ El Motor reúne las cuatro elecciones y separa «Mi frase para probar», que es 
 
 Si la persona no puede ayudar en ese momento, puede preguntar cuándo será posible o acudir a otro adulto de confianza. Si le preocupa recibir apoyo fuera del aula, puede preguntar qué hará allí, cuándo volverá o si pueden ayudarla en su sitio. Los adultos deben cuidar su pertenencia y ofrecer apoyos accesibles. Observar la práctica y la transferencia real por separado, sin medir la autonomía por dejar de pedir ayuda ni interpretar respuestas como diagnóstico.
 
+**Cuándo utilizarla y cómo acompañar**
+Cuando se atasque, invítale a nombrar qué parte comprende y qué apoyo necesita. En una tarea real, ensayad una petición breve y dejad que sea el alumno quien la formule.
+
 **Mensaje clave**
 > Puedo pedir ayuda y seguir siendo capaz.
 
@@ -182,6 +202,9 @@ El Motor habitual permite escribir o dictar palabras propias, escuchar la situac
 - Qué modelos le parecen naturales y cuáles adapta con sus palabras.
 - Si las situaciones breves y los ejemplos previos facilitan la comprensión.
 - Si puede preparar una frase sencilla sin buscar perfección ni sentirse obligada a usarla.
+
+**Cuándo utilizarla y cómo acompañar**
+Antes de una situación social, practicad una frase de entrada elegida por el alumno. Después, conversad sobre cómo se sintió, sin exigir que inicie una conversación cada vez.
 
 **Mensaje clave**
 > No necesito decir algo perfecto. Puedo empezar.
@@ -226,6 +249,9 @@ La experiencia diferencia entre “hacerlo por mí” y “ayudarme a aprender c
 - si comprende que después del apoyo puede recuperar la iniciativa;
 - qué frases le resultan naturales para conservar autonomía y aceptar acompañamiento.
 
+#### Cuándo utilizarla y cómo acompañar
+Cuando se atasque, invítale a nombrar qué parte comprende y qué apoyo necesita. En una tarea real, ensayad una petición breve y dejad que sea el alumno quien la formule.
+
 #### Mensaje clave
 > **Puedo aceptar apoyo y seguir siendo capaz.**
 
@@ -266,6 +292,9 @@ La idea es que la pausa sea un recurso para regularse y regresar, no una forma d
 - si puede avisar a otros de que necesita un momento tranquilo;
 - si concibe el regreso como parte natural de la pausa.
 
+#### Cuándo utilizarla y cómo acompañar
+Cuando note saturación, acordad una pausa breve que respete sus necesidades. La vuelta a una actividad puede decidirse cuando esté preparado.
+
 #### Mensaje clave
 > **Puedo darme un momento de calma y después volver.**
 
@@ -298,6 +327,9 @@ No obliga a mirar a los ojos. Puede bastar con levantar la mirada hacia donde se
 - cuál de los pequeños pasos le parece más realizable;
 - si comprende la diferencia entre una mirada ambigua y una conducta claramente inapropiada o amenazante.
 
+#### Cuándo utilizarla y cómo acompañar
+Antes de pasar por un lugar con personas desconocidas, explorad qué estrategia le daría tranquilidad. Permitid avanzar a su ritmo, sin forzar aproximaciones.
+
 #### Mensaje clave
 > **No tengo que adivinar lo que piensan. Puedo seguir con calma.**
 
@@ -328,6 +360,9 @@ Entre las alternativas aparecen seguir disfrutando un plan propio, buscar otra a
 - si puede aceptar que quizá no conoce la razón;
 - qué opción de autocuidado elegiría espontáneamente;
 - si identifica cuándo un episodio aislado empieza a parecer un patrón repetido que conviene conversar con un adulto.
+
+#### Cuándo utilizarla y cómo acompañar
+Si no participa en un plan, escuchad cómo lo ha vivido antes de interpretar lo que otros pudieron pensar. Buscad una alternativa que le permita cuidarse.
 
 #### Mensaje clave
 > **Que un plan no me incluya no cambia mi valor.**
@@ -370,6 +405,9 @@ La Semilla invita a:
 - si asocia “ser buena amiga” con tener que hacer siempre lo mismo;
 - si puede imaginar separación temporal y posterior reencuentro sin vivirlo como ruptura.
 
+#### Cuándo utilizarla y cómo acompañar
+Ante preferencias distintas, preguntad qué elegiría y por qué. Dad espacio a probar su propia manera, sin convertir la diferencia en una obligación.
+
 #### Mensaje clave
 > **Puedo pensar diferente, probar mi manera y seguir siendo una buena amiga.**
 
@@ -397,6 +435,9 @@ Parte de un logro reciente y guía al alumno a:
 - si reconoce recursos como paciencia, perseverancia, pedir ayuda o explicar lo que necesita;
 - si le resulta sencillo reconocer algo positivo propio;
 - qué habilidad decide trasladar a futuras situaciones.
+
+#### Cuándo utilizarla y cómo acompañar
+Después de una experiencia reciente, preguntad qué descubrió sobre sí mismo. Ayudad a encontrar ejemplos concretos sin imponer una interpretación.
 
 #### Mensaje clave
 > **Puedo aprender de lo que vivo y seguir creciendo.**
@@ -427,6 +468,9 @@ La Semilla normaliza logros pequeños: terminar algo difícil, atreverse a hacer
 - si necesita que un adulto le ayude a valorar avances pequeños;
 - qué estrategia atribuye a su propio progreso;
 - si puede reconocer cualidades propias sin sentir que está “presumiendo”.
+
+#### Cuándo utilizarla y cómo acompañar
+Al terminar una semana, recordad juntos un avance específico y qué hizo para lograrlo. Valorad el proceso, aunque todavía haya aspectos por practicar.
 
 #### Mensaje clave
 > **Puedo reconocer mis avances y aprender de ellos.**
@@ -467,6 +511,9 @@ Las soluciones posibles incluyen turnarse, jugar juntas, elegir al azar quién c
 - qué estilo utiliza para expresar desacuerdo;
 - si entiende un acuerdo como algo que intenta cuidar a ambas partes y no simplemente como “ganar”.
 
+#### Cuándo utilizarla y cómo acompañar
+Ante un desacuerdo cotidiano, dad tiempo para escuchar ambas propuestas y ensayar una solución que respete las necesidades de cada persona.
+
 #### Mensaje clave
 > **Puedo expresarme, escuchar y buscar acuerdos.**
 
@@ -503,6 +550,9 @@ Al terminar se puede repetir el mismo escenario o probar otra situación. El jar
 - si puede utilizar un lenguaje amable consigo misma;
 - si concibe mejorar como proceso o como necesidad de hacerlo perfecto.
 
+#### Cuándo utilizarla y cómo acompañar
+Cuando se compare o le cueste una tarea, recordad un avance real y una fortaleza que pueda utilizar. Proponed un siguiente paso alcanzable.
+
 #### Mensaje clave
 > **Mi esfuerzo y mis avances tienen valor.**
 
@@ -526,6 +576,9 @@ Primero se observan posibles señales corporales o impulsos —tensión, nudo en
 - si acepta sentir más de una emoción a la vez;
 - si relaciona una emoción con una necesidad concreta;
 - qué estrategias de regulación siente como propias: pausa, ayuda, respiración, ir más despacio o dividir la tarea.
+
+#### Cuándo utilizarla y cómo acompañar
+En un momento de frustración, ayudad a identificar señales, emociones y posibles necesidades. Aceptad que quizá todavía no pueda nombrarlas.
 
 #### Mensaje clave
 > **Puedo escuchar lo que siento.**
@@ -567,19 +620,65 @@ El alumno puede apoyarse en opciones o utilizar sus propias palabras.
 - si puede explicar qué espera que mejore;
 - cuánto apoyo necesita para organizar verbalmente una situación interpersonal.
 
+#### Cuándo utilizarla y cómo acompañar
+Antes de hablar de algo que le molesta, ayudad a separar hechos, emociones y peticiones. Dejad que elija sus palabras y ensayad cómo expresarlas con respeto.
+
 #### Mensaje clave
 > **Mi voz merece ser escuchada.**
 
 ---
+
+## 🤝 7. Semillas que se complementan
+
+Mapa de habilidades complementarias orientado a familias y profesionales. El orden es una posibilidad para orientar la práctica, no un requisito. Se puede empezar por cualquier Semilla, repetir, ajustar la secuencia o practicar solo la que resulte útil. Una Semilla puede aparecer en varios recorridos.
+
+### Autonomía para gestionar la ayuda
+Cuando aparece un bloqueo o cuesta aceptar apoyo.
+
+1. **003 · Yo sí puedo:** Reconocer capacidades y fortalezas.
+2. **013 · Sé pedir la ayuda que necesito:** Identificar la dificultad y formular una petición.
+3. **011 · Puedo aceptar apoyo y seguir siendo capaz:** Aceptar apoyo y volver a tomar la iniciativa.
+
+También puede complementar **012 · Puedo empezar una conversación**. La comunicación iniciada por el propio alumno puede facilitar también pedir ayuda.
+
+### Comunicación y convivencia
+Cuando cuesta iniciar una conversación, expresar necesidades o acordar una solución.
+
+1. **012 · Puedo empezar una conversación:** Encontrar una forma de iniciar el diálogo.
+2. **001 · Aprendo a decir lo que siento:** Expresar lo ocurrido y lo que necesita.
+3. **004 · Nos escuchamos y buscamos un acuerdo:** Escuchar y explorar un acuerdo.
+
+### Emociones, calma y bienestar
+Cuando aparece frustración, saturación o nervios ante una situación.
+
+1. **002 · Nombro lo que siento:** Reconocer qué siente y qué puede necesitar.
+2. **010 · Un momento para mí también está bien:** Darse permiso para una pausa.
+3. **009 · Puedo pasar con calma:** Elegir una manera de avanzar con calma, si corresponde.
+
+### Autonomía social y pertenencia
+Cuando el grupo elige algo distinto o un plan no incluye al alumno.
+
+1. **008 · Cuando un plan no me incluye:** Comprender cómo vive la situación y cuidarse.
+2. **007 · Puedo elegir diferente:** Reconocer y expresar su propia preferencia.
+3. **004 · Nos escuchamos y buscamos un acuerdo:** Buscar un acuerdo si existe un diálogo posible.
+
+### Confianza y aprendizaje personal
+Cuando conviene reconocer avances y comprender qué se está aprendiendo de uno mismo.
+
+1. **005 · Algo que conseguí esta semana:** Identificar un avance real.
+2. **006 · Lo que descubrí de mí:** Reconocer un descubrimiento personal.
+3. **003 · Yo sí puedo:** Valorar fortalezas y elegir un pequeño paso.
+
+Las cinco agrupaciones son ejemplos pedagógicos de uso. No representan progreso, nivel de dominio ni recomendaciones automáticas. Valora con el alumno y los profesionales qué práctica conviene en cada momento.
 
 ## ✅ DECISIÓN
 
 | Campo | Valor |
 |---|---|
 | **Estado** | Activo |
-| **Versión** | 1.7 |
+| **Versión** | 1.8-rc |
 | **Catálogo explicado** | 13 Semillas activas · 013 → 001; siete multi-escenario. 013 publicada para validación familiar; prueba familiar pendiente |
 | **Público principal** | Familias y profesionales que acompañan al alumno |
-| **Uso** | Comprender propósito, ejecución y aspectos observables de cada Semilla |
+| **Uso** | Comprender, acompañar, orientar práctica y transferencia; relaciones y secuencias flexibles |
 | **No es** | Evaluación psicológica, diagnóstico ni instrumento clínico |
 | **Fuente funcional** | `mi-universo/creciendo-por-dentro/semillas.json` |
