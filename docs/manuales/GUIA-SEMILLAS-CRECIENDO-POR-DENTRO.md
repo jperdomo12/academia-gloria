@@ -4,10 +4,10 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/manuales/GUIA-SEMILLAS-CRECIENDO-POR-DENTRO.md` |
-| **Versión** | 1.7-rc |
+| **Versión** | 1.7 |
 | **Estado** | Activo |
 | **Fecha de origen** | 15/09/2026 |
-| **Última actualización** | 25/12/2026 |
+| **Última actualización** | 27/12/2026 |
 | **Propietario** | Creciendo por Dentro |
 | **Responsables** | Product Owner + AI Collaborator |
 | **Ámbito** | Explicación comprensible de las Semillas activas para familias y profesionales que acompañan al alumno |
@@ -25,6 +25,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.7 | 27/12/2026 | Product Owner + AI Collaborator | 013 incorporada y guía web verificada en Pages; trece Semillas activas, siete con escenarios. Pendiente prueba familiar. |
 | 1.7-rc | 25/12/2026 | Product Owner + AI Collaborator | Incorpora 013 según SPEC 1.2 y sincroniza la presentación web; candidata pendiente de aprobación/publicación y prueba familiar. |
 | 1.6 | 02/11/2026 | Product Owner + AI Collaborator | Guía y web publicadas con #238/Pages #847: cinco Semillas ampliadas más 003, doce Semillas totales. Uso familiar ampliado pendiente; ninguna obligación de completar todas ni estabilidad declarada. |
 | 1.5 | 02/11/2026 | Product Owner + AI Collaborator | Incluye las situaciones aprobadas de 001/004/007/010/011, manteniendo 003 y el resto del catálogo; explicación transversal sin obligación ni máximo. Ampliación candidata, pendiente de publicación y prueba familiar. |
@@ -37,7 +38,7 @@
 
 ## 🧭 Resumen de contenido
 
-Propósito, acompañamiento y límites no clínicos; detalle de las trece Semillas del catálogo candidato. Algunas Semillas ofrecen distintas situaciones para practicar una misma habilidad.
+Propósito, acompañamiento y límites no clínicos; detalle de las trece Semillas del catálogo activo. Algunas Semillas ofrecen distintas situaciones para practicar una misma habilidad.
 
 ---
 
@@ -576,8 +577,8 @@ El alumno puede apoyarse en opciones o utilizar sus propias palabras.
 | Campo | Valor |
 |---|---|
 | **Estado** | Activo |
-| **Versión** | 1.7-rc |
-| **Catálogo explicado** | 13 Semillas · 013 → 001 en candidata; siete multi-escenario (seis ya publicadas, 013 pendiente de aprobación/publicación). Prueba familiar pendiente |
+| **Versión** | 1.7 |
+| **Catálogo explicado** | 13 Semillas activas · 013 → 001; siete multi-escenario. 013 publicada para validación familiar; prueba familiar pendiente |
 | **Público principal** | Familias y profesionales que acompañan al alumno |
 | **Uso** | Comprender propósito, ejecución y aspectos observables de cada Semilla |
 | **No es** | Evaluación psicológica, diagnóstico ni instrumento clínico |
