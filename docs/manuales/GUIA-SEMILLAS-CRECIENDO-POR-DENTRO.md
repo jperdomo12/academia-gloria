@@ -4,8 +4,8 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/manuales/GUIA-SEMILLAS-CRECIENDO-POR-DENTRO.md` |
-| **Versión** | 1.9-rc |
-| **Estado** | Activo · Ampliación publicada; acceso alumno en candidata |
+| **Versión** | 1.9 |
+| **Estado** | Activo · Publicada para validación de uso por alumnos, familias y profesionales |
 | **Fecha de origen** | 15/09/2026 |
 | **Última actualización** | 27/12/2026 |
 | **Propietario** | Creciendo por Dentro |
@@ -25,6 +25,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.9 | 27/12/2026 | Product Owner + AI Collaborator | Guía del módulo publicada también para alumnos, mediante #311 y Pages #910 verificada. Uso real pendiente. |
 | 1.9-rc | 27/12/2026 | Product Owner + AI Collaborator | Acceso voluntario también a alumnos y nuevo nombre del módulo; conserva contenido y permisos. Candidata. |
 | 1.8 | 27/12/2026 | Product Owner + AI Collaborator | Guía adulta ampliada publicada y verificada mediante #309/Pages #908; tres ámbitos, 13 fichas y cinco recorridos. Uso real pendiente. |
 | 1.8-rc | 27/12/2026 | Product Owner + AI Collaborator | Evolución aprobada de la guía adulta: tres accesos, orientación de Misiones, transferencia por Semilla y cinco recorridos flexibles. Candidata a revisión, sin cambios de Motor o permisos. |
@@ -678,7 +679,7 @@ Las cinco agrupaciones son ejemplos pedagógicos de uso. No representan progreso
 | Campo | Valor |
 |---|---|
 | **Estado** | Activo · Ampliación publicada para validación de uso |
-| **Versión** | 1.9-rc |
+| **Versión** | 1.9 |
 | **Catálogo explicado** | 13 Semillas activas · 013 → 001; siete multi-escenario. 013 publicada para validación familiar; prueba familiar pendiente |
 | **Público** | Alumnos, familias y profesionales que acompañan al alumno |
 | **Uso** | Comprender, acompañar, orientar práctica y transferencia; relaciones y secuencias flexibles |
