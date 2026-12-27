@@ -5,7 +5,7 @@
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-CRECIENDO_POR_DENTRO.md` |
 | **Código** | SPEC-CRECIENDO_POR_DENTRO |
-| **Versión** | 1.6 |
+| **Versión** | 1.7-rc |
 | **Estado** | Activo |
 | **Fecha de origen** | Agosto 2026 |
 | **Última actualización** | 27/12/2026 |
@@ -35,6 +35,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.7-rc | 27/12/2026 | Product Owner + AI Collaborator | PO aprueba acceso voluntario a la guía también para alumnos y nuevo nombre «Guía del módulo Creciendo por Dentro». Candidata; conserva autenticación, permisos y contenido común. |
 | 1.6 | 27/12/2026 | Product Owner + AI Collaborator | Cierre técnico de la ampliación de la guía adulta: #309 aprobada e integrada, Pages #908 success y cinco archivos públicos verificados. Uso familiar/profesional pendiente. |
 | 1.6-rc | 27/12/2026 | Product Owner + AI Collaborator | Evolución adulta aprobada: orientación práctica, fichas individuales y recorridos de habilidades complementarias; guía existente, sin cambios del Motor ni permisos. Candidata a revisión. |
 | 1.5 | 02/11/2026 | Product Owner + AI Collaborator | Sincroniza el contrato general con escenario opcional de Misión para una sola Semilla; fuente de detalle en SPEC Misiones y SPEC multi-escenario. No cambia el contenido ni la compatibilidad histórica. |
@@ -89,8 +90,8 @@ La capacidad actual dispone de:
 - Persona Activa;
 - navegación compartida y retorno contextual;
 - cierre positivo y celebración;
-- guía de Semillas para familias y profesionales;
-- acceso a esa guía desde el propio módulo únicamente para USER adultos autorizados.
+- guía del módulo para alumnos, familias y profesionales;
+- acceso voluntario a esa guía desde el propio módulo para USER autenticados con contexto válido, incluidos alumnos.
 
 La existencia de ideas históricas como un Jardín Personal completo o informes longitudinales **no significa que estén implementadas**.
 
@@ -188,9 +189,9 @@ Un adulto relacionado puede consultar el trabajo únicamente conforme a su Relac
 
 La UI no sustituye Firestore Rules.
 
-### 5.1 Guía para familias y profesionales
+### 5.1 Guía del módulo Creciendo por Dentro
 
-Creciendo por Dentro dispone de una guía explicativa orientada a adultos:
+Creciendo por Dentro dispone de una única guía explicativa consultable por alumnos, familias y profesionales:
 
 ```text
 mi-universo/creciendo-por-dentro/guia-familias-profesionales.html
@@ -207,21 +208,17 @@ Su propósito es explicar, en lenguaje comprensible:
 - qué puede ser útil observar;
 - y cuál es su mensaje clave.
 
-La guía **no forma parte de la experiencia infantil de Gloria** y no debe convertirse en una capa de evaluación sobre sus respuestas.
+La guía es una consulta voluntaria, independiente de la práctica de Semillas y sin evaluación de respuestas. Conserva el lenguaje riguroso orientado a familias y profesionales, ahora accesible también a los alumnos para favorecer su autonomía.
 
-La visibilidad se decide por el **Rol del USER autenticado**, no por la Persona Activa. Esto permite que un padre/profesional autorizado consulte la guía incluso cuando la Persona Activa sea Gloria.
+Regla vigente aprobada por el PO (27/12/2026):
 
-Regla vigente:
+- USER autenticado, activo y con contexto válido (incluido rol alumno): puede ver el acceso «Guía del módulo Creciendo por Dentro» y consultar la misma guía directamente.
+- Sin autenticación: retorna al login. USER inactivo o con contexto no válido: no se muestra la guía.
+- La Persona Activa no determina el acceso a este contenido común. Se conservan las comprobaciones del modelo vigente; la guía no concede acceso a gestión de Misiones, sesiones, respuestas ni datos personales.
 
-```text
-USER con rol alumno
-→ no ve el acceso y no entra en la guía
+Se conserva la URL existente para enlaces y navegación; no hay una segunda guía ni una práctica obligatoria.
 
-USER adulto autorizado
-→ puede acceder a la guía
-```
-
-Si un USER con rol `alumno` intenta abrir la URL directamente, la aplicación retorna al módulo.
+**Validación de la candidata de acceso (27/12/2026):** `tests/guia-semillas-browser.cjs` y `tests/semilla-013-browser.cjs` superadas en Chromium real con identidades/SDK/medios controlados: entrada desde catálogo por gestión, consulta y alumno, URL directa y anclas de fichas, 13 fichas y cinco recorridos, retorno de usuario inactivo y anónimo, cero escrituras educativas; cinco anchos (320/390/768/1024/1440), teclado/foco y revisión visual del título y acceso en móvil/escritorio. Regresión de 013 completa; aviso decorativo 404 preexistente. Pendiente aprobación del resultado, publicación y validación de uso con cuentas reales.
 
 La fuente documental de acompañamiento es:
 
@@ -522,7 +519,7 @@ Principios:
 
 La implementación actual permite que usuarios autorizados por el modelo de Persona Activa consulten sesiones conforme a las reglas vigentes. Cualquier ampliación de acceso requiere decisión explícita de producto y seguridad.
 
-La guía para familias/profesionales explica el propósito y funcionamiento de las Semillas; **no concede por sí misma acceso adicional a sesiones, respuestas o datos personales**.
+La guía del módulo explica el propósito y funcionamiento de las Semillas; **no concede por sí misma acceso adicional a sesiones, respuestas o datos personales**.
 
 ---
 
@@ -542,7 +539,7 @@ La experiencia debe:
 - respetar `prefers-reduced-motion` cuando exista animación relevante;
 - funcionar en escritorio, tablet y móvil.
 
-La guía para familias/profesionales debe permanecer visualmente separada del flujo infantil y utilizar la navegación global estándar de Academia.
+La guía del módulo permanece como consulta voluntaria separada del flujo de práctica y utilizar la navegación global estándar de Academia.
 
 La identidad visual se rige además por los documentos de identidad vigentes.
 
@@ -604,8 +601,8 @@ Al revisar cambios de este módulo comprobar, según alcance:
 - historial;
 - Persona Activa;
 - navegación/retorno;
-- acceso adulto a la guía;
-- ocultación/redirección de la guía para rol `alumno`;
+- acceso a la guía desde el módulo y URL directa para USER activos con contexto válido, incluidos alumnos;
+- redirección de usuarios sin autenticación o contexto válido;
 - coherencia entre catálogo, guía oficial y presentación web cuando se incorpora una nueva Semilla;
 - responsive;
 - errores comprensibles;
@@ -680,7 +677,7 @@ El roadmap detallado pertenece a `docs/project/ROADMAP.md`.
 14. El Jardín Personal completo sigue siendo evolución futura.
 15. La familia/profesionales pueden acompañar únicamente dentro de permisos y responsabilidades autorizados.
 16. El producto se valida con uso real sin convertir observaciones de una Persona en reglas universales automáticas.
-17. La guía de Semillas para familias/profesionales es una capacidad adulta separada de la experiencia infantil; su visibilidad depende del Rol del USER autenticado y debe mantenerse sincronizada con la guía documental oficial y el catálogo activo.
+17. La guía del módulo es una consulta voluntaria para USER activos con contexto válido, incluidos alumnos, separada del flujo de práctica; no amplía permisos de gestión ni datos y debe mantenerse sincronizada con la guía documental oficial y el catálogo activo.
 
 ---
 
@@ -702,7 +699,7 @@ No actualizarla por:
 | Campo | Valor |
 |---|---|
 | **Estado** | ✅ Activo |
-| **Versión activa** | 1.6 |
+| **Versión activa** | 1.7-rc |
 | **Capacidad base** | Implementada |
 | **Fuente funcional** | Esta SPEC |
 | **Diseño complementario** | `docs/product/DESIGN-MOTOR_SEMILLAS-v1.0.md` |

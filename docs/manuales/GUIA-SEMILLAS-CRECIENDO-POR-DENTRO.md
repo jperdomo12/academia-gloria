@@ -1,16 +1,16 @@
-# 🌱 Guía de Semillas · Creciendo por Dentro
-## Para familias y profesionales
+# 🌱 Guía del módulo Creciendo por Dentro
+## Para alumnos, familias y profesionales
 
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/manuales/GUIA-SEMILLAS-CRECIENDO-POR-DENTRO.md` |
-| **Versión** | 1.8 |
-| **Estado** | Activo · Ampliación publicada para validación de uso |
+| **Versión** | 1.9-rc |
+| **Estado** | Activo · Ampliación publicada; acceso alumno en candidata |
 | **Fecha de origen** | 15/09/2026 |
 | **Última actualización** | 27/12/2026 |
 | **Propietario** | Creciendo por Dentro |
 | **Responsables** | Product Owner + AI Collaborator |
-| **Ámbito** | Explicación comprensible de las Semillas activas para familias y profesionales que acompañan al alumno |
+| **Ámbito** | Explicación de las Semillas activas para alumnos, familias y profesionales |
 
 ## 🔗 Documentos relacionados
 
@@ -25,6 +25,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.9-rc | 27/12/2026 | Product Owner + AI Collaborator | Acceso voluntario también a alumnos y nuevo nombre del módulo; conserva contenido y permisos. Candidata. |
 | 1.8 | 27/12/2026 | Product Owner + AI Collaborator | Guía adulta ampliada publicada y verificada mediante #309/Pages #908; tres ámbitos, 13 fichas y cinco recorridos. Uso real pendiente. |
 | 1.8-rc | 27/12/2026 | Product Owner + AI Collaborator | Evolución aprobada de la guía adulta: tres accesos, orientación de Misiones, transferencia por Semilla y cinco recorridos flexibles. Candidata a revisión, sin cambios de Motor o permisos. |
 | 1.7 | 27/12/2026 | Product Owner + AI Collaborator | 013 incorporada y guía web verificada en Pages; trece Semillas activas, siete con escenarios. Pendiente prueba familiar. |
@@ -50,7 +51,7 @@ Tres ámbitos: conocer el módulo (propósito, acompañamiento, Misiones, límit
 
 Las Semillas no buscan decirle al alumno exactamente qué debe sentir ni imponer una única respuesta correcta. Tampoco son pruebas psicológicas, diagnósticos ni instrumentos clínicos. Su función es **practicar habilidades concretas en un entorno seguro, comprensible y conversable**.
 
-Esta guía está pensada para que familias y profesionales puedan entender mejor:
+Esta guía se puede consultar por iniciativa propia o con la ayuda de la familia y de los profesionales que acompañan al alumno. Está pensada para comprender mejor:
 
 - qué necesidad trabaja cada Semilla;
 - qué habilidad intenta fortalecer;
@@ -677,9 +678,9 @@ Las cinco agrupaciones son ejemplos pedagógicos de uso. No representan progreso
 | Campo | Valor |
 |---|---|
 | **Estado** | Activo · Ampliación publicada para validación de uso |
-| **Versión** | 1.8 |
+| **Versión** | 1.9-rc |
 | **Catálogo explicado** | 13 Semillas activas · 013 → 001; siete multi-escenario. 013 publicada para validación familiar; prueba familiar pendiente |
-| **Público principal** | Familias y profesionales que acompañan al alumno |
+| **Público** | Alumnos, familias y profesionales que acompañan al alumno |
 | **Uso** | Comprender, acompañar, orientar práctica y transferencia; relaciones y secuencias flexibles |
 | **No es** | Evaluación psicológica, diagnóstico ni instrumento clínico |
 | **Fuente funcional** | `mi-universo/creciendo-por-dentro/semillas.json` |

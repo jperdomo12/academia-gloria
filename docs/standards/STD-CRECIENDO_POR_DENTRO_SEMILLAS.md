@@ -4,7 +4,7 @@
 | Campo | Valor |
 |---|---|
 | **Ruta oficial** | `docs/standards/STD-CRECIENDO_POR_DENTRO_SEMILLAS.md` |
-| **Versión** | 1.8 |
+| **Versión** | 1.9-rc |
 | **Estado** | Activo |
 | **Fecha de origen** | 15/09/2026 |
 | **Última actualización** | 27/12/2026 |
@@ -25,13 +25,14 @@
 | `docs/project/PRODUCT_DEVELOPMENT_WORKFLOW.md` | **Gobierna:** construcción, validación y cierre de cambios del producto. |
 | `mi-universo/creciendo-por-dentro/semillas.json` | **Implementa:** catálogo vigente de Semillas y contenido data-driven. |
 | `mi-universo/creciendo-por-dentro/creciendo-por-dentro.js` | **Implementa:** Motor compartido de la experiencia. |
-| `mi-universo/creciendo-por-dentro/guia-familias-profesionales.html` | **Presenta:** guía web para usuarios adultos autorizados. |
+| `mi-universo/creciendo-por-dentro/guia-familias-profesionales.html` | **Presenta:** guía web para alumnos, familias y profesionales autenticados con contexto válido. |
 | `assets/imagenes/creciendo-por-dentro/semillas/` | **Implementa:** ilustraciones activas de las Semillas. |
 
 ## 🕘 Historial de versiones
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.9-rc | 27/12/2026 | Product Owner + AI Collaborator | La guía única del módulo se abre a alumnos autenticados y conserva acceso adulto, contenido, orientación y permisos vigentes. Candidata. |
 | 1.8 | 27/12/2026 | Product Owner + AI Collaborator | Publicación de la ampliación adulta en #309; formaliza documentación de transferencia y relaciones complementarias. Sin cambios del Motor ni catálogo. |
 | 1.8-rc | 27/12/2026 | Product Owner + AI Collaborator | Amplía documentación adulta con transferencia y revisión de recorridos complementarios; sin cambios de Motor o catálogo. Candidata. |
 | 1.7 | 27/12/2026 | Product Owner + AI Collaborator | Formaliza el ajuste genérico de diálogo editorial y frase de transferencia publicado en #307. Sin cambio de contrato de sesión. |
@@ -445,7 +446,7 @@ Esta guía es la fuente documental de acompañamiento. Las presentaciones deriva
 
 La guía no convierte respuestas del alumno en evaluación clínica ni diagnóstico.
 
-La evolución adulta organiza la consulta en orientación del módulo y Misiones, fichas individuales y recorridos de habilidades complementarias. Al añadir o modificar una Semilla, revisar si aporta valor a un recorrido existente o si una relación debe ajustarse; documentar solo relaciones pedagógicamente justificadas. Los recorridos no implican obligación, prerrequisitos, clasificación del catálogo, progreso ni inferencias. Priorizar lenguaje adulto, claro, lectura progresiva y extensión suficiente para orientar la práctica.
+La guía del módulo, de consulta voluntaria para alumnos, familias y profesionales, organiza la consulta en orientación del módulo y Misiones, fichas individuales y recorridos de habilidades complementarias. Al añadir o modificar una Semilla, revisar si aporta valor a un recorrido existente o si una relación debe ajustarse; documentar solo relaciones pedagógicamente justificadas. Los recorridos no implican obligación, prerrequisitos, clasificación del catálogo, progreso ni inferencias. Priorizar lenguaje adulto, claro, lectura progresiva y extensión suficiente para orientar la práctica.
 
 ---
 
@@ -468,7 +469,7 @@ Una nueva Semilla se considera técnicamente lista cuando:
 - otras personas no se representan como antagonistas sin fundamento;
 - `semillas.json` sigue siendo válido;
 - la guía oficial para familias/profesionales incluye la nueva Semilla;
-- la presentación web para adultos está sincronizada cuando aplica;
+- la presentación web del módulo está sincronizada cuando aplica;
 - el Motor existente sigue funcionando;
 - la imagen carga desde la ruta oficial;
 - el catálogo se ve equilibrado;

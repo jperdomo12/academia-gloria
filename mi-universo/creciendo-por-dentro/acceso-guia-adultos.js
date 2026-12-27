@@ -2,7 +2,7 @@ import { auth } from "../../compartido/firebase/firebase-config.js";
 import { ContextoUsuario } from "../../compartido/js/contexto-usuario.js";
 
 async function configurarAccesoGuia() {
-  const enlace = document.getElementById("adultGuideLink");
+  const enlace = document.getElementById("moduleGuideLink");
   if (!enlace) return;
 
   await auth.authStateReady();
@@ -10,12 +10,13 @@ async function configurarAccesoGuia() {
 
   try {
     const contexto = await ContextoUsuario.inicializar();
-    const esAlumno = Array.isArray(contexto?.roles)
-      && contexto.roles.some(rol => String(rol?.roleId || "").trim().toLowerCase() === "alumno");
-
-    enlace.classList.toggle("hidden", esAlumno);
+    // La guía es información común: no depende del Rol ni de Persona Activa.
+    // Se conserva la validación del USER y de su contexto.
+    const accesoValido = contexto?.usuario?.activo === true
+      && Array.isArray(contexto.roles) && contexto.roles.length > 0;
+    enlace.classList.toggle("hidden", !accesoValido);
   } catch (error) {
-    console.warn("[CreciendoPorDentro] No se pudo resolver acceso a la guía para adultos.", error);
+    console.warn("[CreciendoPorDentro] No se pudo resolver acceso a la guía del módulo.", error);
     enlace.classList.add("hidden");
   }
 }

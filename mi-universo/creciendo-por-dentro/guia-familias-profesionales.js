@@ -4,12 +4,6 @@ import { ContextoUsuario } from "../../compartido/js/contexto-usuario.js";
 const main = document.getElementById("guideMain");
 const toggleAll = document.getElementById("toggleAllSeeds");
 
-function esRolAlumno(contexto) {
-  return Array.isArray(contexto?.roles)
-    ? contexto.roles.some(rol => String(rol?.roleId || "").trim().toLowerCase() === "alumno")
-    : true;
-}
-
 async function initializeGuide() {
   await auth.authStateReady();
 
@@ -20,7 +14,7 @@ async function initializeGuide() {
 
   const contexto = await ContextoUsuario.inicializar();
 
-  if (esRolAlumno(contexto)) {
+  if (contexto?.usuario?.activo !== true || !Array.isArray(contexto.roles) || !contexto.roles.length) {
     window.location.replace("./index.html");
     return;
   }
