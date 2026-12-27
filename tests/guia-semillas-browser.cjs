@@ -1,4 +1,4 @@
-/* Guía de adultos: navegador real y SDK/identidades controlados. */
+/* Guía del módulo: navegador real y SDK/identidades controlados. */
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const { chromium }=require("playwright");
@@ -17,6 +17,7 @@ const widths=[320,390,768,1024,1440];
   }
   await p.goto(base+path);
   await p.locator("#guideMain").waitFor();
+  assert.equal(await p.locator("h1").textContent(),"Guía del módulo Creciendo por Dentro");
   const before=await p.evaluate(()=>localStorage.qaDB);
   const titles=await p.locator(".guide-seed__title").allTextContents();
   assert.deepEqual(titles.slice().sort(),catalog.semillas.filter(s=>s.activo).map(s=>s.titulo).sort());
@@ -34,6 +35,7 @@ const widths=[320,390,768,1024,1440];
    await p.evaluate(()=>document.fonts.ready);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"overflow "+width);
    if(process.env.QA_IMAGES&&[390,1440].includes(width)){
+    await p.locator(".guide-hero").screenshot({path:process.env.QA_IMAGES+"/hero-"+width+".png"});
     await p.locator(".guide-nav").screenshot({path:process.env.QA_IMAGES+"/nav-"+width+".png"});
     await p.locator(".guide-route").first().screenshot({path:process.env.QA_IMAGES+"/ruta-"+width+".png"});
     await p.locator(".guide-subsection").last().screenshot({path:process.env.QA_IMAGES+"/misiones-"+width+".png"});
@@ -58,12 +60,47 @@ const widths=[320,390,768,1024,1440];
   assert.equal(await p.evaluate(()=>localStorage.qaDB),before);
   assert.equal(await p.evaluate(()=>window.qaWrites||0),0);
   assert.deepEqual(errors,[]);
-  const pro=await crearEntorno(b,"consulta");
-  await pro.p.goto(base+path);await pro.p.locator("#guideMain").waitFor();
-  assert.equal(await pro.p.evaluate(()=>window.qaWrites||0),0);
-  const kid=await crearEntorno(b,"alumno");
-  await kid.p.goto(base+path);await kid.p.waitForURL("**/creciendo-por-dentro/index.html");
-  assert.equal(await kid.p.locator("#guideMain").count(),0);
-  console.log("Guía: 13 fichas, 5 recorridos, 13 referencias válidas, 5 anchos, teclado, acceso adulto y alumno, cero escrituras.");
+  for(const role of ["gestion","consulta","alumno"]){
+   const {p:actor,errors:errs}=await crearEntorno(b,role);
+   await actor.goto(base+"/mi-universo/creciendo-por-dentro/");
+   const entry=actor.locator("#moduleGuideLink");
+   await entry.waitFor();
+   assert.equal(await entry.textContent(),"🌿 Guía del módulo Creciendo por Dentro");
+   if(role==="alumno"){
+    await actor.setViewportSize({width:320,height:900});
+    assert.ok(await actor.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if(process.env.QA_IMAGES)await actor.locator(".hero").screenshot({path:process.env.QA_IMAGES+"/catalogo-alumno-320.png"});
+   }
+   const dbBefore=await actor.evaluate(()=>localStorage.qaDB);
+   await entry.click();
+   await actor.locator("#guideMain").waitFor();
+   assert.equal(await actor.locator(".guide-seed").count(),13);
+   assert.equal(await actor.locator(".guide-route").count(),5);
+   assert.equal(await actor.locator("a[href*='mis-tareas']").count(),0);
+   assert.equal(await actor.evaluate(()=>localStorage.qaDB),dbBefore);
+   assert.equal(await actor.evaluate(()=>window.qaWrites||0),0);
+   assert.deepEqual(errs,[]);
+   if(role==="alumno"){
+    await actor.goto(base+path+"#semilla-013");
+    await actor.locator("#guideMain").waitFor();
+    assert.ok(await actor.locator("#semilla-013").evaluate(x=>x.open));
+    assert.equal(await actor.evaluate(()=>window.qaWrites||0),0);
+   }
+  }
+  const inactive=await crearEntorno(b,"alumno");
+  await inactive.p.goto(base+path);
+  await inactive.p.locator("#guideMain").waitFor();
+  await inactive.p.evaluate(()=>{const rows=JSON.parse(localStorage.qaDB);rows["usuarios/alumno"].activo=false;localStorage.qaDB=JSON.stringify(rows);});
+  await inactive.p.goto(base+path);
+  await inactive.p.waitForURL("**/creciendo-por-dentro/index.html");
+  assert.equal(await inactive.p.locator("#guideMain").count(),0);
+  assert.ok(await inactive.p.locator("#moduleGuideLink").isHidden());
+  const anonymous=await crearEntorno(b,"alumno");
+  await anonymous.p.route("**/compartido/firebase/firebase-config.js",r=>r.fulfill({body:"export const db={};export const auth={authStateReady:async()=>{},currentUser:null};",contentType:"text/javascript"}));
+  await anonymous.p.route("**/academia-gloria/login.html",r=>r.fulfill({body:"Login",contentType:"text/html"}));
+  await anonymous.p.goto(base+path);
+  await anonymous.p.waitForURL("**/academia-gloria/login.html");
+  assert.equal(await anonymous.p.locator("#guideMain").count(),0);
+  console.log("Guía: 13 fichas, 5 recorridos, 13 referencias, 5 anchos, teclado, acceso gestión/consulta/alumno desde el módulo y URL directa, usuario inactivo y anónimo rechazados, cero escrituras.");
  }finally{await b.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});
