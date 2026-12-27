@@ -62,7 +62,7 @@
           y practicar nuevas formas de afrontar situaciones cotidianas.
         </p>
         <div class="actions">
-          <button id="startRecommended" class="btn btn--primary" type="button">🌱 Empezar una Semilla</button>
+          <button id="startRecommended" class="btn btn--primary" type="button" aria-controls="catalogPanel" disabled>🌱 Elegir una Semilla</button>
           <button id="showHistory" class="btn btn--light" type="button">📚 Ver mi jardín</button>
           <a id="moduleGuideLink" class="btn btn--light hidden" href="./guia-familias-profesionales.html">🌿 Guía del módulo Creciendo por Dentro</a>
         </div>
@@ -93,9 +93,9 @@
       </div>
     </section>
 
-    <section id="catalogPanel" class="card panel catalog">
+    <section id="catalogPanel" class="card panel catalog" aria-labelledby="catalogTitle">
       <div class="eyebrow">Elige una experiencia</div>
-      <h2>Mis Semillas</h2>
+      <h2 id="catalogTitle" tabindex="-1">Mis Semillas</h2>
       <div id="filters" class="filters"></div>
       <div id="seedCatalog" class="grid"></div>
       <p id="catalogEmpty" class="status hidden">No hay Semillas disponibles con estos filtros.</p>
@@ -153,7 +153,7 @@
   </script>
 
   <script type="module" src="./detector-mision-activa.js"></script>
-  <script type="module" src="./creciendo-por-dentro.js?v=20261225-semilla013"></script>
+  <script type="module" src="./creciendo-por-dentro.js?v=20261227-elegir-semilla"></script>
   <script type="module" src="./acceso-guia-adultos.js?v=20261227-guia-modulo"></script>
 <script src="../../compartido/js/navegacion.js"></script>
   <script type="module" src="../../compartido/componentes/navegacion-global.js"></script>

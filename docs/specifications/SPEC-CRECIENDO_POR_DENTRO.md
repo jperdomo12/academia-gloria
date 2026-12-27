@@ -5,7 +5,7 @@
 |---|---|
 | **Ruta oficial** | `docs/specifications/SPEC-CRECIENDO_POR_DENTRO.md` |
 | **Código** | SPEC-CRECIENDO_POR_DENTRO |
-| **Versión** | 1.7 |
+| **Versión** | 1.8-rc |
 | **Estado** | Activo |
 | **Fecha de origen** | Agosto 2026 |
 | **Última actualización** | 27/12/2026 |
@@ -35,6 +35,7 @@
 
 | Versión | Fecha | Responsables | Cambios |
 |---|---:|---|---|
+| 1.8-rc | 27/12/2026 | Product Owner + AI Collaborator | PO aprueba «Elegir una Semilla»: navegación explícita al catálogo existente, con elección por tarjeta y conservación del contexto de Misión. Candidata validada en navegador local; integración pendiente. |
 | 1.7 | 27/12/2026 | Product Owner + AI Collaborator | Cierre técnico de acceso alumno y nuevo nombre: #311 aprobada e integrada, Pages #910 exitosa y seis archivos públicos verificados. Consulta voluntaria; sin ampliación de permisos. |
 | 1.7-rc | 27/12/2026 | Product Owner + AI Collaborator | PO aprueba acceso voluntario a la guía también para alumnos y nuevo nombre «Guía del módulo Creciendo por Dentro». Candidata; conserva autenticación, permisos y contenido común. |
 | 1.6 | 27/12/2026 | Product Owner + AI Collaborator | Cierre técnico de la ampliación de la guía adulta: #309 aprobada e integrada, Pages #908 success y cinco archivos públicos verificados. Uso familiar/profesional pendiente. |
@@ -255,6 +256,8 @@ El Motor no debe mantener una segunda copia integral del catálogo dentro del HT
 
 Sin Misión activa, el alumno puede explorar las Semillas disponibles y filtrar por familia.
 
+La acción principal «🌱 Elegir una Semilla» abre o enfoca el catálogo existente «Mis Semillas», restablece el filtro a Todas y permite elegir expresamente una tarjeta. No inicia una Semilla recomendada ni la primera del catálogo automáticamente. Se traslada el foco al título del catálogo y se respeta la preferencia de movimiento reducido. La acción queda deshabilitada hasta resolver el contexto inicial.
+
 La tarjeta puede indicar, según historial:
 
 - ✨ Nueva;
@@ -269,7 +272,9 @@ Una Misión válida puede restringir el catálogo mediante filtros como:
 criterioCumplimiento.filtros.semillasIds
 ```
 
-El módulo no debe mostrar temporalmente Semillas ajenas a la Misión mientras resuelve ese contexto.
+El módulo no debe mostrar temporalmente Semillas ajenas a la Misión mientras resuelve ese contexto. «Elegir una Semilla» conserva el filtro de Semillas permitidas. Se mantiene la entrada directa cuando la Misión asigna una única Semilla y el escenario fijado, si existe. Elegir o volver al catálogo no registra sesiones ni evidencias.
+
+**Validación de la candidata (27/12/2026):** `tests/semillas-catalogo-browser.cjs` y `tests/misiones-semillas-escenarios-browser.cjs` superadas en Chromium local con identidad/SDK controlados. Catálogo, filtros, teclado/foco, regreso desde Jardín/experiencia, Misiones, evidencias e histórico; cinco anchos (320/390/768/1024/1440), revisión visual a 390/1440. La copia local no contiene una ilustración de guacamaya utilizada por otras vistas de Misiones (404 preexistente en el entorno); no se modifica ese recurso. Prueba familiar y verificación pública pendientes.
 
 La Misión debe corresponder a:
 
@@ -702,7 +707,7 @@ No actualizarla por:
 | Campo | Valor |
 |---|---|
 | **Estado** | ✅ Activo |
-| **Versión activa** | 1.7 |
+| **Versión activa** | 1.8-rc |
 | **Capacidad base** | Implementada |
 | **Fuente funcional** | Esta SPEC |
 | **Diseño complementario** | `docs/product/DESIGN-MOTOR_SEMILLAS-v1.0.md` |
