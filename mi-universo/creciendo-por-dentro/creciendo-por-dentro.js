@@ -99,12 +99,12 @@ function formatDuration(seconds = 0) {
   return `${String(Math.floor(value / 60)).padStart(2,"0")}:${String(value % 60).padStart(2,"0")}`;
 }
 
-function showPanel(id) {
+function showPanel(id, { scrollToTop = true } = {}) {
   if (id !== "experiencePanel") { generacionExperiencia++; detenerActividad(); }
   ["catalogPanel","experiencePanel","historyPanel"].forEach(panelId => {
     $(panelId).classList.toggle("hidden", panelId !== id);
   });
-  window.scrollTo({ top:0, behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if (scrollToTop) window.scrollTo({ top:0, behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 function speak(text) {
@@ -1276,6 +1276,7 @@ async function initialize() {
 
   renderFilters();
   renderCatalog();
+  $("startRecommended").disabled = Boolean(errorEscenarioMision);
 
   $("liaMessage").textContent =
     `Hola, ${String(perfil?.nombreVisible || perfil?.nombre || "exploradora").trim()} 😊 Puedes pensar, hablar y volver a intentarlo.`;
@@ -1316,8 +1317,19 @@ async function initialize() {
 
 $("changeScenario").onclick = cambiarEscenario;
 $("startRecommended").onclick = () => {
-  const recommended = filteredSeeds().find(item => item.recomendada) || filteredSeeds()[0];
-  if (recommended) startSeed(recommended.id);
+  if ($("startRecommended").disabled || guardandoSesion || soloConsultaRelacionada || errorEscenarioMision) return;
+  // Abrir el catálogo completo permitido, nunca elegir una Semilla por el alumno.
+  activeFamily = "todas";
+  renderFilters();
+  renderCatalog();
+  if ($("catalogPanel").classList.contains("hidden")) {
+    showPanel("catalogPanel", { scrollToTop:false });
+  }
+  $("catalogTitle").focus({ preventScroll:true });
+  $("catalogPanel").scrollIntoView({
+    block:"start",
+    behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+  });
 };
 $("showHistory").onclick = showHistory;
 $("backToCatalog").onclick = () => { showPanel("catalogPanel"); renderCatalog(); };
